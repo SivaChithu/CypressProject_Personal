@@ -59,4 +59,6 @@ To develop UI or API scripts this framework contains reusable methods inside com
 2) To run API tests type this command at Visual studio terminal ----> npm install cypress:run-api
 # View Test Execution Result Report
   To view reports go to project reports folder and click on index.html file 
+
+  Test
   
