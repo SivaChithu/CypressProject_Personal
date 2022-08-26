@@ -1,0 +1,36 @@
+{
+    "testFiles": "**/*.{feature,features,js}",
+    "qa": {
+      "url": "https://demoportmanager.emodal.com/",
+      "username": "reserecp",
+      "password": "advent12"
+    },
+    "hoat": {
+      "url": "https://demoportmanager.emodal.com/",
+      "username": "reserecp",
+      "password": "advent12"
+    },
+    "test": {
+      "url": "https://www.google.com/"
+    },
+    "baseUrl": "https://demoportmanager.emodal.com/",
+    "pageLoadTimeout": 150000,
+    "defaultCommandTimeout": 90000,
+    "chromeWebSecurity": false,
+   
+    "experimentalSessionAndOrigin": true,
+    "video": false,
+    "reporter": "cypress-mochawesome-reporter",
+    "reporterOptions": {
+      "reportDir": "cypress/reports",
+      "charts": true,
+      "reportPageTitle": "My Test Suite",
+      "embeddedScreenshots": false,
+      "inlineAssets": true,
+      "overwrite": true
+    },
+    "screenshotsFolder": "cypress/reports/assets"
+   
+   
+  }
+  

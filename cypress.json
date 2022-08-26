@@ -1,0 +1,31 @@
+{
+  "test" :
+  {
+     "host": "veronica.dev.local",
+     "url" : "https://www.google.com/"
+  },
+   "xyz" :
+  {
+     "host": "veronica.dev.local",
+     "url" : "https://www.google.com/"
+  },
+   "qa":{
+       "url":"https://demoportmanager.emodal.com/",
+       "username": "reserecp",
+       "password": "advent12"
+      },
+  "hoat":{
+   "url":"https://demoportmanager.emodal.com/",
+   "username": "",
+    "password": ""
+  },
+  "video": false,
+  "reporter": "cypress-mochawesome-reporter",
+  "reporterOptions": {
+    "reportDir": "cypress/reports",
+    "charts": true,
+    "reportPageTitle": "My Test Suite",
+    "embeddedScreenshots": true,
+    "inlineAssets": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "testFiles": "**/*.{feature,features,js}",
+  "qa": {
+    "url": "https://demoportmanager.emodal.com/",
+    "username": "reserecp",
+    "password": "advent12"
+  },
+  "hoat": {
+    "url": "https://demoportmanager.emodal.com/",
+    "username": "reserecp",
+    "password": "advent12"
+  },
+  "test": {
+    "url": "https://www.google.com/"
+  },
+  "baseUrl": "https://demoportmanager.emodal.com/",
+  "pageLoadTimeout": 150000,
+  "defaultCommandTimeout": 90000,
+  "chromeWebSecurity": false,
+  "experimentalSessionSupport": true,
+  "experimentalSessionAndOrigin": true,
+  "projectId": "c9tb2j"
+}

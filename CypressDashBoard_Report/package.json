@@ -1,0 +1,30 @@
+{
+  "name": "cypressdashboard_report",
+  "version": "1.0.0",
+  "description": "cypressdashboard_report",
+  "main": "index.js",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run-feature": "npx cypress run --spec 'cypress\\integration\\*.feature' --headed",
+    "cypress:run-feature_Dashboard": "npx cypress run --spec 'cypress\\integration\\*.feature' --headed --record --key ef1880f1-16a5-4bab-8bb1-fad9d1916cff"
+    
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://aisemodal.visualstudio.com/eModal%20Product/_git/eModal.SSOAutomation"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^9.7.0",
+    "node-xlsx": "^0.21.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": true
+  },
+  "dependencies": {
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "emodal-cypress-automation-framework": "^1.0.17"
+  },
+  "projectId": "p1h5oy"
+}

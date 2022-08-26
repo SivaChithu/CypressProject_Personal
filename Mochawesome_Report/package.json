@@ -1,0 +1,38 @@
+{
+  "name": "mochawesome_report",
+  "version": "1.0.0",
+  "description": "SSO Template",
+  "main": "index.js",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run-feature": "npx cypress run --spec 'cypress\\integration\\*.feature' --headed ",
+    "cleanup": "rm -fr cypress/reports/mochawesome-html-report",
+    "merge_reports": "mochawesome-merge cypress/reports/mochawesome-report/*.json > output.json",
+    "mochawesome_report": "marge --reportDir cypress/reports/mochawesome-html-report -t Cypress_Test_Report -p Cypress_HMTL_Report -f Cypress_HMTL_Report --timestamp mmddyyyy_HHMMss --charts true output.json",
+    "cy:report": "npm run cleanup && cypress run && npm run merge_reports && npm run mochawesome_report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://aisemodal.visualstudio.com/eModal%20Product/_git/eModal.SSOAutomation"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cypress": "^9.7.0",
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "cypress-mochawesome-reporter": "^3.1.0",
+    "cypress-xpath": "^1.6.2",
+    "emodal-cypress-automation-framework": "^1.0.17"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": true
+  },
+  "devDependencies": {
+    "cypress-multi-reporters": "^1.6.1",
+    "mocha": "^10.0.0",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.2.1",
+    "d-report-generator": "^6.2.0",
+    "node-xlsx": "^0.21.0"
+  }
+}
