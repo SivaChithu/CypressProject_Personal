@@ -1,31 +1,13 @@
 {
-  "test" :
-  {
-     "host": "veronica.dev.local",
-     "url" : "https://www.google.com/"
-  },
-   "xyz" :
-  {
-     "host": "veronica.dev.local",
-     "url" : "https://www.google.com/"
-  },
-   "qa":{
-       "url":"https://demoportmanager.emodal.com/",
-       "username": "reserecp",
-       "password": "advent12"
-      },
-  "hoat":{
-   "url":"https://demoportmanager.emodal.com/",
-   "username": "",
-    "password": ""
-  },
   "video": false,
-  "reporter": "cypress-mochawesome-reporter",
+  "testFiles": "**/*.feature",
+  "reporter": "cypress-multi-reporters",
   "reporterOptions": {
-    "reportDir": "cypress/reports",
-    "charts": true,
-    "reportPageTitle": "My Test Suite",
-    "embeddedScreenshots": true,
-    "inlineAssets": true
-  }
+    "reportDir": "cypress/reports/mochawesome-report",
+    "reportPageTitle": "Pregate Test Suite",
+    "configFile": "reporter-config.json"
+  },
+  "chromeWebSecurity": false,
+  "pageLoadTimeout": 150000,
+  "defaultCommandTimeout": 90000
 }

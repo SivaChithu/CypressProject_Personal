@@ -1,23 +1,18 @@
 {
-  "name": "cypress-api-tutorial",
-  "version": "1.0.0",
+  "name": "Functional Pregate Automated Scripts",
+  "version": "0.0.1",
   "description": "Repository created in the article REST API Tests with Cypress",
   "main": "index.js",
   "scripts": {
-    "cypress:open": "./node_modules/.bin/cypress open",
-    "cypress:run": "./node_modules/.bin/cypress run --spec '**/*.spec.js'",
-    "cypress:run-qa": "./node_modules/.bin/cypress run --spec '**/*.spec.js' --env ENV='qa'",
-    "cypress:run-ui-qa-nh": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\login_test.spec.js' --env ENV=qa --headed",
-    "cypress:run-ui-qa": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\*.spec.js' --env ENV=qa",
-    "cypress:run-ui-stage-nh": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\*.spec.js' --env ENV=stage  --headed",
-    "cypress:run-ui-stage": "./node_modules/.bin/cypress run --spec 'cypress/integration/UI_tests/*.spec.js' --env ENV=stage",
-    "cypress:run-api": "./node_modules/.bin/cypress run --spec 'cypress/integration/API_tests/*.spec.js'",
-    "cypress:run-browseractions-test": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\login_browser_actions.spec.js' --headed",
-    "cypress:run-googlesearcht-test": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\google_searchtest.spec.js' --env ENV=test --headed",
-    "cypress:run-custom-xyz-nh": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\google_searchtest.spec.js' --env ENV=xyz --headed",
-    "cypress:run-custom-qa-nh": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\login_testusingEnvvariables.spec.js' --env ENV=qa --headed",
-    "cypress:run-custom-environmentvar_test-nh": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\environmentvar_test.spec.js' --env ENV=qa --headed",
-    "cypress:run-custom-readxslsxtest.spec-nh": ".\\node_modules\\.bin\\cypress run --spec 'cypress\\integration\\UI_tests\\readxslsxtest.spec.js' --headed"
+    "cy:openHOAT": "cypress open --env version=\"hoat\" --browser firefox",
+    "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox",
+    "cy:run": "npx eslint ./cypress && cypress run --browser firefox",
+    "cy:runHeadless": "cypress run --headless --browser firefox",
+    "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",
+    "report:generate": "marge cypress/results/mochawesome-bundle.json -o cypress/reports/html",
+    "eslintRevision": "npx eslint ./cypress",
+    "precommit": "npx eslint ./cypress",
+    "cypress:run-qa": "./node_modules/.bin/cypress run --spec '**/*.spec.js' --env ENV='qa'"
   },
   "repository": {
     "type": "git",
@@ -30,20 +25,26 @@
     "url": ""
   },
   "homepage": "",
-  "devDependencies": {
-    "cypress": "^7.7.0",
-    "cypress-mochawesome-reporter": "^2.3.0",
-    "faker": "^5.5.3",
-    "node-xlsx": "^0.21.0"
-  },
   "dependencies": {
-    "cypress-iframe": "^1.0.1",
-    "cypress-xpath": "^1.6.2",
-    "emodal-cypress-automation-framework": "^1.0.15",
-    "mochawesome": "^6.3.1",
-    "mochawesome-report-generator": "^5.2.0",
+    "@emodal/cypress": "^1.0.18",
     "mssql": "^7.3.0",
     "pg": "^8.7.1",
     "xlsx": "^0.17.4"
+  },
+  "devDependencies": {
+    "cypress": "^9.7.0",
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "cypress-multi-reporters": "^1.6.1",
+    "cypress-xpath": "^2.0.1",
+    "eslint-plugin-cypress": "^2.12.1",
+    "husky": "^8.0.1",
+    "mocha": "^10.0.0",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.2.1",
+    "mochawesome-report-generator": "^6.2.0",
+    "node-xlsx": "^0.21.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": true
   }
 }

@@ -1,0 +1,172 @@
+{
+  "stats": {
+    "suites": 3,
+    "tests": 2,
+    "passes": 0,
+    "pending": 0,
+    "failures": 2,
+    "start": "2022-08-30T20:33:23.616Z",
+    "end": "2022-08-30T20:33:23.797Z",
+    "duration": 181,
+    "testsRegistered": 2,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "f218bf65-2de7-4594-8d80-89633a8e5efc",
+      "title": "",
+      "fullFile": "cypress/integration/API_tests/user.spec.js",
+      "file": "cypress/integration/API_tests/user.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "bf5c8c39-6d71-4304-8ca2-8a64e9c8f4eb",
+          "title": "Given the User API",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "7eb9c804-d69a-4c7a-aa12-b614ba036064",
+              "title": "When I Login with valid username password",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Then it should send valid token",
+                  "fullTitle": "Given the User API When I Login with valid username password Then it should send valid token",
+                  "timedOut": null,
+                  "duration": 72,
+                  "state": "failed",
+                  "speed": null,
+                  "pass": false,
+                  "fail": true,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.login(\"/v2/user/auth/login\", \"admin\", \"f0gh0rn\").should(response => {\n  //cy.task('log', JSON.stringify(response.body.token))\n  token = response.body.token;\n  expect(response.status).to.eq(200);\n});",
+                  "err": {
+                    "message": "TypeError: cy.login is not a function",
+                    "estack": "TypeError: cy.login is not a function\n./cypress/integration/API_tests/user.spec.js/</</<@http://localhost:55613/__cypress/tests?p=cypress\\integration\\API_tests\\user.spec.js:104:10\n../driver/src/cypress/cy.ts/setRunnable/runnable.fn@http://localhost:55613/__cypress/runner/cypress_runner.js:178704:43\ncallFn@http://localhost:55613/__cypress/runner/cypress_runner.js:129491:21\n../driver/node_modules/mocha/lib/runnable.js/</Runnable.prototype.run@http://localhost:55613/__cypress/runner/cypress_runner.js:129478:13\n../driver/src/cypress/runner.ts/create/onRunnableRun/<@http://localhost:55613/__cypress/runner/cypress_runner.js:185786:30\nfinallyHandler@http://localhost:55613/__cypress/runner/cypress_runner.js:9576:23\ntryCatcher@http://localhost:55613/__cypress/runner/cypress_runner.js:13022:23\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromiseFromHandler@http://localhost:55613/__cypress/runner/cypress_runner.js:10957:31\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11014:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11027:21\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._resolveCallback@http://localhost:55613/__cypress/runner/cypress_runner.js:10877:57\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromiseFromHandler@http://localhost:55613/__cypress/runner/cypress_runner.js:10969:17\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11014:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._resolve@http://localhost:55613/__cypress/runner/cypress_runner.js:11356:19\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._promiseFulfilled@http://localhost:55613/__cypress/runner/cypress_runner.js:11374:14\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._iterate@http://localhost:55613/__cypress/runner/cypress_runner.js:11344:31\ninit@http://localhost:55613/__cypress/runner/cypress_runner.js:11308:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11011:21\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._resolve@http://localhost:55613/__cypress/runner/cypress_runner.js:11356:19\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._promiseFulfilled@http://localhost:55613/__cypress/runner/cypress_runner.js:11374:14\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11019:26\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._resolve@http://localhost:55613/__cypress/runner/cypress_runner.js:11356:19\n../../node_modules/bluebird/js/release/map.js/module.exports/MappingPromiseArray.prototype._promiseFulfilled@http://localhost:55613/__cypress/runner/cypress_runner.js:10182:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11019:26\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n_drainQueueStep@http://localhost:55613/__cypress/runner/cypress_runner.js:7729:12\n_drainQueue@http://localhost:55613/__cypress/runner/cypress_runner.js:7722:24\n../../node_modules/bluebird/js/release/async.js/</Async.prototype._drainQueues@http://localhost:55613/__cypress/runner/cypress_runner.js:7738:16\n../../node_modules/bluebird/js/release/async.js/</Async/this.drainQueues@http://localhost:55613/__cypress/runner/cypress_runner.js:7608:14\n",
+                    "diff": null
+                  },
+                  "uuid": "1d5de269-84ad-49a0-81ad-07378df1cdf1",
+                  "parentUUID": "7eb9c804-d69a-4c7a-aa12-b614ba036064",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [],
+              "failures": [
+                "1d5de269-84ad-49a0-81ad-07378df1cdf1"
+              ],
+              "pending": [],
+              "skipped": [],
+              "duration": 72,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "aeddda54-ccb8-414c-899c-e9cd13a49c91",
+              "title": "When request data using valid token",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Then it should return data",
+                  "fullTitle": "Given the User API When request data using valid token Then it should return data",
+                  "timedOut": null,
+                  "duration": 68,
+                  "state": "failed",
+                  "speed": null,
+                  "pass": false,
+                  "fail": true,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.sendGetRequest(\"v2/edges?limit=1\", token).should(response => {\n  cy.task('log', JSON.stringify(response.status)); //cy.task('log', JSON.stringify(response.body.token))\n  token = response.body.token;\n  expect(response.status).to.eq(200);\n});",
+                  "err": {
+                    "message": "TypeError: cy.sendGetRequest is not a function",
+                    "estack": "TypeError: cy.sendGetRequest is not a function\n./cypress/integration/API_tests/user.spec.js/</</<@http://localhost:55613/__cypress/tests?p=cypress\\integration\\API_tests\\user.spec.js:113:10\n../driver/src/cypress/cy.ts/setRunnable/runnable.fn@http://localhost:55613/__cypress/runner/cypress_runner.js:178704:43\ncallFn@http://localhost:55613/__cypress/runner/cypress_runner.js:129491:21\n../driver/node_modules/mocha/lib/runnable.js/</Runnable.prototype.run@http://localhost:55613/__cypress/runner/cypress_runner.js:129478:13\n../driver/src/cypress/runner.ts/create/onRunnableRun/<@http://localhost:55613/__cypress/runner/cypress_runner.js:185786:30\nfinallyHandler@http://localhost:55613/__cypress/runner/cypress_runner.js:9576:23\ntryCatcher@http://localhost:55613/__cypress/runner/cypress_runner.js:13022:23\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromiseFromHandler@http://localhost:55613/__cypress/runner/cypress_runner.js:10957:31\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11014:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11027:21\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._resolveCallback@http://localhost:55613/__cypress/runner/cypress_runner.js:10877:57\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromiseFromHandler@http://localhost:55613/__cypress/runner/cypress_runner.js:10969:17\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11014:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._resolve@http://localhost:55613/__cypress/runner/cypress_runner.js:11356:19\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._promiseFulfilled@http://localhost:55613/__cypress/runner/cypress_runner.js:11374:14\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._iterate@http://localhost:55613/__cypress/runner/cypress_runner.js:11344:31\ninit@http://localhost:55613/__cypress/runner/cypress_runner.js:11308:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11011:21\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._resolve@http://localhost:55613/__cypress/runner/cypress_runner.js:11356:19\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._promiseFulfilled@http://localhost:55613/__cypress/runner/cypress_runner.js:11374:14\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11019:26\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._fulfill@http://localhost:55613/__cypress/runner/cypress_runner.js:11083:18\n../../node_modules/bluebird/js/release/promise_array.js/module.exports/PromiseArray.prototype._resolve@http://localhost:55613/__cypress/runner/cypress_runner.js:11356:19\n../../node_modules/bluebird/js/release/map.js/module.exports/MappingPromiseArray.prototype._promiseFulfilled@http://localhost:55613/__cypress/runner/cypress_runner.js:10182:18\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise@http://localhost:55613/__cypress/runner/cypress_runner.js:11019:26\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromise0@http://localhost:55613/__cypress/runner/cypress_runner.js:11059:10\n../../node_modules/bluebird/js/release/promise.js/</module.exports/Promise.prototype._settlePromises@http://localhost:55613/__cypress/runner/cypress_runner.js:11139:18\n_drainQueueStep@http://localhost:55613/__cypress/runner/cypress_runner.js:7729:12\n_drainQueue@http://localhost:55613/__cypress/runner/cypress_runner.js:7722:24\n../../node_modules/bluebird/js/release/async.js/</Async.prototype._drainQueues@http://localhost:55613/__cypress/runner/cypress_runner.js:7738:16\n../../node_modules/bluebird/js/release/async.js/</Async/this.drainQueues@http://localhost:55613/__cypress/runner/cypress_runner.js:7608:14\n",
+                    "diff": null
+                  },
+                  "uuid": "1f191a9d-e91f-49a7-a4ea-6d9db126beda",
+                  "parentUUID": "aeddda54-ccb8-414c-899c-e9cd13a49c91",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [],
+              "failures": [
+                "1f191a9d-e91f-49a7-a4ea-6d9db126beda"
+              ],
+              "pending": [],
+              "skipped": [],
+              "duration": 68,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "id": "default",
+        "reportDir": "cypress/results/json",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}
