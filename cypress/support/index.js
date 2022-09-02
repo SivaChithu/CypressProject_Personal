@@ -5,5 +5,5 @@
 //import './common-commands'
 
 Cypress.on('uncaught:exception', () => {
-  return false
+    return false
 })
