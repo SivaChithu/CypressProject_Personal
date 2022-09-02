@@ -45,6 +45,7 @@
     "node-xlsx": "^0.21.0"
   },
   "cypress-cucumber-preprocessor": {
-    "nonGlobalStepDefinitions": true
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "cypress/support/*"
   }
 }
