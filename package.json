@@ -11,6 +11,7 @@
         "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",
         "report:generate": "marge cypress/results/mochawesome-bundle.json -o cypress/reports/html",
         "cypress:run-qa": "./node_modules/.bin/cypress run --spec '**/*.spec.js' --env ENV='qa'",
+        "format": "eslint ./cypress/ --fix",
         "prepare": "husky install"
     },
     "lint-staged": {
@@ -42,6 +43,7 @@
         "eslint-config-prettier": "^8.5.0",
         "eslint-plugin-cypress": "^2.12.1",
         "eslint-plugin-prettier": "^4.2.1",
+        "eslint-plugin-unused-imports": "^2.0.0",
         "husky": "^8.0.1",
         "lint-staged": "^13.0.3",
         "mocha": "^10.0.0",
