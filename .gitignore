@@ -1,4 +1,5 @@
 node_modules
 cypress/results/
 cypress/reports/
+cypress/screenshots/
 .npmrc

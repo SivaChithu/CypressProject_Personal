@@ -1,16 +1,15 @@
 {
     "name": "Functional Pregate Automated Scripts",
-    "version": "0.0.1",
+    "version": "1.0.0",
     "description": "Repository created in the article REST API Tests with Cypress",
     "main": "index.js",
     "scripts": {
         "cy:openHOAT": "cypress open --env version=\"hoat\" --browser firefox",
         "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox",
-        "cy:run": "npx eslint ./cypress && cypress run --browser firefox",
-        "cy:runHeadless": "cypress run --headless --browser firefox",
+        "cy:runHOAT": "cypress run --env version=\"hoat\" --browser firefox",
+        "cy:runOPDEMO": "cypress run --env version=\"opdemo\" --browser firefox",
         "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",
-        "report:generate": "marge cypress/results/mochawesome-bundle.json -o cypress/reports/html",
-        "cypress:run-qa": "./node_modules/.bin/cypress run --spec '**/*.spec.js' --env ENV='qa'",
+        "report:generate": "marge cypress/results/mochawesome-bundle.json -f report -o cypress/reports",
         "format": "eslint ./cypress/ --fix",
         "prepare": "husky install"
     },
