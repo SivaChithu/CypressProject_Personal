@@ -59,6 +59,26 @@ This is the Functional UI automated framework for Pregate.
 
 ![Step 7](./Images/Step7.png)
 
+# Plugins used in Vscode
+
+- Open Extensions tab and Install: 
+   1. ***ESLint*** 
+   1. ***Prettier - Code Formatter*** 
+   1. ***Cucumber (Gherkin) Full Support***
+   1. ***VSCode Great Icons***
+
+- Open **File → Preferences → Settings** and search for *Default Formatter*
+
+- Set **Prettier - Code Formatter** as the Default Formatter
+
+![Step 8](./Images/DefaultFormatter.png)
+
+- Search Format On Save and Enabled it
+
+![Step 9](./Images/FormatOnSave.png)
+
+- Open **File → Preferences → File Icon Theme** and select __VSCode Great Icons.__
+
 # Guidelines
 
 We are going to follow the guidelines detailed on the Wiki section: https://aisemodal.visualstudio.com/eModal%20Product/_wiki/wikis/eModal-Product.wiki/2646/Pregate-Automated-Functional-tests

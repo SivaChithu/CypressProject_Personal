@@ -1,4 +1,4 @@
-import { Login } from '../../support/pages/Login'
+import { Login } from '../pages/Login'
 import { Given } from 'cypress-cucumber-preprocessor/steps'
 
 let login = new Login()
