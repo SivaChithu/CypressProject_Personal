@@ -1,13 +1,12 @@
 {
-  "video": false,
-  "testFiles": "**/*.feature",
-  "reporter": "cypress-multi-reporters",
-  "reporterOptions": {
-    "reportDir": "cypress/reports/mochawesome-report",
-    "reportPageTitle": "Pregate Test Suite",
-    "configFile": "reporter-config.json"
-  },
-  "chromeWebSecurity": false,
-  "pageLoadTimeout": 150000,
-  "defaultCommandTimeout": 90000
+    "video": false,
+    "testFiles": "**/*.feature",
+    "reporter": "cypress-multi-reporters",
+    "reporterOptions": {
+        "reportPageTitle": "Pregate Test Suite",
+        "configFile": "reporter-config.json"
+    },
+    "chromeWebSecurity": false,
+    "pageLoadTimeout": 150000,
+    "defaultCommandTimeout": 90000
 }

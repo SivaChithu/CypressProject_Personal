@@ -1,1 +1,3 @@
 cypress/plugins/index.js
+cypress/cucumber-json/
+cypress/reports/

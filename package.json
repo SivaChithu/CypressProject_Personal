@@ -8,23 +8,23 @@
         "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox",
         "cy:runHOAT": "cypress run --env version=\"hoat\" --browser firefox",
         "cy:runOPDEMO": "cypress run --env version=\"opdemo\" --browser firefox",
+        "report": "bash full-report-generation.sh",
         "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",
         "report:generate": "marge cypress/results/mochawesome-bundle.json -f report -o cypress/reports",
+        "report:cucumber": "cd cypress && node cucumber-html-report.js",
         "format": "eslint ./cypress/ --fix"
     },
     "lint-staged": {
         "**/*": "prettier --write ./cypress/**/*.{js,json} --ignore-unknown"
     },
+    "engines": {
+        "node": ">=16.16.0"
+    },
     "repository": {
         "type": "git",
-        "url": ""
+        "url": "https://aisemodal.visualstudio.com/eModal%20Product/_git/emodal.PregateAutomation?path=%2F&version=GBdevelopment&_a=contents"
     },
-    "keywords": [],
-    "author": "",
     "license": "ISC",
-    "bugs": {
-        "url": ""
-    },
     "homepage": "",
     "dependencies": {
         "@emodal/cypress": "^1.0.18",
@@ -47,11 +47,18 @@
         "mochawesome": "^7.1.3",
         "mochawesome-merge": "^4.2.1",
         "mochawesome-report-generator": "^6.2.0",
+        "multiple-cucumber-html-reporter": "^2.0.0",
         "node-xlsx": "^0.21.0",
         "prettier": "2.7.1"
     },
     "cypress-cucumber-preprocessor": {
         "nonGlobalStepDefinitions": false,
-        "stepDefinitions": "cypress/support/*"
+        "stepDefinitions": "cypress/support/*",
+        "cucumberJson": {
+            "generate": true,
+            "outputFolder": "cypress/cucumber-json",
+            "filePrefix": "results_",
+            "fileSuffix": ".cucumber"
+        }
     }
 }

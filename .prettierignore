@@ -10,3 +10,4 @@ cypress/results/
 cypress/reports/
 Images/
 cypress/integration
+cypress/cucumber-json/
