@@ -6,7 +6,7 @@
     "scripts": {
         "cy:openHOAT": "cypress open --env version=\"hoat\" --browser firefox",
         "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox",
-        "cy:runHOAT": "cypress run --env version=\"hoat\" --browser firefox",
+        "cy:runHOAT": "cypress run --env version=\"hoat\" --browser firefox --spec 'cypress/integration/dropEmpty.feature'",
         "cy:runOPDEMO": "cypress run --env version=\"opdemo\" --browser firefox",
         "report": "bash full-report-generation.sh",
         "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",

@@ -32,17 +32,18 @@ And('The user creates a new Drop Empty Visit', () => {
     addVisit.enterOriginAddress()
     addVisit.selectSlotAppointment(1)
     addVisit.validateSaveButtons()
-    addVisit.saveAndCloseVisit()
+    addVisit.saveAndCloseVisit(0)
 })
 
 Then('The user searches the visit created', () => {
+    advanceSearch.displayToolBoxSearch()
     advanceSearch.openAdvanceSearch()
     advanceSearch.selectTicketDropdown('Equal')
     advanceSearch.enterTicketNumber()
     advanceSearch.submitAdvanceSearch()
 })
 
-And('The Appointment is displayed with CONFIRMED status', () => {
+And('The Appointment is displayed with {string} status', (status) => {
     visit.validateTicketNumber()
-    visit.validateStatus1('CONFIRMED')
+    visit.validateStatus(status)
 })

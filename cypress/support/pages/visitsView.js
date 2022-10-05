@@ -8,7 +8,8 @@ let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
 
 let ticketNumberLb = 'div.mainRowFont div.VVAppttableIntdiv1 a span'
-let status1Lb = 'div.SubTableRow span.label-success'
+let status1Lb = 'span[class~="label"][tooltip]'
+const dataFile = 'cypress/fixtures/dataCreated.json'
 
 export class VisitsView {
     /**
@@ -58,13 +59,11 @@ export class VisitsView {
      */
 
     validateTicketNumber() {
-        cy.fixture('dataCreated').then((value) => {
+        cy.readFile(dataFile).then((obj) => {
             cy.get(ticketNumberLb)
                 .should('have.length', 1)
-                .then((item) => {
-                    let ticket = item.text().trim()
-
-                    expect(ticket, 'TICKET NUMBER').to.equal(value.ticketNumber)
+                .then(() => {
+                    cy.get(ticketNumberLb).should('have.text', obj.ticketNumber)
                 })
         })
     }
@@ -73,11 +72,15 @@ export class VisitsView {
      * Validate the status of the appointment
      *
      * @example
-     *    VisitsView.validateStatus1()
+     *    VisitsView.validateStatus()
      *    It matches the value of the appointment such as ‘*CONFIRMED’ etc.
      */
 
-    validateStatus1(status) {
-        cy.get(status1Lb).should('have.text', status)
+    validateStatus(status) {
+        cy.get(ticketNumberLb)
+            .should('have.length', 1)
+            .then(() => {
+                cy.get(status1Lb).first().should('have.text', status)
+            })
     }
 }

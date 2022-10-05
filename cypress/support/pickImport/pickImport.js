@@ -1,22 +1,17 @@
-import { CommonFunctions } from '../common/common-functions'
 import { AddVisit } from '../pages/addVisit'
 import { And } from 'cypress-cucumber-preprocessor/steps'
 
-let commonFunctions = new CommonFunctions()
-let addVisit = new AddVisit()
+const addVisit = new AddVisit()
 
-And(
-    'the user type the information for Pick Import with this {string}',
-    (containerNumber) => {
-        addVisit.typeContainerNumber(containerNumber)
-        commonFunctions.loadingConfirmation()
-        cy.get("input[ng-model='move.PIN_Num']").focus().blur()
-        addVisit.selectSlotAppointment()
-        commonFunctions.loadingConfirmation()
-    }
-)
-
-And('the user select {string} terminal', (terminalName) => {
-    addVisit.selectTerminal(terminalName)
-    commonFunctions.loadingConfirmation()
+And('The user creates a new Pick Import Visit', () => {
+    addVisit.clickAddVisit()
+    addVisit.selectTruckingCompany('hoatram2')
+    addVisit.selectTerminal('ETSLAX')
+    addVisit.selectMovetype('Pick Import')
+    addVisit.enterContainer('JMVP8471514')
+    addVisit.enterPIN('9351')
+    addVisit.enterOriginAddress()
+    addVisit.selectSlotAppointment(1)
+    addVisit.validateSaveButtons()
+    addVisit.saveAndCloseVisit(0)
 })

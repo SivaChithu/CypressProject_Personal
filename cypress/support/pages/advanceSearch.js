@@ -9,6 +9,17 @@ let searchDropdownLb = 'div.grid-headerNew #labelsearch'
 
 export class AdvanceSearch {
     /**
+     * Displays the tool set for Searching
+     *
+     * @example
+     *    AdvanceSearch.displayToolBoxSearch()
+     */
+
+    displayToolBoxSearch() {
+        cy.get(searchDropdownLb).click()
+    }
+
+    /**
      * Click on the Dropdown for Advance Search
      *
      * @example
@@ -16,7 +27,6 @@ export class AdvanceSearch {
      */
 
     openAdvanceSearch() {
-        cy.get(searchDropdownLb).click()
         cy.get(advanceSearchDd).click()
     }
 
@@ -42,7 +52,10 @@ export class AdvanceSearch {
 
     enterTicketNumber() {
         cy.readFile('cypress/fixtures/dataCreated.json').then((obj) => {
-            cy.get(filterInputTxb).eq(1).type(obj.ticketNumber)
+            cy.get(filterInputTxb)
+                .eq(1)
+                .clear({ force: true })
+                .type(obj.ticketNumber)
         })
     }
 

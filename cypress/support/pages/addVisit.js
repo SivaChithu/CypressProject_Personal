@@ -26,6 +26,7 @@ let popUpMessageLb = 'span[ng-bind-html="Message"]'
 let popUpCheckingMessageLb = 'span[ng-bind="Message"]'
 let lineTxb = 'input[title="Shipping Line"]'
 let isoTxb = 'input[title="ISO Container Type"]'
+let pinTxb = 'input[title="Pin Number"]'
 let closeAlertBtn = 'button[ng-click="close()"]'
 let closeCheckingAlertBtn = 'button[ng-click="CreateUpdateVisitCI();"]'
 
@@ -162,6 +163,18 @@ export class AddVisit {
     }
 
     /**
+     * Type the container number in the textbox for Unit
+     *
+     * @example
+     *    addVisit.enterContainer('RNDM9874685')
+     *
+     */
+
+    enterContainer(containerNumber) {
+        cy.get(containerTxb).first().type(containerNumber)
+    }
+
+    /**
      * Introduce a Shipping Line
      *
      * @example
@@ -189,6 +202,18 @@ export class AddVisit {
 
     enterISO(isoType) {
         cy.get(isoTxb).first().type(isoType)
+    }
+
+    /**
+     * Introduce PIN number
+     *
+     * @example
+     *    addVisit.enterPIN('8596')
+     *
+     */
+
+    enterPIN(PIN) {
+        cy.get(pinTxb).first().type(PIN)
     }
 
     /**
@@ -276,10 +301,12 @@ export class AddVisit {
      *
      * @example
      *    addVisit.saveAndCloseVisit()
-     *
+     * Option 0: Save new ticket Number
+     * Option 1: Validate the Same ticket Number
+     * Option 2: Validate updated ticket Number
      */
 
-    saveAndCloseVisit() {
+    saveAndCloseVisit(option) {
         cy.get(saveCloseBtn).click()
         cy.get(popUpCheckingMessageLb)
             .should('have.text', 'This visit will automatically checkin.')
@@ -298,6 +325,17 @@ export class AddVisit {
                 let ticket = aux.substring(6, 23)
 
                 cy.readFile('cypress/fixtures/dataCreated.json').then((obj) => {
+                    if (option == 1) {
+                        expect(
+                            obj.ticketNumber,
+                            'SAME TICKET NUMBER ON RESCHEDULE'
+                        ).to.equal(ticket)
+                    } else if (option == 2) {
+                        expect(
+                            obj.ticketNumber,
+                            'DIFERENT TICKET NUMBER ON RESCHEDULE'
+                        ).to.not.equal(ticket)
+                    }
                     obj.ticketNumber = ticket
                     cy.writeFile('cypress/fixtures/dataCreated.json', obj).then(
                         () => {
