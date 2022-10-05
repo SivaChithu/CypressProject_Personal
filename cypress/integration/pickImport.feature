@@ -5,7 +5,6 @@ Feature: Create a Pick Import transanction
 
 Background:
 	Given that the user logged in the application
-
 Scenario: Create a Pick Import appointment
 	When The user clicks on Visits tab
     Then Visits page will be displayed with the latest visits created
