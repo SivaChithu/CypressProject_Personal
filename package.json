@@ -12,6 +12,7 @@
         "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",
         "report:generate": "marge cypress/results/mochawesome-bundle.json -f report -o cypress/reports",
         "report:cucumber": "cd cypress && node cucumber-html-report.js",
+        "report:copyScreenshots": "cp -r cypress/screenshots cypress/reports",
         "format": "eslint ./cypress/ --fix"
     },
     "lint-staged": {

@@ -76,7 +76,7 @@ export class Menu {
                 return (value = 10)
             },
             'Pregate Visits': function () {
-                return (value = 11)
+                return (value = 12)
             },
             'default': function () {
                 return (value = 0)

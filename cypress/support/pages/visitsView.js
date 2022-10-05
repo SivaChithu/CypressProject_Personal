@@ -7,13 +7,16 @@ let quickSearchBtn = 'button#divSearchButtons'
 let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
 
+let ticketNumberLb = 'div.mainRowFont div.VVAppttableIntdiv1 a span'
+let status1Lb = 'div.SubTableRow span.label-success'
+
 export class VisitsView {
     /**
      * Validate the header of Visits
      *
      * @example
      *    VisitsView.validatePage('PREGATE VISITS')
-     *    // The expected header of the page will be ‘PREGATE VISITS’
+     *    The expected header of the page will be ‘PREGATE VISITS’
      */
 
     validatePage(titleName) {
@@ -25,7 +28,7 @@ export class VisitsView {
      *
      * @example
      *    VisitsView.performQuickSearch('ETSLAX-0907-99970')
-     *    // Search appointment by ticket number ‘ETSLAX-0907-99970’
+     *    Search appointment by ticket number ‘ETSLAX-0907-99970’
      */
 
     performQuickSearch(data) {
@@ -39,10 +42,42 @@ export class VisitsView {
      *
      * @example
      *    VisitsView.validateTruckPlate('ABC123')
-     *    // The first truck plate will be assert against ‘ABC123’
+     *    The first truck plate will be assert against ‘ABC123’
      */
 
     validateTruckPlate(truckPlate) {
         cy.get(truckPlateLb).should('have.text', truckPlate)
+    }
+
+    /**
+     * Validate the Ticket Number of the results
+     *
+     * @example
+     *    VisitsView.validateTicketNumber()
+     *    The first ticket number should match the data stored in dataCreated.json
+     */
+
+    validateTicketNumber() {
+        cy.fixture('dataCreated').then((value) => {
+            cy.get(ticketNumberLb)
+                .should('have.length', 1)
+                .then((item) => {
+                    let ticket = item.text().trim()
+
+                    expect(ticket, 'TICKET NUMBER').to.equal(value.ticketNumber)
+                })
+        })
+    }
+
+    /**
+     * Validate the status of the appointment
+     *
+     * @example
+     *    VisitsView.validateStatus1()
+     *    It matches the value of the appointment such as ‘*CONFIRMED’ etc.
+     */
+
+    validateStatus1(status) {
+        cy.get(status1Lb).should('have.text', status)
     }
 }
