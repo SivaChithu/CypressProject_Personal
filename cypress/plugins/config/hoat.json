@@ -2,5 +2,7 @@
     "baseUrl": "http://testportcheck.uatemodal.com/",
     "loginUrl": "http://pe1id.uatemodal.com/connect/token",
     "username": "hoatram2",
-    "password": "advent11"
+    "password": "advent11",
+    "availableStatus": "http://10.20.40.106:80/Imports/Post315Message",
+    "booking": "http://10.20.40.106:80/Imports/Post301Message"
 }

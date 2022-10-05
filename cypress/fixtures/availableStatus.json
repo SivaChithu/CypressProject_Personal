@@ -1,0 +1,117 @@
+{
+    "msgheader": {
+        "source-cd": "ETSLAX",
+        "sender-cd": "ETSLAX",
+        "receiver-cd": "ECP",
+        "gsn-nbr": "8115529",
+        "control-nbr": "500046370",
+        "interchange-dttm": "2022-07-21T03:10:00",
+        "trans-cnt": "1",
+        "rcvdtrans-cnt": "1"
+    },
+    "msgdata": [
+        {
+            "trans-dttm": "2022-07-21T03:10:00",
+            "unitinfo": {
+                "terminal-cd": "ETSLAX",
+                "unit-cat": "CONTAINER",
+                "unit-nbr": "",
+                "unittypeISO-cd": "20H0",
+                "unitsztype-cd": "20H0",
+                "ownerline-cd": "COS",
+                "ownerline-scac": "COSU"
+            },
+            "SvcEventinfo": [],
+            "unitStatusinfo": {
+                "unituse-cd": "I",
+                "unituse-desc": "IMPORT"
+            },
+            "arrivalinfo": {
+                "carriertype-cd": "LN",
+                "carriertype-desc": "lineCode",
+                "carrier-cd": "APL"
+            },
+            "departureinfo": {},
+            "routeinfo": {
+                "pol-cd": "ALG",
+                "pod-cd": "CHS",
+                "pdl-cd": "CHS",
+                "vessel-cd": "9450337",
+                "voyage-nbr": "ME007",
+                "vslcdtype-cd": "L"
+            },
+            "cargoinfo": {
+                "reefer-flg": "N",
+                "mintemp-uom": "C",
+                "hazmat-flg": "N",
+                "od-flg": "Y",
+                "Seal-nbr": "#PK1921664"
+            },
+            "feeinfo": [],
+            "ShipmentStatusinfo": [
+                {
+                    "shipmentstatus-cd": "CR",
+                    "shipmentstatus-desc": "Carrier Release",
+                    "shipmentstatus-dttm": "2022-08-26T11:21:21"
+                },
+                {
+                    "shipmentstatus-cd": "NF",
+                    "shipmentstatus-desc": "Free Time To Expire",
+                    "shipmentstatus-dttm": "2022-08-26T08:21:21"
+                },
+                {
+                    "shipmentstatus-cd": "Z7",
+                    "shipmentstatus-desc": "CLEARED",
+                    "shipmentstatus-dttm": "2022-08-26T11:21:21"
+                },
+                {
+                    "shipmentstatus-cd": "CT",
+                    "shipmentstatus-desc": "Customs Released",
+                    "shipmentstatus-dttm": "2022-08-26T11:21:21"
+                },
+                {
+                    "shipmentstatus-cd": "AV",
+                    "shipmentstatus-desc": "Available For Delivery",
+                    "shipmentstatus-dttm": "2022-08-26T11:21:21"
+                }
+            ],
+            "currentconditioninfo": {
+                "yard-loc": "AA2",
+                "fullempty-cd": "FULL",
+                "gross-wgt": 0
+            },
+            "Terminal-cd": null,
+            "trans-Id": null,
+            "con-nbr": null,
+            "cargoref": null,
+            "Vessel": null,
+            "Voyage": null,
+            "Line-cd": null,
+            "Weight": null,
+            "DriverLicState-Cd": null,
+            "Trucker-scac": null,
+            "licPlate-nbr": null,
+            "position": null,
+            "unitsztype-cd": null,
+            "chassis-count": null,
+            "chassis-thresh": null,
+            "trans-hist": [
+                {
+                    "Move-type": null,
+                    "trans-Status": null,
+                    "Trans-dttm": null,
+                    "lane-Id": null,
+                    "chassis-Nbr": null,
+                    "Accessory": null,
+                    "Genset-Fuel": null,
+                    "ChassisDmg-Flg": null,
+                    "AccessoryDmg-Flg": null,
+                    "Remarks": null,
+                    "Errors": null
+                }
+            ],
+            "damages": [],
+            "hazinfo": []
+        }
+    ]
+}

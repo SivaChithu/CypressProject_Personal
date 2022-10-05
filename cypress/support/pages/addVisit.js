@@ -1,5 +1,7 @@
 /// <reference types= "cypress" />
 
+import { CommonFunctions } from '../common/common-functions'
+
 let terminalBoxSelector = "select[ng-model='mdlAddEdit.ActiveTerminal']"
 let testFieldSelector = "input[ng-change='PreValidate($index)']"
 let slotAppointmentSelector = "select[id='apptSlot']"
@@ -29,8 +31,9 @@ let isoTxb = 'input[title="ISO Container Type"]'
 let pinTxb = 'input[title="Pin Number"]'
 let closeAlertBtn = 'button[ng-click="close()"]'
 let closeCheckingAlertBtn = 'button[ng-click="CreateUpdateVisitCI();"]'
+let referenceTxt = 'input[title="Reference Number"]'
 
-export class AddVisit {
+export class AddVisit extends CommonFunctions {
     /**
      * Click on Add visit button
      *
@@ -117,36 +120,6 @@ export class AddVisit {
 
     selectMovetype(moveType) {
         cy.get(movetypeDb).first().select(moveType)
-    }
-
-    /**
-     * Returns a random container number in the correct format
-     * 4 Characters and 7 numbers
-     *
-     * @example
-     *    addVisit.randomContainer()
-     *
-     */
-
-    randomContainer() {
-        let iso = ''
-        let number = ''
-        let isoCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-        let numberCharacters = '0123456789'
-        let isoCharactersLength = isoCharacters.length
-        let numberCharactersLength = numberCharacters.length
-        for (let i = 0; i < 4; i++) {
-            iso += isoCharacters.charAt(
-                Math.floor(Math.random() * isoCharactersLength)
-            )
-        }
-
-        for (let j = 0; j < 7; j++) {
-            number += numberCharacters.charAt(
-                Math.floor(Math.random() * numberCharactersLength)
-            )
-        }
-        return iso + number
     }
 
     /**
@@ -346,5 +319,19 @@ export class AddVisit {
 
                 cy.get(closeAlertBtn).last().click()
             })
+    }
+
+    /**
+     * Enter a booking number as part of the visit
+     *
+     * @example
+     *    addVisit.enterReference('BOOK4516934')
+     *
+     */
+
+    enterReference(bookingNumber) {
+        cy.get(referenceTxt)
+            .type(bookingNumber)
+            .should('have.value', bookingNumber)
     }
 }

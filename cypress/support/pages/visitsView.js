@@ -74,13 +74,14 @@ export class VisitsView {
      * @example
      *    VisitsView.validateStatus()
      *    It matches the value of the appointment such as ‘*CONFIRMED’ etc.
+     *    First index:0 or the last index:1 position
      */
 
-    validateStatus(status) {
+    validateStatus(status, index) {
         cy.get(ticketNumberLb)
             .should('have.length', 1)
             .then(() => {
-                cy.get(status1Lb).first().should('have.text', status)
+                cy.get(status1Lb).eq(index).should('have.text', status)
             })
     }
 }

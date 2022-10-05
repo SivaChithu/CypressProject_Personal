@@ -45,5 +45,5 @@ Then('The user searches the visit created', () => {
 
 And('The Appointment is displayed with {string} status', (status) => {
     visit.validateTicketNumber()
-    visit.validateStatus(status)
+    visit.validateStatus(status, 0)
 })
