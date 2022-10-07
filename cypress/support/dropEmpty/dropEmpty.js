@@ -1,23 +1,13 @@
 /// <reference types= "cypress" />
 
-import { And, Then, When } from 'cypress-cucumber-preprocessor/steps'
-import { Menu } from '../pages/Menu'
+import { And, Then } from 'cypress-cucumber-preprocessor/steps'
 import { VisitsView } from '../pages/visitsView'
 import { AddVisit } from '../pages/addVisit'
 import { AdvanceSearch } from '../pages/advanceSearch'
 
-const menu = new Menu()
 const visit = new VisitsView()
 const addVisit = new AddVisit()
 const advanceSearch = new AdvanceSearch()
-
-When('The user clicks on Visits tab', () => {
-    menu.displayMenu()
-    menu.selectMenuSubItem('Pregate Visits')
-})
-Then('Visits page will be displayed with the latest visits created', () => {
-    visit.validatePage('PREGATE VISITS')
-})
 
 And('The user creates a new Drop Empty Visit', () => {
     addVisit.clickAddVisit()

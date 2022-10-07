@@ -28,7 +28,6 @@
     "license": "ISC",
     "homepage": "",
     "dependencies": {
-        "@emodal/cypress": "^1.0.18",
         "mssql": "^7.3.0",
         "pg": "^8.7.1",
         "xlsx": "^0.17.4"
