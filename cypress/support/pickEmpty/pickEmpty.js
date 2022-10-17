@@ -8,7 +8,7 @@ const common = new CommonFunctions()
 const visit = new VisitsView()
 
 And('The user creates a new Pick Empty Visit', () => {
-    let bookingNumber
+    let bookingNumber, container
     addVisit.clickAddVisit()
     addVisit.selectTruckingCompany('hoatram2')
     addVisit.selectTerminal('ETSLAX')
@@ -17,6 +17,9 @@ And('The user creates a new Pick Empty Visit', () => {
     common.postBookingNumber(bookingNumber)
     addVisit.enterReference(bookingNumber)
     addVisit.enterOriginAddress()
+    container = addVisit.randomContainer()
+    common.postContainer(container)
+    addVisit.enterContainer(container)
     addVisit.selectSlotAppointment(1)
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit(0)

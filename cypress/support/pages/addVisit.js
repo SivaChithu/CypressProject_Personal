@@ -25,13 +25,12 @@ let driverLastNameTxb = 'input[placeholder="Driver last name"]'
 let saveBtn = 'button[ng-click="CreateUpdateVisit(false) "]'
 let saveCloseBtn = 'button[ng-click="CreateUpdateVisit(true)"]'
 let popUpMessageLb = 'span[ng-bind-html="Message"]'
-let popUpCheckingMessageLb = 'span[ng-bind="Message"]'
 let lineTxb = 'input[title="Shipping Line"]'
 let isoTxb = 'input[title="ISO Container Type"]'
 let pinTxb = 'input[title="Pin Number"]'
 let closeAlertBtn = 'button[ng-click="close()"]'
-let closeCheckingAlertBtn = 'button[ng-click="CreateUpdateVisitCI();"]'
 let referenceTxt = 'input[title="Reference Number"]'
+const dataCreatedpath = 'cypress/fixtures/dataCreated.json'
 
 export class AddVisit extends CommonFunctions {
     /**
@@ -42,9 +41,9 @@ export class AddVisit extends CommonFunctions {
      */
 
     clickAddVisit() {
-        cy.readFile('cypress/fixtures/dataCreated.json').then((obj) => {
+        cy.readFile(dataCreatedpath).then((obj) => {
             obj.ticketNumber = ''
-            cy.writeFile('cypress/fixtures/dataCreated.json', obj)
+            cy.writeFile(dataCreatedpath, obj)
         })
         cy.get(addVisitBtn).click()
     }
@@ -54,7 +53,7 @@ export class AddVisit extends CommonFunctions {
      *
      * @example
      *    AddVisit.selectTerminal('ETSLAX')
-     *    // The selected terminal will be ETSLAX
+     *    The selected terminal will be ETSLAX
      */
 
     selectTerminal(terminalName) {
@@ -66,7 +65,7 @@ export class AddVisit extends CommonFunctions {
      *
      * @example
      *    AddVisit.typeContainerNumber('AAAA3425616')
-     *    // We will type the container number ‘AAAA3425616’
+     *    We will type the container number ‘AAAA3425616’
      */
 
     typeContainerNumber(containerNumber) {
@@ -78,7 +77,7 @@ export class AddVisit extends CommonFunctions {
      *
      * @example
      *    AddVisit.selectSlotAppointment()
-     *    // This will select the first slot appointmen available
+     *    This will select the first slot appointmen available
      */
 
     selectSlotAppointment(index) {
@@ -281,12 +280,6 @@ export class AddVisit extends CommonFunctions {
 
     saveAndCloseVisit(option) {
         cy.get(saveCloseBtn).click()
-        cy.get(popUpCheckingMessageLb)
-            .should('have.text', 'This visit will automatically checkin.')
-            .then(() => {
-                cy.get(closeCheckingAlertBtn).click()
-            })
-
         cy.get(popUpMessageLb)
             .should(
                 'contain.text',

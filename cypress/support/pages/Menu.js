@@ -1,8 +1,8 @@
 /// <reference types= "cypress" />
 
-let menuBtn = '#btnMenuToggle.menu_icon'
-let menuDd = 'h3'
-let menuSubDd = 'h3 + div ul li a'
+let menuBtn = 'button.btn-menu'
+let menuDd = 'mat-tree mat-tree-node'
+let menuSubDd = 'mat-tree-node.nav-list-item'
 
 export class Menu {
     /**
@@ -22,22 +22,22 @@ export class Menu {
      *
      * @example
      *    Menu.selectMenuItem('Pregate Visits')
-     *    // Click on ‘Pregate Visits’ in the hamburguer menu
+     *    Click on ‘Pregate Visits’ in the hamburguer menu
      */
 
     selectMenuItem(itemName) {
         let value
         var values = {
-            'eModal Community Portal': function () {
+            'EMODAL COMMUNITY PORTAL': function () {
                 return (value = 0)
             },
-            'Chasis Check': function () {
+            'CHASSIS CHECK': function () {
                 return (value = 1)
             },
-            'Trucker Check': function () {
+            'TRUCKER CHECK': function () {
                 return (value = 2)
             },
-            'Administration': function () {
+            'ADMINISTRATION': function () {
                 return (value = 3)
             },
             'default': function () {
@@ -53,29 +53,32 @@ export class Menu {
      * Select one sub-item in the hamburguer menu
      *
      * @example
-     *    Menu.selectMenuSubItem('Containers')
-     *    // Click on ‘Containers’ inside EMODAL COMMUNITY PORTAL
+     *    Menu.selectMenuSubItem1('Containers')
+     *    Click on ‘Containers’ inside EMODAL COMMUNITY PORTAL
      */
 
-    selectMenuSubItem(subItemName) {
+    selectMenuSubItem1(subItemName) {
         let value
         var values = {
-            'Containers': function () {
+            'CONTAINERS': function () {
                 return (value = 0)
             },
-            'Bookings': function () {
+            'BOOKINGS': function () {
                 return (value = 1)
             },
-            'Groups Codes': function () {
+            'GROUP CODES': function () {
                 return (value = 2)
             },
-            'Add Appointment': function () {
+            'ADD APPOINTMENT': function () {
                 return (value = 9)
             },
-            'Pregate Moves': function () {
+            'PREGATE MOVES': function () {
                 return (value = 10)
             },
-            'Pregate Visits': function () {
+            'MY APPOINTMENTS': function () {
+                return (value = 11)
+            },
+            'PREGATE VISITS': function () {
                 return (value = 12)
             },
             'default': function () {
