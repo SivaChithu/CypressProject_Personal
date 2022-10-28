@@ -1,13 +1,13 @@
 {
     "name": "Functional Pregate Automated Scripts",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Repository created in the article REST API Tests with Cypress",
     "main": "index.js",
     "scripts": {
-        "cy:openHOAT": "cypress open --env version=\"hoat\" --browser firefox",
-        "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox",
-        "cy:runHOAT": "cypress run --env version=\"hoat\" --browser firefox",
-        "cy:runOPDEMO": "cypress run --env version=\"opdemo\" --browser firefox",
+        "cy:openHOAT": "cypress open --env version=\"hoat\" --browser firefox --e2e",
+        "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox --e2e",
+        "cy:runHOAT": "cypress run --env version=\"hoat\" --browser firefox --e2e",
+        "cy:runOPDEMO": "cypress run --env version=\"opdemo\" --browser firefox --e2e",
         "report": "bash full-report-generation.sh",
         "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",
         "report:generate": "marge cypress/results/mochawesome-bundle.json -f report -o cypress/reports",
@@ -33,7 +33,7 @@
         "xlsx": "^0.17.4"
     },
     "devDependencies": {
-        "cypress": "^9.7.0",
+        "cypress": "^10.11.0",
         "cypress-cucumber-preprocessor": "^4.3.1",
         "cypress-multi-reporters": "^1.6.1",
         "cypress-xpath": "^2.0.1",

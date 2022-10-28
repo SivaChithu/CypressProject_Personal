@@ -38,8 +38,6 @@ This is the Functional UI automated framework for Pregate.
 
 ![Step 4](./Images/Step4.png)
 
--   Now we need to install this https://aisemodal.visualstudio.com/eModal%20Product/_wiki/wikis/eModal-Product.wiki/2121/eModal-Cypress-Framework-(emodal-npm-package)
-
 # Project Set Up In Visual Studio Code
 
 -   Open visual studio code and choose open folder

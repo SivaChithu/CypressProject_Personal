@@ -7,7 +7,7 @@ report.generate({
     metadata: {
         browser: {
             name: 'firefox',
-            version: '104',
+            version: '106',
         },
         device: 'Local test machine',
         platform: {
