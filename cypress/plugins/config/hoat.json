@@ -4,5 +4,6 @@
     "username": "hoatram2",
     "password": "advent11",
     "availableStatus": "http://10.20.40.106:80/Imports/Post315Message",
-    "booking": "http://10.20.40.106:80/Imports/Post301Message"
+    "booking": "http://10.20.40.106:80/Imports/Post301Message",
+    "terminal": "ETSOAK"
 }

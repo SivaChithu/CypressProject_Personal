@@ -11,12 +11,11 @@ And('The user creates a new Pick Empty Visit', () => {
     let bookingNumber, container
     addVisit.clickAddVisit()
     addVisit.selectTruckingCompany('hoatram2')
-    addVisit.selectTerminal('ETSLAX')
+    addVisit.selectTerminal(Cypress.env('terminal'))
     addVisit.selectMovetype('Pick Empty')
     bookingNumber = common.randomBookingNumber()
     common.postBookingNumber(bookingNumber)
     addVisit.enterReference(bookingNumber)
-    addVisit.enterOriginAddress()
     container = addVisit.randomContainer()
     common.postContainer(container)
     addVisit.enterContainer(container)

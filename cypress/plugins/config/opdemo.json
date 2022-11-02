@@ -2,5 +2,6 @@
     "baseUrl": "https://demoportmanager.emodal.com/",
     "loginUrl": "http://pe1id.uatemodal.com/connect/token",
     "username": "Admin69260",
-    "password": "advent12"
+    "password": "advent12",
+    "terminal": "ETSOAK"
 }
