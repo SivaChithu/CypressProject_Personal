@@ -6,6 +6,7 @@ let filterInputTxb =
     '#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
 let submitAdvanceSearchBtn = 'button[ng-click="okSearch()"]'
 let searchDropdownLb = 'div.grid-headerNew #labelsearch'
+let ticketNumberLb = '#divFilterPart2 div:nth-child(2) div span'
 
 export class AdvanceSearch {
     /**
@@ -31,7 +32,7 @@ export class AdvanceSearch {
     }
 
     /**
-     * Select the Filter to search the Ticket data
+     * Select the Filter to search the Tickets
      *
      * @example
      *    VisitsView.selectTicketDropdown('Equal')
@@ -39,7 +40,19 @@ export class AdvanceSearch {
      */
 
     selectTicketDropdown(value) {
-        cy.get(dropdownFilters).eq(8).select(value)
+        cy.get(ticketNumberLb).parent().next().find('select').select(value)
+    }
+
+    /**
+     * Select the Filter to search the Containers
+     *
+     * @example
+     *    VisitsView.selectContainerDropdown('Equal')
+     *    It sets the dropdowns to be ‘Equal’, ‘StartsWith’,.. etc.
+     */
+
+    selectContainerDropdown(value) {
+        cy.get(dropdownFilters).eq(10).select(value)
     }
 
     /**
@@ -51,12 +64,25 @@ export class AdvanceSearch {
      */
 
     enterTicketNumber() {
-        cy.readFile('cypress/fixtures/dataCreated.json').then((obj) => {
-            cy.get(filterInputTxb)
-                .eq(1)
-                .clear({ force: true })
-                .type(obj.ticketNumber)
-        })
+        cy.get(filterInputTxb)
+            .eq(1)
+            .clear({ force: true })
+            .type(Cypress.env('ticket'))
+    }
+
+    /**
+     * Type the Container number stored in dataCreated.json
+     *
+     * @example
+     *    VisitsView.enterContainerNumber()
+     *
+     */
+
+    enterContainerNumber() {
+        cy.get(filterInputTxb)
+            .eq(3)
+            .clear({ force: true })
+            .type(Cypress.env('container'))
     }
 
     /**

@@ -6,10 +6,11 @@ let quickSearchTxb = '#txtfilterSearch'
 let quickSearchBtn = 'button#divSearchButtons'
 let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
-
-let ticketNumberLb = 'div.mainRowFont div.VVAppttableIntdiv1 a span'
-let status1Lb = 'span[class~="label"][tooltip]'
-const dataFile = 'cypress/fixtures/dataCreated.json'
+let counterLb = 'div.MAFooterIntdiv11 span'
+let ticketNumberLb =
+    'span[ng-click="openVisitTicket(visit.TruckVisit_Id,visit.MTO_Id)"]'
+let containerNumberLb = 'span[ng-bind="eachmove.Unit_Num"]'
+let statusVBS = 'span[class~="label"][tooltip]'
 
 export class VisitsView {
     /**
@@ -59,13 +60,55 @@ export class VisitsView {
      */
 
     validateTicketNumber() {
-        cy.readFile(dataFile).then((obj) => {
-            cy.get(ticketNumberLb)
-                .should('have.length', 1)
-                .then(() => {
-                    cy.get(ticketNumberLb).should('have.text', obj.ticketNumber)
-                })
-        })
+        cy.get(ticketNumberLb)
+            .should('have.length', 1)
+            .then(() => {
+                cy.get(ticketNumberLb).should(
+                    'have.text',
+                    Cypress.env('ticket')
+                )
+            })
+    }
+
+    /**
+     * Validate the Container Number of the results
+     *
+     * @example
+     *    VisitsView.validateContainerNumber()
+     *    The first Container number should match the data stored in dataCreated.json
+     */
+
+    validateContainerNumber() {
+        cy.get(counterLb)
+            .should('have.text', 'Total Count: 1')
+            .then(() => {
+                cy.get(ticketNumberLb)
+                    .should('have.length', 1)
+                    .then(() => {
+                        cy.get(containerNumberLb).should(
+                            'have.text',
+                            Cypress.env('container')
+                        )
+                    })
+            })
+    }
+
+    /**
+     * Store the last ticket Number
+     *
+     * @example
+     *    VisitsView.storeTicketNumber()
+     *    Store the ticket number in dataCreated.json
+     */
+
+    storeTicketNumber() {
+        let ticket
+        cy.get(ticketNumberLb)
+            .last()
+            .then((item) => {
+                ticket = item.text().trim()
+                Cypress.env('ticket', ticket)
+            })
     }
 
     /**
@@ -74,14 +117,31 @@ export class VisitsView {
      * @example
      *    VisitsView.validateStatus()
      *    It matches the value of the appointment such as ‘*CONFIRMED’ etc.
-     *    First index:0 or the last index:1 position
      */
 
-    validateStatus(status, index) {
+    validateStatus(status) {
         cy.get(ticketNumberLb)
             .should('have.length', 1)
             .then(() => {
-                cy.get(status1Lb).eq(index).should('have.text', status)
+                cy.get(statusVBS).first().should('have.text', status)
+            })
+    }
+
+    /**
+     * Validate the status of an appointment rescheduled
+     *
+     * @example
+     *    VisitsView.validateTwoStatus('RESCHEDULED','*CONFIRMED')
+     *    It matches statuses of the appointments displayed such as ‘*CONFIRMED’ etc.
+     *
+     */
+
+    validateTwoStatus(status1, status2) {
+        cy.get(ticketNumberLb)
+            .should('have.length', 2)
+            .then(() => {
+                cy.get(statusVBS).first().should('have.text', status1)
+                cy.get(statusVBS).last().should('have.text', status2)
             })
     }
 }

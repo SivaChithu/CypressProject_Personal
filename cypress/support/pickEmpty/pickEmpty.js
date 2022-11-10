@@ -10,7 +10,7 @@ const visit = new VisitsView()
 And('The user creates a new Pick Empty Visit', () => {
     let bookingNumber, container
     addVisit.clickAddVisit()
-    addVisit.selectTruckingCompany('hoatram2')
+    addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))
     addVisit.selectMovetype('Pick Empty')
     bookingNumber = common.randomBookingNumber()

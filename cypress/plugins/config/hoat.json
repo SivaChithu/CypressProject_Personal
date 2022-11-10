@@ -5,5 +5,18 @@
     "password": "advent11",
     "availableStatus": "http://10.20.40.106:80/Imports/Post315Message",
     "booking": "http://10.20.40.106:80/Imports/Post301Message",
-    "terminal": "ETSOAK"
+    "truckingCompany": "hoatram2",
+    "terminal": "ETSOAK",
+    "container": "",
+    "ticket": "",
+    "line": "ONEY",
+    "iso": "22G1",
+    "bookingNumber": "",
+    "Location": "Warehouse 1",
+    "Street": "777 Brockton Avenue",
+    "City": "Abington",
+    "State": "MA",
+    "Zip": "2351",
+    "Country": "USA",
+    "plate": "TSR8114"
 }

@@ -7,11 +7,10 @@ let cancelBtn = 'button[title="Cancel"]'
 let okCancelBtn = 'button[ng-click="ok()"]'
 let cancelCancelBtn = 'ng-click="cancel()"'
 let rebookBtn = 'button[title="Rebook"]'
-let slotAppointmentSelector = 'select[id="apptSlot"]'
-let slotSelected = 'select[id="apptSlot"] option[selected="selected"]:enabled'
 let visitsCounterLb = '.navbar-right span'
 let nodataFountLb = '#Appttable div'
 let slotDd = 'select[title="Slot"]'
+let editVisitHeaderLb = 'div.panel-body-hack h4'
 
 export class Action extends AddVisit {
     /**
@@ -22,7 +21,11 @@ export class Action extends AddVisit {
      */
 
     editVisits() {
-        cy.get(editBtn).click({ force: true })
+        cy.get(editBtn)
+            .click({ force: true })
+            .then(() => {
+                cy.get(editVisitHeaderLb).should('contain.text', 'Edit Visit')
+            })
     }
 
     /**
@@ -63,68 +66,6 @@ export class Action extends AddVisit {
 
     rebookVisit() {
         cy.get(rebookBtn).click({ force: true })
-    }
-
-    /**
-     * Selects a new slot for the same day in Add visit form
-     *
-     * @example
-     *    Action.changeSlotAppointmentSameDay()
-     *  It throws and error if there are not more slots avaiable for the same day
-     */
-
-    changeSlotAppointmentSameDay() {
-        var day
-
-        cy.get(slotSelected)
-            .as('currentSlot')
-            .then((item) => {
-                let slotText = item.text().split(' ')
-                day = slotText[0]
-            })
-
-        cy.get('@currentSlot')
-            .next()
-            .then((item) => {
-                if (item.text().startsWith(day)) {
-                    cy.get(slotAppointmentSelector).select(item.val())
-                } else {
-                    throw new Error(
-                        'There are not more slots available for the same day'
-                    )
-                }
-            })
-    }
-
-    /**
-     * Selects a new slot for the following day in Add visit form
-     *
-     * @example
-     *    Action.changeSlotAppointmentAnotherDay()
-     *
-     */
-
-    changeSlotAppointmentAnotherDay() {
-        var day
-        var id = 0
-
-        cy.get(slotSelected).then((item) => {
-            let slotText = item.text().split(' ')
-            day = slotText[0]
-        })
-
-        cy.get(slotAppointmentSelector)
-            .as('slots')
-            .within(() => {
-                cy.get('option').each((item, index) => {
-                    if (item.text().startsWith(day)) {
-                        id = index + 1
-                    }
-                })
-            })
-            .then(() => {
-                cy.get('@slots').select(id)
-            })
     }
 
     /**

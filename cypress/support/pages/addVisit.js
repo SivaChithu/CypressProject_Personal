@@ -20,8 +20,6 @@ let stateTxb = 'input[placeholder="State"]'
 let zipCodeTxb = 'input[placeholder="Zip Code"]'
 let countryTxb = 'input[placeholder="Country"]'
 let plateTxb = 'input[placeholder="Plate"]'
-let driverNameTxb = 'input[placeholder="Driver first name"]'
-let driverLastNameTxb = 'input[placeholder="Driver last name"]'
 let saveBtn = 'button[ng-click="CreateUpdateVisit(false) "]'
 let saveCloseBtn = 'button[ng-click="CreateUpdateVisit(true)"]'
 let popUpMessageLb = 'span[ng-bind-html="Message"]'
@@ -30,7 +28,12 @@ let isoTxb = 'input[title="ISO Container Type"]'
 let pinTxb = 'input[title="Pin Number"]'
 let closeAlertBtn = 'button[ng-click="close()"]'
 let referenceTxt = 'input[title="Reference Number"]'
-const dataCreatedpath = 'cypress/fixtures/dataCreated.json'
+let datePickerBtn =
+    'div.flex-colm.move-input-20.ng-scope input + img.ui-datepicker-trigger'
+let currentDate = 'td.ui-datepicker-current-day a'
+let slotSelected = 'select[id="apptSlot"] option[selected="selected"]:enabled'
+let sealTxb = 'input[title="Seal-1"]'
+let addvisitForm = 'div.modal-content[modal-transclude=""]'
 
 export class AddVisit extends CommonFunctions {
     /**
@@ -41,10 +44,6 @@ export class AddVisit extends CommonFunctions {
      */
 
     clickAddVisit() {
-        cy.readFile(dataCreatedpath).then((obj) => {
-            obj.ticketNumber = ''
-            cy.writeFile(dataCreatedpath, obj)
-        })
         cy.get(addVisitBtn).click()
     }
 
@@ -85,6 +84,41 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     * Select the current day for Date Picker
+     *
+     * @example
+     *    AddVisit.DatePickerCurrentDay()
+     */
+
+    DatePickerCurrentDay() {
+        cy.get(datePickerBtn)
+            .click({ force: true })
+            .then(() => {
+                cy.get(currentDate).click({ force: true })
+            })
+    }
+
+    /**
+     * Selects a new Date for the following day in Add visit form
+     *
+     * @example
+     *    AddVisit.changeDateAppointmentAnotherDay()
+     *
+     */
+
+    changeDateAppointmentAnotherDay() {
+        cy.get(datePickerBtn)
+            .click({ force: true })
+            .then(() => {
+                cy.get(currentDate)
+                    .parent()
+                    .next('td')
+                    .children('a')
+                    .click({ force: true })
+            })
+    }
+
+    /**
      * Select Trucking Company
      *
      * @example
@@ -119,19 +153,6 @@ export class AddVisit extends CommonFunctions {
 
     selectMovetype(moveType) {
         cy.get(movetypeDb).first().select(moveType)
-    }
-
-    /**
-     * Type a random container in the textbox for Unit
-     *
-     * @example
-     *    addVisit.enterRandomContainer()
-     *
-     */
-
-    enterRandomContainer() {
-        let container = this.randomContainer()
-        cy.get(containerTxb).first().type(container)
     }
 
     /**
@@ -220,19 +241,15 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
-     * Type the Driver details based on the fixture file
+     * Type the Truck Plate
      *
      * @example
-     *    addVisit.enterDriverDetails()
+     *    addVisit.enterTruckPlate('TSR8114')
      *
      */
 
-    enterDriverDetails() {
-        cy.fixture('driver').then((driver) => {
-            cy.get(plateTxb).type(driver.Plate)
-            cy.get(driverNameTxb).type(driver.DriverName)
-            cy.get(driverLastNameTxb).type(driver.DriverLastName)
-        })
+    enterTruckPlate(plate) {
+        cy.get(plateTxb).type(plate)
     }
 
     /**
@@ -273,44 +290,13 @@ export class AddVisit extends CommonFunctions {
      *
      * @example
      *    addVisit.saveAndCloseVisit()
-     * Option 0: Save new ticket Number
-     * Option 1: Validate the Same ticket Number
-     * Option 2: Validate updated ticket Number
      */
 
-    saveAndCloseVisit(option) {
-        cy.get(saveCloseBtn).click()
-        cy.get(popUpMessageLb)
-            .should(
-                'contain.text',
-                'has been created awaiting terminal approval. Please check ticket status before arriving at the gate'
-            )
-            .then((text) => {
-                let aux = text.text()
-
-                let ticket = aux.substring(6, 23)
-
-                cy.readFile('cypress/fixtures/dataCreated.json').then((obj) => {
-                    if (option == 1) {
-                        expect(
-                            obj.ticketNumber,
-                            'SAME TICKET NUMBER ON RESCHEDULE'
-                        ).to.equal(ticket)
-                    } else if (option == 2) {
-                        expect(
-                            obj.ticketNumber,
-                            'DIFERENT TICKET NUMBER ON RESCHEDULE'
-                        ).to.not.equal(ticket)
-                    }
-                    obj.ticketNumber = ticket
-                    cy.writeFile('cypress/fixtures/dataCreated.json', obj).then(
-                        () => {
-                            cy.log('Ticket Number: ' + ticket)
-                        }
-                    )
-                })
-
-                cy.get(closeAlertBtn).last().click()
+    saveAndCloseVisit() {
+        cy.get(saveCloseBtn)
+            .click()
+            .then(() => {
+                cy.get(addvisitForm).should('not.be.visible')
             })
     }
 
@@ -326,5 +312,79 @@ export class AddVisit extends CommonFunctions {
         cy.get(referenceTxt)
             .type(bookingNumber)
             .should('have.value', bookingNumber)
+    }
+
+    /**
+     * Selects a new slot for the same day in Add visit form
+     *
+     * @example
+     *    addVisit.changeSlotAppointmentSameDay()
+     *  It throws and error if there are not more slots avaiable for the same day
+     */
+
+    changeSlotAppointmentSameDay() {
+        var day
+
+        cy.get(slotSelected)
+            .as('currentSlot')
+            .then((item) => {
+                let slotText = item.text().split(' ')
+                day = slotText[0]
+            })
+
+        cy.get('@currentSlot')
+            .next()
+            .then((item) => {
+                if (item.text().startsWith(day)) {
+                    cy.get(slotAppointmentSelector).select(item.val())
+                } else {
+                    throw new Error(
+                        'There are not more slots available for the same day'
+                    )
+                }
+            })
+    }
+
+    /**
+     * Selects a new slot for the following day in Add visit form
+     *
+     * @example
+     *    addVisit.changeSlotAppointmentAnotherDay()
+     *
+     */
+
+    changeSlotAppointmentAnotherDay() {
+        var day
+        var id = 0
+
+        cy.get(slotSelected).then((item) => {
+            let slotText = item.text().split(' ')
+            day = slotText[0]
+        })
+
+        cy.get(slotAppointmentSelector)
+            .as('slots')
+            .within(() => {
+                cy.get('option').each((item, index) => {
+                    if (item.text().startsWith(day)) {
+                        id = index + 1
+                    }
+                })
+            })
+            .then(() => {
+                cy.get('@slots').select(id)
+            })
+    }
+
+    /**
+     *  Enter the first seal Number
+     *
+     * @example
+     *    addVisit.enterSealNumber('Seal123')
+     *
+     */
+
+    enterSealNumber(seal) {
+        cy.get(sealTxb).clear().type(seal)
     }
 }

@@ -8,7 +8,7 @@ const common = new CommonFunctions()
 And('The user creates a new Pick Import Visit', () => {
     let container
     addVisit.clickAddVisit()
-    addVisit.selectTruckingCompany('hoatram2')
+    addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))
     addVisit.selectMovetype('Pick Import')
     container = addVisit.randomContainer()

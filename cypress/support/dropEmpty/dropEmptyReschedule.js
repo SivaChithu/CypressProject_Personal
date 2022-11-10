@@ -9,14 +9,17 @@ const action = new Action()
 const addVisit = new AddVisit()
 const advanceSearch = new AdvanceSearch()
 
-Then(
-    'The user reschedule the visit with a different slot in the same day',
-    () => {
-        action.editVisits()
-        action.changeSlotAppointmentSameDay()
-        addVisit.saveAndCloseVisit(1)
+Then('The user reschedule the visit by {string} in the same day', (option) => {
+    action.editVisits()
+    if (option == 'SLOT') {
+        addVisit.changeSlotAppointmentSameDay()
+    } else if (option == 'DATE') {
+        addVisit.enterSealNumber('test12345')
+        addVisit.DatePickerCurrentDay()
     }
-)
+
+    addVisit.saveAndCloseVisit(1)
+})
 
 Then('The user performs a new search to the last visit', () => {
     advanceSearch.openAdvanceSearch()
@@ -25,11 +28,12 @@ Then('The user performs a new search to the last visit', () => {
     advanceSearch.submitAdvanceSearch()
 })
 
-Then(
-    'The user reschedule the visit with a different slot in another day',
-    () => {
-        action.editVisits()
-        action.changeSlotAppointmentAnotherDay()
-        addVisit.saveAndCloseVisit(2)
+Then('The user reschedule the visit by {string} in different day', (option) => {
+    action.editVisits()
+    if (option == 'SLOT') {
+        addVisit.changeSlotAppointmentAnotherDay()
+    } else if (option == 'DATE') {
+        addVisit.changeDateAppointmentAnotherDay()
     }
-)
+    addVisit.saveAndCloseVisit(2)
+})

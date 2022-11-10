@@ -3,5 +3,17 @@
     "loginUrl": "http://pe1id.uatemodal.com/connect/token",
     "username": "Admin69260",
     "password": "advent12",
-    "terminal": "ETSOAK"
+    "truckingCompany": "hoatram2",
+    "terminal": "ETSOAK",
+    "container": "",
+    "line": "ONEY",
+    "iso": "22G1",
+    "bookingNumber": "",
+    "Location": "Warehouse 1",
+    "Street": "777 Brockton Avenue",
+    "City": "Abington",
+    "State": "MA",
+    "Zip": "2351",
+    "Country": "USA",
+    "plate": "TSR8114"
 }
