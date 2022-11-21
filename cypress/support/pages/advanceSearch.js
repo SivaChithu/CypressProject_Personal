@@ -35,7 +35,7 @@ export class AdvanceSearch {
      * Select the Filter to search the Tickets
      *
      * @example
-     *    VisitsView.selectTicketDropdown('Equal')
+     *    AdvanceSearch.selectTicketDropdown('Equal')
      *    It sets the dropdowns to be ‘Equal’, ‘StartsWith’,.. etc.
      */
 
@@ -47,19 +47,31 @@ export class AdvanceSearch {
      * Select the Filter to search the Containers
      *
      * @example
-     *    VisitsView.selectContainerDropdown('Equal')
+     *    AdvanceSearch.selectContainerDropdown('Equal')
      *    It sets the dropdowns to be ‘Equal’, ‘StartsWith’,.. etc.
      */
 
     selectContainerDropdown(value) {
+        cy.get(dropdownFilters).eq(9).select(value)
+    }
+
+    /**
+     * Select the Filter to search the Bookings
+     *
+     * @example
+     *    AdvanceSearch.selectBookingDropdown('Equal')
+     *    It sets the dropdowns to be ‘Equal’, ‘StartsWith’,.. etc.
+     */
+
+    selectBookingDropdown(value) {
         cy.get(dropdownFilters).eq(10).select(value)
     }
 
     /**
-     * Type the Ticket number stored in dataCreated.json
+     * Type the Ticket number stored in Cypress.env
      *
      * @example
-     *    VisitsView.enterTicketNumber()
+     *    AdvanceSearch.enterTicketNumber()
      *
      */
 
@@ -71,10 +83,10 @@ export class AdvanceSearch {
     }
 
     /**
-     * Type the Container number stored in dataCreated.json
+     * Type the Container number stored in Cypress.env
      *
      * @example
-     *    VisitsView.enterContainerNumber()
+     *    AdvanceSearch.enterContainerNumber()
      *
      */
 
@@ -86,10 +98,25 @@ export class AdvanceSearch {
     }
 
     /**
+     * Type the Booking number stored in Cypress.env
+     *
+     * @example
+     *    AdvanceSearch.enterBookingNumber()
+     *
+     */
+
+    enterBookingNumber() {
+        cy.get(filterInputTxb)
+            .eq(4)
+            .clear({ force: true })
+            .type(Cypress.env('bookingNumber'))
+    }
+
+    /**
      * Submit the Advance Search
      *
      * @example
-     *    VisitsView.submitAdvanceSearch()
+     *    AdvanceSearch.submitAdvanceSearch()
      *
      */
 

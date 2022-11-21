@@ -50,7 +50,7 @@ export class Action extends AddVisit {
 
     confirmCancel(option) {
         if (option) {
-            cy.get(okCancelBtn).click()
+            cy.get(okCancelBtn).click({ force: true })
         } else {
             cy.get(cancelCancelBtn).click()
         }

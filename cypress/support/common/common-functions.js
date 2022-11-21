@@ -44,12 +44,12 @@ export class CommonFunctions {
      *    CommonFunctions.postContainer('JMVP1234567')
      *
      */
-    postContainer(containerNumber) {
+    postContainer() {
         cy.readFile(availableStatusPayloadPath).then((obj) => {
             obj.msgdata[0].unitinfo = {
                 'terminal-cd': Cypress.env('terminal'),
                 'unit-cat': 'CONTAINER',
-                'unit-nbr': containerNumber,
+                'unit-nbr': Cypress.env('container'),
                 'unittypeISO-cd': '20H0',
                 'unitsztype-cd': '20H0',
                 'ownerline-cd': 'COS',
@@ -84,13 +84,10 @@ export class CommonFunctions {
      *
      */
     postBookingNumber() {
-        let booking
-        booking = this.randomBookingNumber()
-
         cy.readFile(bookingPath).then((obj) => {
             obj.msgdata[0].bookinginfo = {
                 'terminal-cd': Cypress.env('terminal'),
-                'booking-nbr': booking,
+                'booking-nbr': Cypress.env('bookingNumber'),
                 'bookingtype-cd': 'BOOKING',
                 'ownerline-scac': 'EGLV',
                 'ownerline-cd': 'EVG',

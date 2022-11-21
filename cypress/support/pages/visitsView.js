@@ -7,9 +7,9 @@ let quickSearchBtn = 'button#divSearchButtons'
 let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
 let counterLb = 'div.MAFooterIntdiv11 span'
-let ticketNumberLb =
-    'span[ng-click="openVisitTicket(visit.TruckVisit_Id,visit.MTO_Id)"]'
-let containerNumberLb = 'span[ng-bind="eachmove.Unit_Num"]'
+let ticketNumberLb = 'span[ng-click="openTicket(move.GateAppt_Id,move.MTO_Id)"]'
+let containerNumberLb = 'span[ng-bind="move.Unit_Num"]'
+let bookingNumberLb = `span[ng-bind="move.CargoRef_Num.length > BookingNumLength ? (move.CargoRef_Num.substr(0,(BookingNumLength-3)))+' ...' : move.CargoRef_Num"]`
 let statusVBS = 'span[class~="label"][tooltip]'
 
 export class VisitsView {
@@ -61,7 +61,7 @@ export class VisitsView {
 
     validateTicketNumber() {
         cy.get(ticketNumberLb)
-            .should('have.length', 1)
+            .should('have.length.at.least', 1)
             .then(() => {
                 cy.get(ticketNumberLb).should(
                     'have.text',
@@ -80,14 +80,37 @@ export class VisitsView {
 
     validateContainerNumber() {
         cy.get(counterLb)
-            .should('have.text', 'Total Count: 1')
+            .should('contain.text', 'Total Count: ')
             .then(() => {
                 cy.get(ticketNumberLb)
-                    .should('have.length', 1)
+                    .should('have.length.at.least', 1)
                     .then(() => {
                         cy.get(containerNumberLb).should(
                             'have.text',
                             Cypress.env('container')
+                        )
+                    })
+            })
+    }
+
+    /**
+     * Validate the Booking Number of the results
+     *
+     * @example
+     *    VisitsView.validateBookingNumber()
+     *    The first Booking number should match the data stored in Cypress.env
+     */
+
+    validateBookingNumber() {
+        cy.get(counterLb)
+            .should('contain.text', 'Total Count: ')
+            .then(() => {
+                cy.get(ticketNumberLb)
+                    .should('have.length.at.least', 1)
+                    .then(() => {
+                        cy.get(bookingNumberLb + ':first').should(
+                            'have.text',
+                            Cypress.env('bookingNumber')
                         )
                     })
             })
@@ -102,7 +125,7 @@ export class VisitsView {
      */
 
     storeTicketNumber() {
-        let ticket
+        let ticket = ''
         cy.get(ticketNumberLb)
             .last()
             .then((item) => {
@@ -121,9 +144,9 @@ export class VisitsView {
 
     validateStatus(status) {
         cy.get(ticketNumberLb)
-            .should('have.length', 1)
+            .should('have.length.at.least', 1)
             .then(() => {
-                cy.get(statusVBS).first().should('have.text', status)
+                cy.get(statusVBS).should('have.text', status)
             })
     }
 
@@ -138,7 +161,7 @@ export class VisitsView {
 
     validateTwoStatus(status1, status2) {
         cy.get(ticketNumberLb)
-            .should('have.length', 2)
+            .should('have.length.at.least', 2)
             .then(() => {
                 cy.get(statusVBS).first().should('have.text', status1)
                 cy.get(statusVBS).last().should('have.text', status2)

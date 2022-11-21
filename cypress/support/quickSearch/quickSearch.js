@@ -1,14 +1,14 @@
 /// <reference types= "cypress" />
 
 import { And, Then } from 'cypress-cucumber-preprocessor/steps'
-import { VisitsView } from '../pages/visitsView'
+import { MovesView } from '../pages/movesView'
 
-const visit = new VisitsView()
+const move = new MovesView()
 
 And('The user performs a quick search to find a truck plate', () => {
-    visit.performQuickSearch('TRPCLA-0521-46102')
+    move.performQuickSearch('TRPCLA-0521-46102')
 })
 
 Then('The results will be narrowed to match the search criteria', () => {
-    visit.validateTruckPlate('abcd4223')
+    move.validateTruckPlate('abcd4223')
 })

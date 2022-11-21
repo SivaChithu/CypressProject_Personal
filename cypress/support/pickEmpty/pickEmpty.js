@@ -1,33 +1,30 @@
 import { AddVisit } from '../pages/addVisit'
-import { And } from 'cypress-cucumber-preprocessor/steps'
+import { Given, And } from 'cypress-cucumber-preprocessor/steps'
 import { CommonFunctions } from '../common/common-functions'
-import { VisitsView } from '../pages/visitsView'
+import { MovesView } from '../pages/movesView'
 
 const addVisit = new AddVisit()
 const common = new CommonFunctions()
-const visit = new VisitsView()
+const move = new MovesView()
 
-And('The user creates a new Pick Empty Visit', () => {
-    let bookingNumber, container
+Given('The user creates a new Pick Empty Visit', () => {
+    let bookingNumber = common.randomBookingNumber()
+    Cypress.env('bookingNumber', bookingNumber)
     addVisit.clickAddVisit()
     addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))
     addVisit.selectMovetype('Pick Empty')
-    bookingNumber = common.randomBookingNumber()
-    common.postBookingNumber(bookingNumber)
-    addVisit.enterReference(bookingNumber)
-    container = addVisit.randomContainer()
-    common.postContainer(container)
-    addVisit.enterContainer(container)
-    addVisit.selectSlotAppointment(1)
+    common.postBookingNumber()
+    addVisit.enterReference()
+    addVisit.DatePickerCurrentDay()
     addVisit.validateSaveButtons()
-    addVisit.saveAndCloseVisit(0)
+    addVisit.saveAndCloseVisit()
 })
 
 And(
     'The Appointment is displayed with {string} status for Pick Empty',
     (status) => {
-        visit.validateTicketNumber()
-        visit.validateStatus(status, 1)
+        move.validateTicketNumber()
+        move.validateStatus(status, 1)
     }
 )

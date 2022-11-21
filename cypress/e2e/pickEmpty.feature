@@ -4,38 +4,37 @@ Feature: Create a Pick Empty transanction
     then be able to perform various use cases such as reschedule, cancel 
     and rebook in the appointment
 
-@visits
+@moves
 Scenario: Create a Pick Empty appointment
-    And The user creates a new Pick Empty Visit
-	Then The user searches the visit created
-	And The Appointment is displayed with 'CONFIRMED' status
-
-@visits
-Scenario: Reschedule Pick Import appointment for the same day
-	Then The user searches the visit created
-	And The Appointment is displayed with 'CONFIRMED' status
-	Then The user reschedule the visit with a different slot in the same day
-	And The Appointment is displayed with 'RESCHEDULED' status for Pick Empty
-
-@visits
-Scenario: Reschedule Pick Import appointment for Another day
-	Then The user searches the visit created
-	And The Appointment is displayed with 'RESCHEDULED' status for Pick Empty
-	Then The user reschedule the visit with a different slot in another day
-	And The user performs a new search to the last visit
-	And The Appointment is displayed with 'CONFIRMED' status
-
-@visits
-Scenario: Cancel Pick Import appointment 
-	Then The user searches the visit created
-	And The Appointment is displayed with 'CONFIRMED' status
-	Then The user cancels the appointment
-	And The Appointment is not displayed in Visits
+    Given The user creates a new Pick Empty Visit
+	When The user searches the visit created by 'BOOKING'
+	And The Appointment is displayed with '*CONFIRMED' status
 
 @moves
-Scenario: Rebook canceled Pick Import appointment 
-	Then The user searches the visit created
-	And The move is displayed with 'CANCELED' status
-	Then The user rebooks the appointment
+Scenario: Reschedule Pick Empty appointment for the same day
+	When The user searches the visit created by 'BOOKING'
+	And The Appointment is displayed with '*CONFIRMED' status
+	Then The user 'EDIT' the visit by 'DATE' in the same day
+	And The Appointment is displayed with '*CONFIRMED' status
+
+@moves
+Scenario: Reschedule Pick Empty appointment for Another day
+	When The user searches the visit created by 'BOOKING'
+	And The Appointment is displayed with '*CONFIRMED' status
+	Then The user reschedule the visit by 'DATE' in different day
+	And The Appointments are displayed with 'RESCHEDULED' and '*CONFIRMED' status
+
+@moves
+Scenario: Cancel Pick Empty appointment 
+	When The user searches the visit created by 'TICKET'
+	And The Appointment is displayed with '*CONFIRMED' status
+	Then The user cancels the appointment
+	And The Appointment is displayed with 'CANCELED' status
+
+@moves
+Scenario: Rebook canceled Pick Empty appointment 
+	When The user searches the visit created by 'TICKET'
+	And The Appointment is displayed with 'CANCELED' status
+	Then The user 'RESCHEDULE' the visit by 'DATE' in the same day
 	Then The user performs a new search to the last visit
-	And The move is displayed with 'CONFIRMED' status
+	And The Appointment is displayed with 'REBOOKED' status

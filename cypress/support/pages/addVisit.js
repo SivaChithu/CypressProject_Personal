@@ -163,8 +163,11 @@ export class AddVisit extends CommonFunctions {
      *
      */
 
-    enterContainer(containerNumber) {
-        cy.get(containerTxb).first().type(containerNumber)
+    enterContainer() {
+        cy.get(containerTxb)
+            .first()
+            .type(Cypress.env('container'))
+            .should('have.value', Cypress.env('container'))
     }
 
     /**
@@ -175,11 +178,11 @@ export class AddVisit extends CommonFunctions {
      *
      */
 
-    enterLine(lineName) {
+    enterLine() {
         cy.get(lineTxb)
             .as('textbox')
             .first()
-            .type(lineName)
+            .type(Cypress.env('line'))
             .then(() => {
                 cy.get('@textbox').first().next().children().click()
             })
@@ -193,8 +196,8 @@ export class AddVisit extends CommonFunctions {
      *
      */
 
-    enterISO(isoType) {
-        cy.get(isoTxb).first().type(isoType)
+    enterISO() {
+        cy.get(isoTxb).first().type(Cypress.env('iso'))
     }
 
     /**
@@ -248,8 +251,8 @@ export class AddVisit extends CommonFunctions {
      *
      */
 
-    enterTruckPlate(plate) {
-        cy.get(plateTxb).type(plate)
+    enterTruckPlate() {
+        cy.get(plateTxb).type(Cypress.env('plate'))
     }
 
     /**
@@ -308,10 +311,10 @@ export class AddVisit extends CommonFunctions {
      *
      */
 
-    enterReference(bookingNumber) {
+    enterReference() {
         cy.get(referenceTxt)
-            .type(bookingNumber)
-            .should('have.value', bookingNumber)
+            .type(Cypress.env('bookingNumber'))
+            .should('have.value', Cypress.env('bookingNumber'))
     }
 
     /**

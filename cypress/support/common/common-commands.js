@@ -1,11 +1,19 @@
 import { Login } from '../pages/Login'
 import { Menu } from '../pages/Menu'
 import { CommonFunctions } from '../common/common-functions'
-import { Given, When } from 'cypress-cucumber-preprocessor/steps'
+import { Given, When, And, Then } from 'cypress-cucumber-preprocessor/steps'
+import { AdvanceSearch } from '../pages/advanceSearch'
+import { MovesView } from '../pages/movesView'
+import { Action } from '../pages/action'
+import { AddVisit } from '../pages/addVisit'
 
 let login = new Login()
 let commonFunctions = new CommonFunctions()
-const menu = new Menu()
+let menu = new Menu()
+let advanceSearch = new AdvanceSearch()
+let move = new MovesView()
+let action = new Action()
+let addVisit = new AddVisit()
 
 When('The user clicks on {string}', (menuItem) => {
     menu.displayMenu()
@@ -18,4 +26,80 @@ Given('that the user logged in the application', () => {
     login.password(Cypress.env('password'))
     login.loginButton()
     commonFunctions.loadingConfirmation()
+})
+
+When('The user searches the visit created by {string}', (option) => {
+    advanceSearch.displayToolBoxSearch()
+    advanceSearch.openAdvanceSearch()
+    if (option === 'CONTAINER') {
+        advanceSearch.selectContainerDropdown('Equal')
+        advanceSearch.enterContainerNumber()
+        advanceSearch.submitAdvanceSearch()
+        move.validateContainerNumber()
+    } else if (option === 'TICKET') {
+        advanceSearch.selectTicketDropdown('Equal')
+        advanceSearch.enterTicketNumber()
+        advanceSearch.submitAdvanceSearch()
+        move.validateTicketNumber()
+    } else if (option === 'BOOKING') {
+        advanceSearch.selectBookingDropdown('Equal')
+        advanceSearch.enterBookingNumber()
+        advanceSearch.submitAdvanceSearch()
+        move.validateBookingNumber()
+    }
+    move.storeTicketNumber()
+})
+
+And('The Appointment is displayed with {string} status', (status) => {
+    move.validateStatus(status)
+})
+
+Then(
+    'The Appointments are displayed with {string} and {string} status',
+    (statusVBS, statusTOS) => {
+        move.validateTwoStatus(statusVBS, statusTOS)
+        move.storeTicketNumber()
+    }
+)
+
+Then('The user cancels the appointment', () => {
+    action.cancelVisit()
+    action.confirmCancel(true)
+    commonFunctions.loadingConfirmation()
+})
+
+Then(
+    'The user {string} the visit by {string} in the same day',
+    (editType, option) => {
+        if (editType === 'EDIT') {
+            action.editVisits()
+        } else if (editType === 'RESCHEDULE') {
+            action.rebookVisit()
+        }
+        if (option === 'SLOT') {
+            addVisit.changeSlotAppointmentSameDay()
+        } else if (option === 'DATE') {
+            addVisit.DatePickerCurrentDay()
+        }
+
+        addVisit.saveAndCloseVisit(1)
+    }
+)
+
+Then('The user performs a new search to the last visit', () => {
+    advanceSearch.openAdvanceSearch()
+    advanceSearch.selectTicketDropdown('Equal')
+    advanceSearch.enterTicketNumber()
+    advanceSearch.submitAdvanceSearch()
+})
+
+Then('The user reschedule the visit by {string} in different day', (option) => {
+    action.editVisits()
+    if (option === 'SLOT') {
+        addVisit.changeSlotAppointmentAnotherDay()
+    } else if (option === 'DATE') {
+        addVisit.changeDateAppointmentAnotherDay()
+    }
+    addVisit.saveAndCloseVisit()
+    move.storeTicketNumber()
 })
