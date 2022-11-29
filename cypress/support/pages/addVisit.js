@@ -171,6 +171,21 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     * Type the container number in the textbox for Unit
+     *
+     * @example
+     *    addVisit.enterContainer('RNDM9874685')
+     *
+     */
+
+    enterContainerWithDelay() {
+        cy.get(containerTxb)
+            .first()
+            .type(Cypress.env('container'), { delay: 1000 })
+            .should('have.value', Cypress.env('container'))
+    }
+
+    /**
      * Introduce a Shipping Line
      *
      * @example
@@ -256,6 +271,18 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     * Type the Truck Plate
+     *
+     * @example
+     *    addVisit.enterTruckPlate('TSR8114')
+     *
+     */
+
+    enterTruckPlateWithDelay() {
+        cy.get(plateTxb).type(Cypress.env('plate'), { delay: 1000 })
+    }
+
+    /**
      * Validate disabled status for Save and Save&Close buttons
      *
      * @example
@@ -314,6 +341,20 @@ export class AddVisit extends CommonFunctions {
     enterReference() {
         cy.get(referenceTxt)
             .type(Cypress.env('bookingNumber'))
+            .should('have.value', Cypress.env('bookingNumber'))
+    }
+
+    /**
+     * Enter a booking number as part of the visit with delay
+     *
+     * @example
+     *    addVisit.enterReferenceWithDelay('BOOK4516934')
+     *
+     */
+
+    enterReferenceWithDelay() {
+        cy.get(referenceTxt)
+            .type(Cypress.env('bookingNumber'), { delay: 1000 })
             .should('have.value', Cypress.env('bookingNumber'))
     }
 
