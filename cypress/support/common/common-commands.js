@@ -1,3 +1,4 @@
+/* eslint-disable cypress/no-unnecessary-waiting */
 import { Login } from '../pages/Login'
 import { Menu } from '../pages/Menu'
 import { CommonFunctions } from '../common/common-functions'
@@ -46,17 +47,57 @@ When('The user searches the visit created by {string}', (option) => {
         advanceSearch.enterBookingNumber()
         advanceSearch.submitAdvanceSearch()
         move.validateBookingNumber()
+    } else if (option === 'CONTAINER RESCHEDULED') {
+        advanceSearch.selectContainerDropdown('Equal')
+        advanceSearch.enterContainerNumber()
+        advanceSearch.submitAdvanceSearch()
+        move.validateContainerNumber()
     }
+
+    move.storeTicketNumber()
+})
+
+Then(
+    'The user filters by Move Status {string} in advance search',
+    (moveStatus) => {
+        advanceSearch.displayToolBoxSearch()
+        advanceSearch.openAdvanceSearch()
+        advanceSearch.selectMoveStatusDropdown('Equal')
+        advanceSearch.selectMoveStatusValue(moveStatus)
+        advanceSearch.submitAdvanceSearch()
+        move.storeTicketNumber()
+    }
+)
+
+And('The ticket number is stored', () => {
+    move.storeTicketNumber()
+})
+
+Then(
+    'The user filters by Move Status {string} in advance search',
+    (moveStatus) => {
+        advanceSearch.displayToolBoxSearch()
+        advanceSearch.openAdvanceSearch()
+        advanceSearch.selectMoveStatusDropdown('Equal')
+        advanceSearch.selectMoveStatusValue(moveStatus)
+        advanceSearch.submitAdvanceSearch()
+        move.storeTicketNumber()
+    }
+)
+
+And('The ticket number is stored', () => {
     move.storeTicketNumber()
 })
 
 And('The Appointment is displayed with {string} status', (status) => {
+    cy.wait(8000)
     move.validateStatus(status)
 })
 
 Then(
     'The Appointments are displayed with {string} and {string} status',
     (statusVBS, statusTOS) => {
+        cy.wait(5000)
         move.validateTwoStatus(statusVBS, statusTOS)
         move.storeTicketNumber()
     }
@@ -73,11 +114,15 @@ Then(
     (editType, option) => {
         if (editType === 'EDIT') {
             action.editVisits()
-        } else if (editType === 'RESCHEDULE') {
+        } else if (editType === 'REBOOK') {
             action.rebookVisit()
         }
         if (option === 'SLOT') {
-            addVisit.changeSlotAppointmentSameDay()
+            if (editType === 'REBOOK') {
+                addVisit.selectNewSlotAppointment(1)
+            } else {
+                addVisit.changeSlotAppointmentSameDay()
+            }
         } else if (option === 'DATE') {
             addVisit.DatePickerCurrentDay()
         }
@@ -86,12 +131,24 @@ Then(
     }
 )
 
-Then('The user performs a new search to the last visit', () => {
-    advanceSearch.openAdvanceSearch()
-    advanceSearch.selectTicketDropdown('Equal')
-    advanceSearch.enterTicketNumber()
-    advanceSearch.submitAdvanceSearch()
-})
+Then(
+    'The user performs a new search to the last visit by {string}',
+    (option) => {
+        advanceSearch.openAdvanceSearch()
+        advanceSearch.clearAdvanceSearch()
+        if (option === 'TICKET') {
+            advanceSearch.selectTicketDropdown('Equal')
+            advanceSearch.enterTicketNumber()
+        } else if (option === 'CONTAINER') {
+            advanceSearch.selectContainerDropdown('Equal')
+            advanceSearch.enterContainerNumber()
+        } else if (option === 'BOOKING') {
+            advanceSearch.selectBookingDropdown('Equal')
+            advanceSearch.enterBookingNumber()
+        }
+        advanceSearch.submitAdvanceSearch()
+    }
+)
 
 Then('The user reschedule the visit by {string} in different day', (option) => {
     action.editVisits()

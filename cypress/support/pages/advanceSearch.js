@@ -7,6 +7,11 @@ let filterInputTxb =
 let submitAdvanceSearchBtn = 'button[ng-click="okSearch()"]'
 let searchDropdownLb = 'div.grid-headerNew #labelsearch'
 let ticketNumberLb = '#divFilterPart2 div:nth-child(2) div span'
+let moveStatusAllDd =
+    'isteven-multi-select span button[ng-disabled="disable-button"]'
+let moveStatusSelection =
+    'div.checkboxLayer.show div.checkBoxContainer div.multiSelectItem input + span'
+let searchBar = 'div#SearchId'
 
 export class AdvanceSearch {
     /**
@@ -14,10 +19,16 @@ export class AdvanceSearch {
      *
      * @example
      *    AdvanceSearch.displayToolBoxSearch()
+     *    Validates if the search bar is displayed already
+     *    before performing the action
      */
 
     displayToolBoxSearch() {
-        cy.get(searchDropdownLb).click()
+        cy.get(searchBar).then((item) => {
+            if (item.hasClass('ng-hide')) {
+                cy.get(searchDropdownLb).click()
+            }
+        })
     }
 
     /**
@@ -53,6 +64,37 @@ export class AdvanceSearch {
 
     selectContainerDropdown(value) {
         cy.get(dropdownFilters).eq(9).select(value)
+    }
+
+    /**
+     * Select the Filter to search by Move status
+     *
+     * @example
+     *    AdvanceSearch.selectMoveStatusDropdown('Equal')
+     *    It sets the dropdowns to be ‘Equal’, ‘StartsWith’,.. etc.
+     */
+
+    selectMoveStatusDropdown(value) {
+        cy.get(dropdownFilters).eq(4).select(value)
+    }
+
+    /**
+     * Select the Status to search by Move status
+     *
+     * @example
+     *    AdvanceSearch.selectMoveStatusValue('CONFIRMED')
+     *    It selects the status to search such as ‘REBOOK’, ‘CONFIRMED’,.. etc.
+     */
+
+    selectMoveStatusValue(value) {
+        cy.get(moveStatusAllDd)
+            .eq(3)
+            .click({ force: true })
+            .then(() => {
+                cy.get(moveStatusSelection)
+                    .contains(value)
+                    .click({ force: true })
+            })
     }
 
     /**
@@ -95,6 +137,18 @@ export class AdvanceSearch {
             .eq(3)
             .clear({ force: true })
             .type(Cypress.env('container'))
+    }
+
+    /**
+     * Clear the Data set in the textboxes of Advance Search
+     *
+     * @example
+     *    AdvanceSearch.clearAdvanceSearch()
+     *
+     */
+
+    clearAdvanceSearch() {
+        cy.get(filterInputTxb).clear({ force: true, multiple: true })
     }
 
     /**

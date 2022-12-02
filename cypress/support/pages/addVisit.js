@@ -5,12 +5,15 @@ import { CommonFunctions } from '../common/common-functions'
 let terminalBoxSelector = "select[ng-model='mdlAddEdit.ActiveTerminal']"
 let testFieldSelector = "input[ng-change='PreValidate($index)']"
 let slotAppointmentSelector = "select[id='apptSlot']"
+let newSlotAppointmentSelector = "select[title='Slot']"
+let checkAllBox = 'input#chkRebookAll'
 let addVisitBtn = 'span[ng-click="openAddEdit()"]'
 let truckingCompanyDd = 'select[title="Trucking Company"]'
 let dropMovesRbtn = 'input[name="dropoffgroup"]'
 let pickMovesRbtn = 'input[name="pickupgroup"]'
 let moveForms = 'div[ng-repeat="move in mdlAddEdit.moves track by $index"]'
-let containerTxb = 'input[title="Unit"]'
+let containerTxb =
+    '.move > div:nth-child(2) > div:nth-child(6) > div:nth-child(1) > input:nth-child(1)'
 let chassisDd = 'select[ng-model="move.Chassis"]'
 let movetypeDb = 'select[title="Move Type"]'
 let locationNameTxb = 'input[placeholder="Location name"]'
@@ -30,10 +33,11 @@ let closeAlertBtn = 'button[ng-click="close()"]'
 let referenceTxt = 'input[title="Reference Number"]'
 let datePickerBtn =
     'div.flex-colm.move-input-20.ng-scope input + img.ui-datepicker-trigger'
-let currentDate = 'td.ui-datepicker-current-day a'
+let currentDate = '.ui-datepicker-days-cell-over .ui-state-default'
 let slotSelected = 'select[id="apptSlot"] option[selected="selected"]:enabled'
 let sealTxb = 'input[title="Seal-1"]'
 let addvisitForm = 'div.modal-content[modal-transclude=""]'
+let calendarTb = 'table.ui-datepicker-calendar tbody'
 
 export class AddVisit extends CommonFunctions {
     /**
@@ -84,6 +88,19 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     * Select the first available slot appointment when rebook
+     *
+     * @example
+     *    AddVisit.selectSlotAppointment()
+     *    This will select the first slot appointmen available
+     */
+
+    selectNewSlotAppointment(index) {
+        cy.get(newSlotAppointmentSelector).should('be.visible').select(index)
+        cy.get(checkAllBox).should('be.visible').click()
+    }
+
+    /**
      * Select the current day for Date Picker
      *
      * @example
@@ -94,7 +111,11 @@ export class AddVisit extends CommonFunctions {
         cy.get(datePickerBtn)
             .click({ force: true })
             .then(() => {
-                cy.get(currentDate).click({ force: true })
+                cy.get(calendarTb)
+                    .should('be.visible')
+                    .then(() => {
+                        cy.get(currentDate).click({ force: true })
+                    })
             })
     }
 
@@ -141,6 +162,7 @@ export class AddVisit extends CommonFunctions {
         cy.get(dropMovesRbtn).eq(1).click().should('be.checked')
         cy.get(moveForms).should('have.length.at.least', 2)
         cy.get(pickMovesRbtn).first().click().should('be.checked')
+        cy.get(moveForms).should('have.length.below', 2)
     }
 
     /**
@@ -152,7 +174,16 @@ export class AddVisit extends CommonFunctions {
      */
 
     selectMovetype(moveType) {
-        cy.get(movetypeDb).first().select(moveType)
+        cy.get(movetypeDb)
+            .as('move')
+            .first()
+            .select(moveType)
+            .then(() => {
+                cy.get('@move')
+                    .first()
+                    .find(':selected')
+                    .should('have.text', moveType)
+            })
     }
 
     /**
@@ -165,9 +196,15 @@ export class AddVisit extends CommonFunctions {
 
     enterContainer() {
         cy.get(containerTxb)
+            .as('container')
             .first()
-            .type(Cypress.env('container'))
-            .should('have.value', Cypress.env('container'))
+            .should('not.be.disabled')
+            .then(() => {
+                cy.get('@container')
+                    .first()
+                    .type(Cypress.env('container'))
+                    .should('have.value', Cypress.env('container'))
+            })
     }
 
     /**
@@ -177,7 +214,6 @@ export class AddVisit extends CommonFunctions {
      *    addVisit.enterContainer('RNDM9874685')
      *
      */
-
     enterContainerWithDelay() {
         cy.get(containerTxb)
             .first()
@@ -197,9 +233,15 @@ export class AddVisit extends CommonFunctions {
         cy.get(lineTxb)
             .as('textbox')
             .first()
+            .should('be.enabled')
             .type(Cypress.env('line'))
             .then(() => {
                 cy.get('@textbox').first().next().children().click()
+            })
+            .then(() => {
+                cy.get('@textbox')
+                    .first()
+                    .should('have.value', Cypress.env('line'))
             })
     }
 
@@ -212,7 +254,7 @@ export class AddVisit extends CommonFunctions {
      */
 
     enterISO() {
-        cy.get(isoTxb).first().type(Cypress.env('iso'))
+        cy.get(isoTxb).first().should('be.enabled').type(Cypress.env('iso'))
     }
 
     /**
@@ -236,7 +278,10 @@ export class AddVisit extends CommonFunctions {
      */
 
     selectOwnChassis() {
-        cy.get(chassisDd).select('string:O')
+        cy.get(chassisDd)
+            .should('be.enabled')
+            .select('string:O')
+            .should('have.value', 'string:O')
     }
 
     /**
@@ -367,13 +412,14 @@ export class AddVisit extends CommonFunctions {
      */
 
     changeSlotAppointmentSameDay() {
-        var day
-
+        var day = ''
         cy.get(slotSelected)
             .as('currentSlot')
             .then((item) => {
-                let slotText = item.text().split(' ')
-                day = slotText[0]
+                if (item.find(slotSelected).length > 0) {
+                    let slotText = item.text().split(' ')
+                    day = slotText[0]
+                }
             })
 
         cy.get('@currentSlot')
@@ -398,9 +444,8 @@ export class AddVisit extends CommonFunctions {
      */
 
     changeSlotAppointmentAnotherDay() {
-        var day
+        var day = ''
         var id = 0
-
         cy.get(slotSelected).then((item) => {
             let slotText = item.text().split(' ')
             day = slotText[0]

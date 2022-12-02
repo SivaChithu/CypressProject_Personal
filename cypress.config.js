@@ -22,19 +22,6 @@ module.exports = defineConfig({
             const environment = config.env.version || 'hoat'
             config.env = require(`./cypress/plugins/config/${environment}.json`)
             config.baseUrl = config.env.baseUrl
-            const paths = path.join(__dirname, 'dataCreated.json')
-            let dataStored = {
-                ticketNumber: '',
-            }
-            let data = JSON.stringify(dataStored, null, 2)
-
-            if (!fs.existsSync(paths)) {
-                fs.writeFile(paths, data, (err) => {
-                    if (err) throw err
-                    console.log('Data written to file')
-                })
-            }
-
             on('file:preprocessor', cucumber())
             return config
         },

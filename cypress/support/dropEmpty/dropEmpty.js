@@ -1,4 +1,5 @@
 /// <reference types= "cypress" />
+/* eslint-disable cypress/no-unnecessary-waiting */
 
 import { Given } from 'cypress-cucumber-preprocessor/steps'
 import { AddVisit } from '../pages/addVisit'
@@ -13,6 +14,7 @@ Given('The user creates a new Drop Empty Visit', () => {
     addVisit.selectTerminal(Cypress.env('terminal'))
     addVisit.selectSingleDropMove()
     addVisit.selectMovetype('Drop Empty')
+    cy.wait(5000)
     addVisit.enterContainer(container)
     addVisit.enterLine()
     addVisit.selectOwnChassis()

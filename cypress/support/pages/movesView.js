@@ -11,6 +11,7 @@ let ticketNumberLb = 'span[ng-click="openTicket(move.GateAppt_Id,move.MTO_Id)"]'
 let containerNumberLb = 'span[ng-bind="move.Unit_Num"]'
 let bookingNumberLb = `span[ng-bind="move.CargoRef_Num.length > BookingNumLength ? (move.CargoRef_Num.substr(0,(BookingNumLength-3)))+' ...' : move.CargoRef_Num"]`
 let statusVBS = 'span[class~="label"][tooltip]'
+let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
 
 export class MovesView {
     /**
@@ -144,9 +145,9 @@ export class MovesView {
 
     validateStatus(status) {
         cy.get(ticketNumberLb)
-            .should('have.length.at.least', 1)
+            .should('have.length', 1)
             .then(() => {
-                cy.get(statusVBS).should('have.text', status)
+                cy.get(statusVBS).first().should('have.text', status)
             })
     }
 
@@ -164,7 +165,19 @@ export class MovesView {
             .should('have.length.at.least', 2)
             .then(() => {
                 cy.get(statusVBS).first().should('have.text', status1)
-                cy.get(statusVBS).last().should('have.text', status2)
+                cy.get(statusVBS).eq(1).should('have.text', status2)
             })
+    }
+
+    /**
+     * Sorts the results by Status
+     *
+     * @example
+     *    MovesView.sortStatus()
+     *
+     */
+
+    sortStatus() {
+        cy.get(sortStatusBtn).click({ force: true })
     }
 }

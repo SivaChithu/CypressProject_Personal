@@ -1,7 +1,7 @@
 Feature: Create a Pick Empty transanction
 	As a trucker user already logged to the application
 	I want to go to create a Pick Empty appointment in Visits view
-    then be able to perform various use cases such as reschedule, cancel 
+    then be able to perform various use cases such as rebook, cancel 
     and rebook in the appointment
 
 @moves
@@ -35,6 +35,6 @@ Scenario: Cancel Pick Empty appointment
 Scenario: Rebook canceled Pick Empty appointment 
 	When The user searches the visit created by 'TICKET'
 	And The Appointment is displayed with 'CANCELED' status
-	Then The user 'RESCHEDULE' the visit by 'DATE' in the same day
-	Then The user performs a new search to the last visit
-	And The Appointment is displayed with 'REBOOKED' status
+	Then The user 'REBOOK' the visit by 'DATE' in the same day
+	Then The user performs a new search to the last visit by 'BOOKING'
+	And The Appointments are displayed with 'RESCHEDULED' and '*CONFIRMED' status
