@@ -1,6 +1,7 @@
 /// <reference types= "cypress" />
 
 let advanceSearchDd = 'span#divSearchButtons'
+let quickSearchIcon = 'button[ng-click="quickSearchFilter()"]'
 let dropdownFilters = 'select.filterinputStyle'
 let filterInputTxb =
     '#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
@@ -176,5 +177,17 @@ export class AdvanceSearch {
 
     submitAdvanceSearch() {
         cy.get(submitAdvanceSearchBtn).click()
+    }
+
+    /**
+     * Submit the Quick Search
+     *
+     * @example
+     *    AdvanceSearch.submitQuickSearch()
+     *
+     */
+
+    submitQuickSearch() {
+        cy.get(quickSearchIcon).click()
     }
 }

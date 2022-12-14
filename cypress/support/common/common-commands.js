@@ -85,13 +85,25 @@ Then(
     }
 )
 
-And('The ticket number is stored', () => {
-    move.storeTicketNumber()
+And('The user resets the filters', () => {
+    move.resetFilters()
 })
 
 And('The Appointment is displayed with {string} status', (status) => {
     cy.wait(8000)
     move.validateStatus(status)
+})
+
+And(
+    'the user reload the page to wait TOS Confirmation to get {string}',
+    (status) => {
+        move.waitVBSStatus(status)
+    }
+)
+
+And('the user reload the page to wait TOS Confirmation', () => {
+    cy.wait(12000)
+    move.waitVBSStatus()
 })
 
 Then(

@@ -5,7 +5,7 @@ Feature: Create a Pick Import transanction
 
 @moves
 Scenario: Create a Pick Import appointment
-    Given The user creates a new Pick Import Visit
+    Given The user creates a new Pick Import Visit for ETSOAK
 	When The user searches the visit created by 'CONTAINER'
 	Then The Appointment is displayed with 'CONFIRMED' status
 

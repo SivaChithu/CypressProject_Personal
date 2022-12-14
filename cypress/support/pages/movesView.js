@@ -1,4 +1,5 @@
 /// <reference types= "cypress" />
+/* eslint-disable cypress/no-unnecessary-waiting */
 
 let titleLb = 'h1.TMIntHeader2 span'
 let searchDropdownLb = 'div.grid-headerNew #labelsearch'
@@ -12,6 +13,7 @@ let containerNumberLb = 'span[ng-bind="move.Unit_Num"]'
 let bookingNumberLb = `span[ng-bind="move.CargoRef_Num.length > BookingNumLength ? (move.CargoRef_Num.substr(0,(BookingNumLength-3)))+' ...' : move.CargoRef_Num"]`
 let statusVBS = 'span[class~="label"][tooltip]'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
+let clearFilterBtn = '#clearUnAuthCont'
 
 export class MovesView {
     /**
@@ -37,6 +39,17 @@ export class MovesView {
     performQuickSearch(data) {
         cy.get(searchDropdownLb).click()
         cy.get(quickSearchTxb).clear().type(data)
+        cy.get(quickSearchBtn).click()
+    }
+
+    /**
+     * Click on Quick Search button
+     *
+     * @example
+     *    MovesView.clickQuickSearch()
+     */
+
+    clickQuickSearch() {
         cy.get(quickSearchBtn).click()
     }
 
@@ -152,6 +165,30 @@ export class MovesView {
     }
 
     /**
+     * Refresh the page until the appointment changes the status from PENDING
+     * to any other status
+     *
+     * @example
+     *    MovesView.getVBSStatus()
+     *
+     */
+
+    waitVBSStatus() {
+        cy.get(statusVBS).as('vbstatus')
+        cy.get('span').each((obj1, index) => {
+            cy.get('@vbstatus')
+                .first()
+                .then((obj2) => {
+                    if (obj2.text().trim() == 'PENDING') {
+                        cy.get(quickSearchBtn).click({ force: true })
+                        cy.wait(7000)
+                    }
+                })
+            cy.log(index)
+        })
+    }
+
+    /**
      * Validate the status of an appointment rescheduled
      *
      * @example
@@ -179,5 +216,17 @@ export class MovesView {
 
     sortStatus() {
         cy.get(sortStatusBtn).click({ force: true })
+    }
+
+    /**
+     * Reset the filter in a new search
+     *
+     * @example
+     *    MovesView.resetFilters()
+     *
+     */
+
+    resetFilters() {
+        cy.get(clearFilterBtn).click()
     }
 }

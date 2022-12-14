@@ -46,15 +46,33 @@ export class CommonFunctions {
      */
     postContainer() {
         cy.readFile(availableStatusPayloadPath).then((obj) => {
+            obj.msgheader = {
+                'source-cd': Cypress.env('terminal'),
+                'sender-cd': Cypress.env('terminal'),
+                'receiver-cd': 'ECP',
+                'gsn-nbr': '8115529',
+                'control-nbr': '500046370',
+                'interchange-dttm': '2022-07-21T03:10:00',
+                'trans-cnt': '1',
+                'rcvdtrans-cnt': '1',
+            }
+
             obj.msgdata[0].unitinfo = {
                 'terminal-cd': Cypress.env('terminal'),
                 'unit-cat': 'CONTAINER',
                 'unit-nbr': Cypress.env('container'),
-                'unittypeISO-cd': '20H0',
-                'unitsztype-cd': '20H0',
-                'ownerline-cd': 'COS',
-                'ownerline-scac': 'COSU',
+                'unittypeISO-cd': Cypress.env('iso'),
+                'unitsztype-cd': Cypress.env('sizeType'),
+                'ownerline-cd': Cypress.env('line-cd'),
+                'ownerline-scac': Cypress.env('line'),
             }
+
+            obj.msgdata[0].currentconditioninfo = {
+                'yard-loc': Cypress.env('yard-loc'),
+                'fullempty-cd': 'FULL',
+                'gross-wgt': 0,
+            }
+
             let body = "'" + JSON.stringify(obj) + "'"
 
             let payload = {
