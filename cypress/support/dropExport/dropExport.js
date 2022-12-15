@@ -3,7 +3,7 @@ import { Given } from 'cypress-cucumber-preprocessor/steps'
 
 const addVisit = new AddVisit()
 
-Given('The user creates a new Drop Export Visit', () => {
+Given('The user creates a new Drop Export Visit for ETSOAK', () => {
     let container = addVisit.randomContainer()
     Cypress.env('container', container)
     addVisit.clickAddVisit()

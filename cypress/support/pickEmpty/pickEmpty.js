@@ -7,7 +7,7 @@ const addVisit = new AddVisit()
 const common = new CommonFunctions()
 const move = new MovesView()
 
-Given('The user creates a new Pick Empty Visit', () => {
+Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
     let bookingNumber = common.randomBookingNumber()
     Cypress.env('bookingNumber', bookingNumber)
     addVisit.clickAddVisit()

@@ -5,6 +5,6 @@ So that, the user is able to create a Drop Export appointment
 
 @moves 
 Scenario: Create a Drop Export appointment
-    Given The user creates a new Drop Export Visit
+    Given The user creates a new Drop Export Visit for ETSOAK
 	When The user searches the visit created by 'CONTAINER'
 	And The Appointment is displayed with '*CONFIRMED' status

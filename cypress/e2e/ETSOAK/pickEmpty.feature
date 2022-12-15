@@ -6,7 +6,7 @@ Feature: Create a Pick Empty transanction
 
 @moves
 Scenario: Create a Pick Empty appointment
-    Given The user creates a new Pick Empty Visit
+    Given The user creates a new Pick Empty Visit for ETSOAK
 	When The user searches the visit created by 'BOOKING'
 	And The Appointment is displayed with '*CONFIRMED' status
 

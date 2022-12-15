@@ -5,7 +5,7 @@ Feature: Create a Drop Empty transanction
 
 @moves 
 Scenario: Create a Drop Empty appointment
-    Given The user creates a new Drop Empty Visit
+    Given The user creates a new Drop Empty Visit for ETSOAK
 	When The user searches the visit created by 'CONTAINER'
 	And The Appointment is displayed with 'CONFIRMED' status
 
