@@ -103,18 +103,49 @@ export class CommonFunctions {
      */
     postBookingNumber() {
         cy.readFile(bookingPath).then((obj) => {
+            obj.msgheader = {
+                'source-cd': Cypress.env('terminal'),
+                'sender-cd': Cypress.env('terminal'),
+                'receiver-cd': 'ECP',
+                'interchange-dttm': '2022-12-15T19:43:13.887Z',
+                'trans-cnt': '1',
+                'rcvdtrans-cnt': '1',
+            }
+
             obj.msgdata[0].bookinginfo = {
                 'terminal-cd': Cypress.env('terminal'),
                 'booking-nbr': Cypress.env('bookingNumber'),
                 'bookingtype-cd': 'BOOKING',
-                'ownerline-scac': 'EGLV',
-                'ownerline-cd': 'EVG',
+                'ownerline-scac': Cypress.env('line'),
+                'ownerline-cd': Cypress.env('line'),
                 'action-cd': 'U',
                 'actioncd-desc': 'UPDATE',
                 'totalordered-qty': '100',
                 'gatefeehold': 'N',
                 'railexempt': 'Y',
             }
+
+            obj.msgdata[0].equipmentorderinfo[0] = {
+                'hazinfo': [],
+                'bookingsztyp-iso': Cypress.env('bookingsztyp-iso'),
+                'bookingsztyp-cd': Cypress.env('bookingsztyp-cd'),
+                'bookedctr-qty': '20',
+                'issued-qty': '0',
+                'received-qty': '0',
+                'od-flg': 'N',
+                'reefer-flg': 'Y',
+                'haz-flg': 'Y',
+                'eqcontroldatesinfo': [],
+            }
+
+            obj.msgdata[0].routeinfo = {
+                'pol-cd': Cypress.env('terminal'),
+                'pod-cd': 'KRPUS',
+                'vessel-cd': '9293818',
+                'voyage-nbr': '015W',
+                'vslcdtype-cd': 'L',
+            }
+
             let body = "'" + JSON.stringify(obj) + "'"
 
             let payload = {

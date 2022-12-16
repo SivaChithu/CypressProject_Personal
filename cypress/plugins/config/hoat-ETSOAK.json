@@ -19,5 +19,8 @@
     "State": "MA",
     "Zip": "2351",
     "Country": "USA",
-    "plate": "TSR8114"
+    "plate": "TSR8114",
+    "chassisUnit": "",
+    "bookingsztyp-iso": "40GS",
+    "bookingsztyp-cd": "40GS"
 }

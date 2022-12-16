@@ -1,8 +1,11 @@
 /// <reference types= "cypress" />
 
-let menuBtn = 'button.btn-menu'
-let menuDd = 'mat-tree mat-tree-node'
-let menuSubDd = 'mat-tree-node.nav-list-item'
+let menuMyAppointmentsBtn = 'button.btn-menu'
+let menuMyAppointmentsDd = 'mat-tree mat-tree-node'
+let menuSubMyAppointmentsDd = 'mat-tree-node.nav-list-item'
+let menuVisitsBtn = '#btnMenuToggle'
+let menuVisitsDd = 'h3.menu-header-item'
+let menuSubVisitsDd = 'div.menu-div-item[aria-hidden="false"] ul li a'
 
 export class Menu {
     /**
@@ -10,11 +13,11 @@ export class Menu {
      *
      * @example
      *    Menu.displayMenu()
-     *    // Click on hamburguer menu
+     *
      */
 
     displayMenu() {
-        cy.get(menuBtn).click()
+        cy.get(menuMyAppointmentsBtn || menuVisitsBtn).click()
     }
 
     /**
@@ -45,8 +48,15 @@ export class Menu {
             },
         }
         value = (values[itemName] || values['default'])()
-
-        cy.get(menuDd).eq(value).click()
+        // If the menu item is not expanded, it'll click it
+        cy.get(menuMyAppointmentsDd || menuVisitsDd)
+            .as('menu')
+            .eq(value)
+            .then((obj) => {
+                if (obj.has('[aria-expanded="false"]')) {
+                    cy.get('@menu').eq(value).click()
+                }
+            })
     }
 
     /**
@@ -87,6 +97,8 @@ export class Menu {
         }
         value = (values[subItemName] || values['default'])()
 
-        cy.get(menuSubDd).eq(value).click()
+        cy.get(menuSubMyAppointmentsDd || menuSubVisitsDd)
+            .eq(value)
+            .click()
     }
 }

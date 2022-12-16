@@ -1,7 +1,7 @@
 {
     "msgheader": {
-        "source-cd": "ETSLAX",
-        "sender-cd": "ETSLAX",
+        "source-cd": "",
+        "sender-cd": "",
         "receiver-cd": "ECP",
         "interchange-dttm": "",
         "trans-cnt": "1",
@@ -11,11 +11,11 @@
         {
             "trans-dttm": "2022-07-21T05:23:11.527",
             "bookinginfo": {
-                "terminal-cd": "ETSLAX",
+                "terminal-cd": "",
                 "booking-nbr": "",
                 "bookingtype-cd": "BOOKING",
-                "ownerline-scac": "EGLV",
-                "ownerline-cd": "EVG",
+                "ownerline-scac": "HLCU",
+                "ownerline-cd": "HLCU",
                 "action-cd": "U",
                 "actioncd-desc": "UPDATE",
                 "totalordered-qty": "100",
@@ -25,21 +25,9 @@
             "equipmentorderinfo": [
                 {
                     "hazinfo": [],
-                    "bookingsztyp-iso": "40HD",
-                    "bookingsztyp-cd": "",
-                    "bookedctr-qty": "10",
-                    "issued-qty": "0",
-                    "received-qty": "0",
-                    "od-flg": "N",
-                    "reefer-flg": "Y",
-                    "haz-flg": "Y",
-                    "eqcontroldatesinfo": []
-                },
-                {
-                    "hazinfo": [],
-                    "bookingsztyp-iso": "2200",
-                    "bookingsztyp-cd": "2200",
-                    "bookedctr-qty": "10",
+                    "bookingsztyp-iso": "40GS",
+                    "bookingsztyp-cd": "40GS",
+                    "bookedctr-qty": "20",
                     "issued-qty": "0",
                     "received-qty": "0",
                     "od-flg": "N",
@@ -50,7 +38,7 @@
             ],
             "controldatesinfo": [],
             "routeinfo": {
-                "pol-cd": "ETSLAX",
+                "pol-cd": "",
                 "pod-cd": "KRPUS",
                 "vessel-cd": "9293818",
                 "voyage-nbr": "015W",

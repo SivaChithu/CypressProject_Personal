@@ -38,6 +38,10 @@ let slotSelected = 'select[id="apptSlot"] option[selected="selected"]:enabled'
 let sealTxb = 'input[title="Seal-1"]'
 let addvisitForm = 'div.modal-content[modal-transclude=""]'
 let calendarTb = 'table.ui-datepicker-calendar tbody'
+let chassisUnit = 'input[placeholder="Unit #"]:enabled'
+let chassisType = 'input[title="Chassis Type"]'
+
+const dataPath = 'cypress/fixtures/dataCreated.json'
 
 export class AddVisit extends CommonFunctions {
     /**
@@ -76,11 +80,11 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
-     * Select the first available slot appointment
+     * Select the available slot appointment by index
      *
      * @example
-     *    AddVisit.selectSlotAppointment()
-     *    This will select the first slot appointmen available
+     *    AddVisit.selectSlotAppointment(2)
+     *    This will select the index of the slot list
      */
 
     selectSlotAppointment(index) {
@@ -205,6 +209,52 @@ export class AddVisit extends CommonFunctions {
                     .type(Cypress.env('container'))
                     .should('have.value', Cypress.env('container'))
             })
+    }
+
+    /**
+     * Type the chassis unit in the textbox
+     *
+     * @example
+     *    addVisit.enterChassisUnit()
+     *    The value is provided as environment variable
+     */
+
+    enterChassisUnit() {
+        cy.readFile(dataPath).then((data) => {
+            cy.get(chassisUnit)
+                .as('unit')
+                .should('not.be.disabled')
+                .then(() => {
+                    cy.get('@unit')
+                        .type(data.chassisUnit || Cypress.env('chassisUnit'))
+                        .should(
+                            'have.value',
+                            data.chassisUnit || Cypress.env('chassisUnit')
+                        )
+                })
+        })
+    }
+
+    /**
+     * Validates the Chassis Size type from the Booking number
+     *
+     * @example
+     *    addVisit.valitateChassisSizeType()
+     *    The value is provided as environment variable
+     */
+
+    valitateChassisSizeType() {
+        cy.readFile(dataPath).then((data) => {
+            cy.get(chassisType)
+                .as('chassisType')
+                .should('be.disabled')
+                .then(() => {
+                    cy.get('@chassisType').should(
+                        'have.value',
+                        data.chassisUnit || Cypress.env('bookingsztyp-iso')
+                    )
+                })
+        })
     }
 
     /**
@@ -384,9 +434,14 @@ export class AddVisit extends CommonFunctions {
      */
 
     enterReference() {
-        cy.get(referenceTxt)
-            .type(Cypress.env('bookingNumber'))
-            .should('have.value', Cypress.env('bookingNumber'))
+        cy.readFile(dataPath).then((data) => {
+            cy.get(referenceTxt)
+                .type(data.reference || Cypress.env('bookingNumber'))
+                .should(
+                    'have.value',
+                    data.reference || Cypress.env('bookingNumber')
+                )
+        })
     }
 
     /**

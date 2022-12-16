@@ -15,6 +15,8 @@ let statusVBS = 'span[class~="label"][tooltip]'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
 let clearFilterBtn = '#clearUnAuthCont'
 
+const dataPath = 'cypress/fixtures/dataCreated.json'
+
 export class MovesView {
     /**
      * Validate the header of Moves
@@ -116,18 +118,20 @@ export class MovesView {
      */
 
     validateBookingNumber() {
-        cy.get(counterLb)
-            .should('contain.text', 'Total Count: ')
-            .then(() => {
-                cy.get(ticketNumberLb)
-                    .should('have.length.at.least', 1)
-                    .then(() => {
-                        cy.get(bookingNumberLb + ':first').should(
-                            'have.text',
-                            Cypress.env('bookingNumber')
-                        )
-                    })
-            })
+        cy.readFile(dataPath).then((data) => {
+            cy.get(counterLb)
+                .should('contain.text', 'Total Count: ')
+                .then(() => {
+                    cy.get(ticketNumberLb)
+                        .should('have.length.at.least', 1)
+                        .then(() => {
+                            cy.get(bookingNumberLb + ':first').should(
+                                'have.text',
+                                data.reference || Cypress.env('bookingNumber')
+                            )
+                        })
+                })
+        })
     }
 
     /**

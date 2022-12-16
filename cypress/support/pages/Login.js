@@ -1,7 +1,8 @@
 let usernameSelector = '#Username'
 let passwordSelector = '#Password'
 let loginButtonSelector = '#btnLogin'
-let titleTxb = 'span.app-title'
+let titleMyAppointmentsTxb = 'span.app-title'
+let titleVisitsTxb = 'h1.TMIntHeader1 span'
 
 export class Login {
     /**
@@ -64,7 +65,10 @@ export class Login {
         cy.get(loginButtonSelector)
             .click({})
             .then(() => {
-                cy.get(titleTxb).should('have.text', headerText)
+                cy.get(titleMyAppointmentsTxb || titleVisitsTxb).should(
+                    'have.text',
+                    headerText
+                )
             })
         return this
     }

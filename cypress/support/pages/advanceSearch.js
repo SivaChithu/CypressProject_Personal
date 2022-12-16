@@ -14,6 +14,8 @@ let moveStatusSelection =
     'div.checkboxLayer.show div.checkBoxContainer div.multiSelectItem input + span'
 let searchBar = 'div#SearchId'
 
+const dataPath = 'cypress/fixtures/dataCreated.json'
+
 export class AdvanceSearch {
     /**
      * Displays the tool set for Searching
@@ -161,10 +163,12 @@ export class AdvanceSearch {
      */
 
     enterBookingNumber() {
-        cy.get(filterInputTxb)
-            .eq(4)
-            .clear({ force: true })
-            .type(Cypress.env('bookingNumber'))
+        cy.readFile(dataPath).then((data) => {
+            cy.get(filterInputTxb)
+                .eq(4)
+                .clear({ force: true })
+                .type(data.reference || Cypress.env('bookingNumber'))
+        })
     }
 
     /**

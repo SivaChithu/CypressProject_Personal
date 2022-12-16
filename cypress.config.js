@@ -2,7 +2,6 @@
 const { defineConfig } = require('cypress')
 
 const fs = require('fs') // for file
-const path = require('path') // for file path
 const cucumber = require('cypress-cucumber-preprocessor').default
 
 module.exports = defineConfig({
@@ -22,9 +21,12 @@ module.exports = defineConfig({
             let environment = config.env.version || 'hoat'
             config.env = require(`./cypress/plugins/config/${environment}.json`)
             config.baseUrl = config.env.baseUrl
-            /*const paths = path.join(__dirname, 'dataCreated.json')
+            const paths = 'cypress/fixtures/dataCreated.json'
             let dataStored = {
                 ticketNumber: '',
+                container: '',
+                reference: '',
+                chassisUnit: '',
             }
             let data = JSON.stringify(dataStored, null, 2)
 
@@ -33,7 +35,7 @@ module.exports = defineConfig({
                     if (err) throw err
                     console.log('Data written to file')
                 })
-            }*/
+            }
 
             on('file:preprocessor', cucumber())
             return config
