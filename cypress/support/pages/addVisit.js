@@ -4,7 +4,7 @@ import { CommonFunctions } from '../common/common-functions'
 
 let terminalBoxSelector = "select[ng-model='mdlAddEdit.ActiveTerminal']"
 let testFieldSelector = "input[ng-change='PreValidate($index)']"
-let slotAppointmentSelector = "select[id='apptSlot']"
+let slotDd = "select[id='apptSlot']"
 let newSlotAppointmentSelector = "select[title='Slot']"
 let checkAllBox = 'input#chkRebookAll'
 let addVisitBtn = 'span[ng-click="openAddEdit()"]'
@@ -88,7 +88,7 @@ export class AddVisit extends CommonFunctions {
      */
 
     selectSlotAppointment(index) {
-        cy.get(slotAppointmentSelector).select(index)
+        cy.get(slotDd).select(index)
     }
 
     /**
@@ -467,25 +467,42 @@ export class AddVisit extends CommonFunctions {
      */
 
     changeSlotAppointmentSameDay() {
-        var day = ''
-        cy.get(slotSelected)
-            .as('currentSlot')
-            .then((item) => {
-                if (item.find(slotSelected).length > 0) {
-                    let slotText = item.text().split(' ')
-                    day = slotText[0]
+        let listDate = {}
+        let listValue = {}
+
+        cy.get(slotDd)
+            .as('slot')
+            .children()
+            .each((element, index) => {
+                //Bypass the first element and Save the Dates and Values in Objects
+                if (index > 0) {
+                    listDate[index] = element.text()
+                    listValue[index] = element.val()
                 }
             })
-
-        cy.get('@currentSlot')
-            .next()
-            .then((item) => {
-                if (item.text().startsWith(day)) {
-                    cy.get(slotAppointmentSelector).select(item.val())
+            .then(() => {
+                //Convert the objects to 2D-Arrays then sort them out
+                let dateArray = Object.entries(listDate)
+                let valueArray = Object.entries(listValue)
+                let dateSorted = dateArray.sort((a, b) => a[0] - b[0])
+                let valueSorted = valueArray.sort((a, b) => a[0] - b[0])
+                //if there are not more than 2 slots, it throws and error
+                if (dateSorted.length >= 2) {
+                    //Next Slot in the same day, is the Second entry
+                    let daySlot1 = dateSorted[0][1].split(' ')[0]
+                    let daySlot2 = dateSorted[1][1].split(' ')[0]
+                    //If there are two slots at the beginning of the list with the same Day,
+                    //It will be reschedule in the same day (the following slot)
+                    if (daySlot1 === daySlot2) {
+                        //Select the second Slot
+                        cy.get('@slot').select(valueSorted[1][1])
+                    } else {
+                        throw new Error(
+                            'There are not more slots in the same day'
+                        )
+                    }
                 } else {
-                    throw new Error(
-                        'There are not more slots available for the same day'
-                    )
+                    throw new Error('There is just 1 slot')
                 }
             })
     }
@@ -499,24 +516,44 @@ export class AddVisit extends CommonFunctions {
      */
 
     changeSlotAppointmentAnotherDay() {
-        var day = ''
-        var id = 0
-        cy.get(slotSelected).then((item) => {
-            let slotText = item.text().split(' ')
-            day = slotText[0]
-        })
+        let listDate = {}
+        let listValue = {}
+        let listDay = {}
+        let day = ''
 
-        cy.get(slotAppointmentSelector)
-            .as('slots')
-            .within(() => {
-                cy.get('option').each((item, index) => {
-                    if (item.text().startsWith(day)) {
-                        id = index + 1
-                    }
-                })
+        cy.get(slotDd)
+            .as('slot')
+            .children()
+            .each((element, index) => {
+                //Bypass the first element and Save the Dates and Values in Objects
+                if (index > 0) {
+                    listDate[index] = element.text()
+                    listValue[index] = element.val()
+                }
             })
             .then(() => {
-                cy.get('@slots').select(id)
+                //Convert the objects to 2D-Arrays then sort them out
+                let dateArray = Object.entries(listDate)
+                let valueArray = Object.entries(listValue)
+                let dateSorted = dateArray.sort((a, b) => a[0] - b[0])
+                let valueSorted = valueArray.sort((a, b) => a[0] - b[0])
+                //if there are not more than 3 slots (First Appointment,Reschedule Same day, Reschedule Next day), it throws and error
+                if (dateSorted.length >= 3) {
+                    //Loop the dates in the list to get a new one filtered with the first slot for each day of the week
+                    for (const [key, value] of dateSorted) {
+                        day = value.split(' ')[0]
+                        if (!listDay[day]) {
+                            listDay[day] = key
+                        }
+                    }
+                    let nextDayArray = Object.entries(listDay)
+
+                    let nextDaySorted = nextDayArray.sort((a, b) => a[1] - b[1])
+                    let indexDay = parseInt(nextDaySorted[1][1]) + 1 //Adding the first element bypassed in Dates and Value Objects
+                    cy.get('@slot').select(valueSorted[indexDay][1])
+                } else {
+                    throw new Error('There is just 1 slot')
+                }
             })
     }
 
