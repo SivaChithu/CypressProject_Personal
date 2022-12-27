@@ -1,3 +1,4 @@
+/* eslint-disable cypress/no-unnecessary-waiting */
 import { AddVisit } from '../pages/addVisit'
 import { Given } from 'cypress-cucumber-preprocessor/steps'
 import { CommonFunctions } from '../common/common-functions'

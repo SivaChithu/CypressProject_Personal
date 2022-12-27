@@ -52,7 +52,7 @@ export class CommonFunctions {
                 'receiver-cd': 'ECP',
                 'gsn-nbr': '8115529',
                 'control-nbr': '500046370',
-                'interchange-dttm': '2022-07-21T03:10:00',
+                'interchange-dttm': '2022-12-23T03:10:00',
                 'trans-cnt': '1',
                 'rcvdtrans-cnt': '1',
             }
@@ -74,6 +74,81 @@ export class CommonFunctions {
             }
 
             let body = "'" + JSON.stringify(obj) + "'"
+
+            let payload = {
+                method: 'POST',
+                url: Cypress.env('availableStatus'),
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: body,
+            }
+            cy.request(payload).as('container')
+            cy.get('@container').should((response) => {
+                expect(response.body.Keys[0]).to.have.property(
+                    'Status',
+                    'Processed'
+                )
+                expect(response.body.Keys[0]).to.have.property('Success', 'Y')
+            })
+        })
+    }
+
+    /**
+     * POSTs a new entry for a dray container
+     *
+     * @example
+     *    CommonFunctions.postDrayContainer('JMVP1234567')
+     *
+     */
+    postDrayContainer() {
+        cy.readFile(availableStatusPayloadPath).then((obj) => {
+            obj.msgheader = {
+                'source-cd': Cypress.env('terminal'),
+                'sender-cd': Cypress.env('terminal'),
+                'receiver-cd': 'ECP',
+                'gsn-nbr': '8115529',
+                'control-nbr': '500046370',
+                'interchange-dttm': '2022-12-23T03:10:00',
+                'trans-cnt': '1',
+                'rcvdtrans-cnt': '1',
+            }
+
+            obj.msgdata[0].unitinfo = {
+                'terminal-cd': Cypress.env('terminal'),
+                'unit-cat': 'CONTAINER',
+                'unit-nbr': Cypress.env('container'),
+                'unittypeISO-cd': Cypress.env('iso'),
+                'unitsztype-cd': Cypress.env('sizeType'),
+                'ownerline-cd': Cypress.env('line-cd'),
+                'ownerline-scac': Cypress.env('line'),
+            }
+
+            obj.msgdata[0].SvcEventinfo[0] = {
+                'svcevent-cd': 'I',
+                'svcevent-desc': 'GATEIN',
+                'svcevent-dttm': '2022-12-23T10:52:00',
+            }
+
+            obj.msgdata[0].unitStatusinfo = {
+                'unituse-cd': 'X',
+                'unituse-desc': 'EXPORT',
+            }
+
+            obj.msgdata[0].currentconditioninfo = {
+                'yard-loc': Cypress.env('yard-loc'),
+                'fullempty-cd': 'FULL',
+                'gross-wgt': 0,
+            }
+
+            obj.msgdata[0].arrivalinfo = {
+                'direction-cd': 'ARRIVAL',
+            }
+
+            let body = "'" + JSON.stringify(obj) + "'"
+
+            console.log(body)
+            cy.log(body)
 
             let payload = {
                 method: 'POST',

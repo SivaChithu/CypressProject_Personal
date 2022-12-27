@@ -11,11 +11,11 @@ Scenario: Create a Pick Dray appointment
 	And The Appointment is displayed with 'CONFIRMED' status
 
 @moves
-Scenario: Reschedule Pick Empty appointment for the same day
-	When The user searches the visit created by 'BOOKING'
-	And The Appointment is displayed with '*CONFIRMED' status
-	Then The user 'EDIT' the visit by 'DATE' in the same day
-	And The Appointment is displayed with '*CONFIRMED' status
+Scenario: Reschedule Pick Dray appointment for the same day
+	When The user searches the visit created by 'CONTAINER'
+	And The Appointment is displayed with 'CONFIRMED' status
+	Then The user 'EDIT' the visit by 'SLOT' in the same day
+	And The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
 
 @moves
 Scenario: Reschedule Pick Empty appointment for Another day

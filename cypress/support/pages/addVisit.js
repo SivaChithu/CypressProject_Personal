@@ -34,7 +34,6 @@ let referenceTxt = 'input[title="Reference Number"]'
 let datePickerBtn =
     'div.flex-colm.move-input-20.ng-scope input + img.ui-datepicker-trigger'
 let currentDate = '.ui-datepicker-days-cell-over .ui-state-default'
-let slotSelected = 'select[id="apptSlot"] option[selected="selected"]:enabled'
 let sealTxb = 'input[title="Seal-1"]'
 let addvisitForm = 'div.modal-content[modal-transclude=""]'
 let calendarTb = 'table.ui-datepicker-calendar tbody'
