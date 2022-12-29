@@ -15,8 +15,20 @@ steps:
           versionSpec: '16.x'
       displayName: 'Install Node.js'
 
-    - script: |
-          npm install
-          npm run cy:runHOAT-ETSOAK -- --spec "$(scriptPath)"
-          npm run report
-      displayName: 'install, execute and reports'
+    - script: npm install
+      displayName: 'install'
+
+    - script: npm run cy:info
+      displayName: 'Cypress info'
+
+    - script: npm run cy:version
+      displayName: 'Cypress version'
+
+    - script: npm run cy:verify
+      displayName: 'Cypress verify'
+
+    - script: npm run cy:runHOAT-ETSOAK -- --spec "$(scriptPath)"
+      displayName: 'execute'
+
+    - script: npm run report
+      displayName: 'report'

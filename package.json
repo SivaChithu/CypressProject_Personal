@@ -7,14 +7,17 @@
         "cy:openHOAT-ETSOAK": "cypress open --env version=\"hoat-ETSOAK\" --browser firefox --e2e",
         "cy:openHOAT-PCT": "cypress open --env version=\"hoat-PCT\"  --browser firefox --e2e",
         "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox --e2e",
-        "cy:runHOAT-ETSOAK": "cypress run --env version=\"hoat-ETSOAK\"  --browser firefox --e2e",
+        "cy:runHOAT-ETSOAK": "cypress run --env version=\"hoat-ETSOAK\"  --browser chrome --e2e",
         "cy:runOPDEMO": "cypress run --env version=\"opdemo\" --browser firefox --e2e",
         "report": "bash full-report-generation.sh",
         "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",
         "report:generate": "marge cypress/results/mochawesome-bundle.json -f report -o cypress/reports",
         "report:cucumber": "cd cypress && node cucumber-html-report.js",
         "report:copyScreenshots": "cp -r cypress/screenshots cypress/reports",
-        "format": "eslint ./cypress/ --fix"
+        "format": "eslint ./cypress/ --fix",
+        "cy:info": "cypress info",
+        "cy:version": "cypress version",
+        "cy:verify": "cypress verify"
     },
     "lint-staged": {
         "**/*": "prettier --write ./cypress/**/*.{js,json} --ignore-unknown"
