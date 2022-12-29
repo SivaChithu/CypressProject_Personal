@@ -7,15 +7,25 @@ trigger:
     - development
 
 pool:
-    vmImage: ubuntu-latest
+    name: Advent
 
 steps:
     - task: NodeTool@0
+      displayName: 'Use Node 16.x'
       inputs:
-          versionSpec: '16.x'
-      displayName: 'Install Node.js'
+          versionSpec: 16.x
 
-    - script: |
-          npm install
-          npm run cy:runHOAT -- --spec "$(scriptPath)"
-      displayName: 'npm install and build'
+    - task: Npm@1
+      displayName: 'npm install'
+      inputs:
+          workingDir: '$(System.DefaultWorkingDirectory)/_emodal.PregateAutomation'
+          verbose: false
+
+    - task: Npm@1
+      displayName: 'npm run test'
+      inputs:
+          command: custom
+          workingDir: '$(System.DefaultWorkingDirectory)/_emodal.PregateAutomation'
+          verbose: false
+          customCommand: 'run cy:runHOAT'
+      continueOnError: true
