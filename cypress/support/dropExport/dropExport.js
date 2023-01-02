@@ -15,7 +15,7 @@ Given('The user creates a new Drop Export Visit for ETSOAK', () => {
     addVisit.enterContainerWithDelay(Cypress.env('container'))
     addVisit.selectOwnChassis()
     addVisit.enterTruckPlateWithDelay(Cypress.env('plate'))
-    addVisit.selectSlotAppointment(8)
+    addVisit.selectSlotAppointment(1)
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })

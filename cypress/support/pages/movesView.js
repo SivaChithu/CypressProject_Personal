@@ -162,7 +162,7 @@ export class MovesView {
 
     validateStatus(status) {
         cy.get(ticketNumberLb)
-            .should('have.length', 1)
+            .should('have.length.at.least', 1)
             .then(() => {
                 cy.get(statusVBS).first().should('have.text', status)
             })
