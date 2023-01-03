@@ -34,3 +34,11 @@ Scenario: Cancel Drop Export appointment
     Then The Appointment is displayed with 'CANCELED' status
 
 
+@moves
+Scenario: Rebook canceled Drop Export appointment 
+	When The user searches the visit created by 'TICKET'
+	And The Appointment is displayed with 'CANCELED' status
+	Then The user 'REBOOK' the visit by 'SLOT' in the same day
+	Then The user performs a new search to the last visit by 'BOOKING'
+	And The user filters by Move Status '*CONFIRMED' in advance search
+	Then The Appointment is displayed with '*CONFIRMED' status
