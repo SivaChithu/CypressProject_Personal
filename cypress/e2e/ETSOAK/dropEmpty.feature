@@ -3,7 +3,7 @@ Feature: Create a Drop Empty transanction
 	I want to go to the Add Visit option in pregate moves screen
 	So that, the user is able to create a Drop Empty appointment
 
-@moves 
+@moves
 Scenario: Create a Drop Empty appointment
     Given The user creates a new Drop Empty Visit for ETSOAK
 	When The user searches the visit created by 'CONTAINER'

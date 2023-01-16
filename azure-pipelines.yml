@@ -7,7 +7,8 @@ trigger:
     - development
 
 pool:
-    name: Advent
+    name: Azure Pipelines
+    vmImage: 'ubuntu-latest'
 
 steps:
     - task: NodeTool@0

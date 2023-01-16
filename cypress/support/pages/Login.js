@@ -38,7 +38,7 @@ export class Login {
      */
 
     username(username) {
-        cy.get(usernameSelector).type(username)
+        cy.get(usernameSelector).clear().type(username)
         return this
     }
 
@@ -50,7 +50,7 @@ export class Login {
      */
 
     password(password) {
-        cy.get(passwordSelector).type(password)
+        cy.get(passwordSelector).clear().type(password)
         return this
     }
 

@@ -205,6 +205,7 @@ export class AddVisit extends CommonFunctions {
             .then(() => {
                 cy.get('@container')
                     .first()
+                    .clear()
                     .type(Cypress.env('container'))
                     .should('have.value', Cypress.env('container'))
             })
@@ -283,6 +284,7 @@ export class AddVisit extends CommonFunctions {
             .as('textbox')
             .first()
             .should('be.enabled')
+            .clear()
             .type(Cypress.env('line'))
             .then(() => {
                 cy.get('@textbox').first().next().children().click()
@@ -303,7 +305,11 @@ export class AddVisit extends CommonFunctions {
      */
 
     enterISO() {
-        cy.get(isoTxb).first().should('be.enabled').type(Cypress.env('iso'))
+        cy.get(isoTxb)
+            .first()
+            .should('be.enabled')
+            .clear()
+            .type(Cypress.env('iso'))
     }
 
     /**
@@ -328,9 +334,14 @@ export class AddVisit extends CommonFunctions {
 
     selectOwnChassis() {
         cy.get(chassisDd)
+            .as('chassis')
             .should('be.enabled')
-            .select('string:O')
-            .should('have.value', 'string:O')
+            .then(() => {
+                cy.wait(2000)
+                cy.get('@chassis')
+                    .select('string:O')
+                    .should('have.value', 'string:O')
+            })
     }
 
     /**
@@ -361,7 +372,7 @@ export class AddVisit extends CommonFunctions {
      */
 
     enterTruckPlate() {
-        cy.get(plateTxb).type(Cypress.env('plate'))
+        cy.get(plateTxb).clear().type(Cypress.env('plate'))
     }
 
     /**
