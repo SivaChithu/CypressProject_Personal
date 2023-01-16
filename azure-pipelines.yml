@@ -28,8 +28,18 @@ steps:
     - script: npm run cy:verify
       displayName: 'Cypress verify'
 
-    - script: npm run cy:runHOAT-ETSOAK -- --spec "$(scriptPath)"
-      displayName: 'execute'
+    - script: npm run delete:reportsJunit
+      displayName: 'Delete Old Reports'
 
-    - script: npm run report
-      displayName: 'report'
+    - script: npm run cy:runHOAT-ETSOAK -- --spec "$(scriptPath)"
+      displayName: 'Test Execution'
+      continueOnError: true
+
+    - script: npm run combine:reportsJunit
+      displayName: 'Merge Junit Reports'
+
+    - task: PublishTestResults@2
+      inputs:
+          testResultsFormat: 'JUnit'
+          testResultsFiles: '**/cypress/results/xml/combined-report.xml'
+          testRunTitle: 'Post Test Results'
