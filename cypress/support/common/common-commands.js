@@ -2,7 +2,7 @@
 import { Login } from '../pages/Login'
 import { Menu } from '../pages/Menu'
 import { CommonFunctions } from '../common/common-functions'
-import { Given, When, And, Then } from 'cypress-cucumber-preprocessor/steps'
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
 import { AdvanceSearch } from '../pages/advanceSearch'
 import { MovesView } from '../pages/movesView'
 import { Action } from '../pages/action'
@@ -69,7 +69,7 @@ Then(
     }
 )
 
-And('The ticket number is stored', () => {
+Then('The ticket number is stored', () => {
     move.storeTicketNumber()
 })
 
@@ -85,23 +85,23 @@ Then(
     }
 )
 
-And('The user resets the filters', () => {
+Then('The user resets the filters', () => {
     move.resetFilters()
 })
 
-And('The Appointment is displayed with {string} status', (status) => {
+Then('The Appointment is displayed with {string} status', (status) => {
     cy.wait(8000)
     move.validateStatus(status)
 })
 
-And(
+Then(
     'the user reload the page to wait TOS Confirmation to get {string}',
     (status) => {
         move.waitVBSStatus(status)
     }
 )
 
-And('the user reload the page to wait TOS Confirmation', () => {
+Then('the user reload the page to wait TOS Confirmation', () => {
     cy.wait(12000)
     move.waitVBSStatus()
 })

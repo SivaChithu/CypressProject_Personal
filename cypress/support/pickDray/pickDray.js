@@ -1,5 +1,5 @@
 import { AddVisit } from '../pages/addVisit'
-import { Given } from 'cypress-cucumber-preprocessor/steps'
+import { Given } from '@badeball/cypress-cucumber-preprocessor'
 import { CommonFunctions } from '../common/common-functions'
 
 const addVisit = new AddVisit()

@@ -1,4 +1,4 @@
-import { Before } from 'cypress-cucumber-preprocessor/steps'
+import { Before } from '@badeball/cypress-cucumber-preprocessor'
 import { Login } from '../pages/Login'
 import { MovesView } from '../pages/movesView'
 import { Menu } from '../pages/Menu'

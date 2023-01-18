@@ -1,7 +1,7 @@
 /// <reference types= "cypress" />
 /* eslint-disable cypress/no-unnecessary-waiting */
 
-import { Given } from 'cypress-cucumber-preprocessor/steps'
+import { Given } from '@badeball/cypress-cucumber-preprocessor'
 import { AddVisit } from '../pages/addVisit'
 
 let addVisit = new AddVisit()

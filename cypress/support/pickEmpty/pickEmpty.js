@@ -1,5 +1,5 @@
 import { AddVisit } from '../pages/addVisit'
-import { Given, And } from 'cypress-cucumber-preprocessor/steps'
+import { Given, Then } from '@badeball/cypress-cucumber-preprocessor'
 import { CommonFunctions } from '../common/common-functions'
 import { MovesView } from '../pages/movesView'
 
@@ -21,7 +21,7 @@ Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
     addVisit.saveAndCloseVisit()
 })
 
-And(
+Then(
     'The Appointment is displayed with {string} status for Pick Empty',
     (status) => {
         move.validateTicketNumber()

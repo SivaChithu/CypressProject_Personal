@@ -2,7 +2,8 @@
 const { defineConfig } = require('cypress')
 
 const fs = require('fs') // for file
-const cucumber = require('cypress-cucumber-preprocessor').default
+const preprocessor = require('@badeball/cypress-cucumber-preprocessor')
+const browserify = require('@badeball/cypress-cucumber-preprocessor/browserify')
 
 module.exports = defineConfig({
     video: false,
@@ -17,7 +18,7 @@ module.exports = defineConfig({
     e2e: {
         // We've imported your old cypress plugins here.
         // You may want to clean this up later by importing these.
-        setupNodeEvents(on, config) {
+        async setupNodeEvents(on, config) {
             let environment = config.env.version || 'hoat'
             config.env = require(`./cypress/plugins/config/${environment}.json`)
             config.baseUrl = config.env.baseUrl
@@ -37,7 +38,9 @@ module.exports = defineConfig({
                 })
             }
 
-            on('file:preprocessor', cucumber())
+            await preprocessor.addCucumberPreprocessorPlugin(on, config)
+            on('file:preprocessor', browserify.default(config))
+
             return config
         },
         specPattern: 'cypress/e2e/**/*.feature',

@@ -1,11 +1,11 @@
 /// <reference types= "cypress" />
 
-import { And, Then } from 'cypress-cucumber-preprocessor/steps'
+import { Then } from '@badeball/cypress-cucumber-preprocessor'
 import { MovesView } from '../pages/movesView'
 
 const move = new MovesView()
 
-And('The user performs a quick search to find a truck plate', () => {
+Then('The user performs a quick search to find a truck plate', () => {
     move.performQuickSearch('TRPCLA-0521-46102')
 })
 

@@ -34,13 +34,14 @@
     "license": "ISC",
     "homepage": "",
     "dependencies": {
+        "@badeball/cypress-cucumber-preprocessor": "^13.0.2",
+        "@cypress/browserify-preprocessor": "^3.0.2",
         "mssql": "^7.3.0",
         "pg": "^8.7.1",
         "xlsx": "^0.17.4"
     },
     "devDependencies": {
         "cypress": "^10.11.0",
-        "cypress-cucumber-preprocessor": "^4.3.1",
         "cypress-multi-reporters": "^1.6.1",
         "cypress-xpath": "^2.0.1",
         "eslint": "^8.23.0",
@@ -60,12 +61,20 @@
         "prettier": "2.7.1"
     },
     "cypress-cucumber-preprocessor": {
+        "html": {
+            "enabled": true
+        },
+        "json": {
+            "enabled": true
+        },
         "nonGlobalStepDefinitions": false,
-        "stepDefinitions": "cypress/support/*",
+        "stepDefinitions": [
+            "cypress/support/**/*.js"
+        ],
         "cucumberJson": {
             "generate": true,
             "outputFolder": "cypress/cucumber-json",
-            "filePrefix": "results_",
+            "filePrefix": "",
             "fileSuffix": ".cucumber"
         }
     }
