@@ -5,7 +5,7 @@
     "main": "index.js",
     "scripts": {
         "cy:openHOAT-ETSOAK": "cypress open --env version=\"hoat-ETSOAK\" --browser firefox --e2e",
-        "cy:openHOAT-PCT": "cypress open --env version=\"hoat-PCT\"  --browser firefox --e2e",
+        "cy:openHOAT-PA": "cypress open --env version=\"hoat-PA\"  --browser firefox --e2e",
         "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox --e2e",
         "cy:runHOAT-ETSOAK": "cypress run --env version=\"hoat-ETSOAK\" --browser chrome --e2e",
         "cy:runOPDEMO": "cypress run --env version=\"opdemo\" --browser firefox --e2e",

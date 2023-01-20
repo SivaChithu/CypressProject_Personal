@@ -5,7 +5,7 @@ Feature: Create a Pick Import transanction
 
 @moves
 Scenario: Create a Pick Import appointment
-    Given The user creates a new Pick Import Visit for PCT
+    Given The user creates a new Pick Import Visit for PA
 	When The user searches the visit created by 'CONTAINER'
 	And the user reload the page to wait TOS Confirmation
 	Then The Appointment is displayed with '*CONFIRMED' status
