@@ -109,7 +109,7 @@ Then('the user reload the page to wait TOS Confirmation', () => {
 Then(
     'The Appointments are displayed with {string} and {string} status',
     (statusVBS, statusTOS) => {
-        cy.wait(5000)
+        cy.wait(8000)
         move.validateTwoStatus(statusVBS, statusTOS)
         move.storeTicketNumber()
     }
