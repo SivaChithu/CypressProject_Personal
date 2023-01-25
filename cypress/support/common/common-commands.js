@@ -73,18 +73,6 @@ Then('The ticket number is stored', () => {
     move.storeTicketNumber()
 })
 
-Then(
-    'The user filters by Move Status {string} in advance search',
-    (moveStatus) => {
-        advanceSearch.displayToolBoxSearch()
-        advanceSearch.openAdvanceSearch()
-        advanceSearch.selectMoveStatusDropdown('Equal')
-        advanceSearch.selectMoveStatusValue(moveStatus)
-        advanceSearch.submitAdvanceSearch()
-        move.storeTicketNumber()
-    }
-)
-
 Then('The user resets the filters', () => {
     move.resetFilters()
 })
@@ -104,6 +92,7 @@ Then(
 Then('the user reload the page to wait TOS Confirmation', () => {
     cy.wait(12000)
     move.waitVBSStatus()
+    cy.wait(5000)
 })
 
 Then(

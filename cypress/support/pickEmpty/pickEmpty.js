@@ -21,6 +21,20 @@ Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
     addVisit.saveAndCloseVisit()
 })
 
+Given('The user creates a new Pick Empty Visit for PA', () => {
+    let bookingNumber = common.randomBookingNumber()
+    Cypress.env('bookingNumber', bookingNumber)
+    addVisit.clickAddVisit()
+    addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    addVisit.selectTerminal(Cypress.env('terminal'))
+    addVisit.selectMovetype('Pick Empty')
+    common.postBookingNumber()
+    addVisit.enterReference()
+    addVisit.DatePickerCurrentDay()
+    addVisit.validateSaveButtons()
+    addVisit.saveAndCloseVisit()
+})
+
 Then(
     'The Appointment is displayed with {string} status for Pick Empty',
     (status) => {

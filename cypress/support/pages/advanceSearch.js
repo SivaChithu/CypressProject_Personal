@@ -1,3 +1,4 @@
+/* eslint-disable cypress/no-unnecessary-waiting */
 /// <reference types= "cypress" />
 
 let advanceSearchDd = 'span#divSearchButtons'
@@ -54,6 +55,7 @@ export class AdvanceSearch {
      */
 
     selectTicketDropdown(value) {
+        cy.wait(2000)
         cy.get(ticketNumberLb).parent().next().find('select').select(value)
     }
 

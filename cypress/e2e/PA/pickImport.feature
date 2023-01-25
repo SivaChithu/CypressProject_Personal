@@ -3,14 +3,13 @@ Feature: Create a Pick Import transanction
 	I want to go to Add Visit option in pregate moves screen
 	and create a Pick Import appointment
 
-@moves
+@moves @focus
 Scenario: Create a Pick Import appointment
     Given The user creates a new Pick Import Visit for PA
 	When The user searches the visit created by 'CONTAINER'
 	And the user reload the page to wait TOS Confirmation
-	Then The Appointment is displayed with '*CONFIRMED' status
 
-@moves
+@moves @focus
 Scenario: Reschedule Pick Import appointment for the same day
 	Given The user searches the visit created by 'CONTAINER'
 	When The Appointment is displayed with '*CONFIRMED' status
@@ -18,7 +17,7 @@ Scenario: Reschedule Pick Import appointment for the same day
 	And the user reload the page to wait TOS Confirmation
 	Then The Appointments are displayed with '*CONFIRMED' and 'RESCHEDULED' status
 
-@moves
+@moves @focus
 Scenario: Reschedule Pick Import appointment for Another day
 	Given The user filters by Move Status '*CONFIRMED' in advance search
 	And The user performs a new search to the last visit by 'CONTAINER'
@@ -30,9 +29,8 @@ Scenario: Reschedule Pick Import appointment for Another day
 	Then The user searches the visit created by 'TICKET'
 	And the user reload the page to wait TOS Confirmation
 	And The Appointment is displayed with '*CONFIRMED' status
-	And The ticket number is stored
 
-@moves
+@moves @focus
 Scenario: Cancel Pick Import appointment 
 	Given The user searches the visit created by 'TICKET'
 	When The Appointment is displayed with '*CONFIRMED' status

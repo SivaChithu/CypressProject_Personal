@@ -1,3 +1,4 @@
+/* eslint-disable cypress/no-unnecessary-waiting */
 import { AddVisit } from '../pages/addVisit'
 import { Given } from '@badeball/cypress-cucumber-preprocessor'
 import { CommonFunctions } from '../common/common-functions'
@@ -29,6 +30,8 @@ Given('The user creates a new Pick Import Visit for PA', () => {
     common.postContainer()
     addVisit.enterContainer()
     addVisit.enterTruckPlate(Cypress.env('plate'))
+    cy.wait(5000)
+    common.loadingConfirmation()
     addVisit.selectSlotAppointment(1)
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
