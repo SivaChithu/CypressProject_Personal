@@ -8,6 +8,7 @@ Scenario: Create a Pick Import appointment
     Given The user creates a new Pick Import Visit for PA
 	When The user searches the visit created by 'CONTAINER'
 	And the user reload the page to wait TOS Confirmation
+	Then The Appointment is displayed with '*CONFIRMED' status
 
 @moves @focus
 Scenario: Reschedule Pick Import appointment for the same day
