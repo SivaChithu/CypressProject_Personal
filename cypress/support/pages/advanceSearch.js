@@ -11,6 +11,8 @@ let searchDropdownLb = 'div.grid-headerNew #labelsearch'
 let ticketNumberLb = '#divFilterPart2 div:nth-child(2) div span'
 let moveStatusAllDd =
     'isteven-multi-select span button[ng-disabled="disable-button"]'
+let searchSelectionTxb =
+    'isteven-multi-select span button[ng-disabled="disable-button"] + div.show div div input.inputFilter'
 let moveStatusSelection =
     'div.checkboxLayer.show div.checkBoxContainer div.multiSelectItem input + span'
 let searchBar = 'div#SearchId'
@@ -96,9 +98,13 @@ export class AdvanceSearch {
             .eq(3)
             .click({ force: true })
             .then(() => {
-                cy.get(moveStatusSelection)
-                    .contains(value)
-                    .click({ force: true })
+                cy.get(searchSelectionTxb)
+                    .type(value)
+                    .then(() => {
+                        cy.get(moveStatusSelection)
+                            .contains(value)
+                            .click({ force: true })
+                    })
             })
     }
 
