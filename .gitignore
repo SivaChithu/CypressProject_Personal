@@ -5,3 +5,5 @@ cypress/screenshots/
 cypress/cucumber-json/*
 .npmrc
 cypress/fixtures/dataCreated.json
+*.ndjson
+*.html

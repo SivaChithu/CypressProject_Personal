@@ -18,6 +18,7 @@
         "report:copyScreenshots": "cp -r cypress/screenshots cypress/reports",
         "delete:reportsJunit": "rm cypress/results/* || true",
         "combine:reportsJunit": "jrm cypress/results/xml/combined-report.xml \"cypress/results/xml/*.xml\"",
+        "report:execute-cucumber-formattter": "chmod +x cucumber-json-formatter",
         "format": "eslint ./cypress/ --fix",
         "cy:info": "cypress info",
         "cy:version": "cypress version",
@@ -64,20 +65,18 @@
     },
     "cypress-cucumber-preprocessor": {
         "html": {
-            "enabled": true
+            "enabled": true,
+            "formatter": "./cucumber-json-formatter",
+            "output": "./cypress/results/Cucumber/cucumberReport.html"
         },
         "json": {
-            "enabled": true
+            "enabled": true,
+            "formatter": "./cucumber-json-formatter",
+            "output": "./cypress/results/Cucumber/cucumberReport.json"
         },
         "nonGlobalStepDefinitions": false,
         "stepDefinitions": [
             "cypress/support/**/*.js"
-        ],
-        "cucumberJson": {
-            "generate": true,
-            "outputFolder": "cypress/cucumber-json",
-            "filePrefix": "",
-            "fileSuffix": ".cucumber"
-        }
+        ]
     }
 }
