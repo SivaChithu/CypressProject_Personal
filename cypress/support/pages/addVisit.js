@@ -34,6 +34,9 @@ let referenceTxt = 'input[title="Reference Number"]'
 let datePickerBtn =
     'div.flex-colm.move-input-20.ng-scope input + img.ui-datepicker-trigger'
 let currentDate = '.ui-datepicker-days-cell-over .ui-state-default'
+let nextMonthBtn = 'a[data-handler="next"] span'
+let firstDayNextMonthBtn =
+    '.ui-datepicker-unselectable +td[data-handler="selectDay"]'
 let sealTxb = 'input[title="Seal-1"]'
 let addvisitForm = 'div.modal-content[modal-transclude=""]'
 let calendarTb = 'table.ui-datepicker-calendar tbody'
@@ -137,8 +140,18 @@ export class AddVisit extends CommonFunctions {
                 cy.get(currentDate)
                     .parent()
                     .next('td')
-                    .children('a')
-                    .click({ force: true })
+                    .then((element) => {
+                        // If the next day is the first day of the next month
+                        // The calendar needs to be in the next month
+                        if (element.hasClass('ui-datepicker-unselectable')) {
+                            cy.get(nextMonthBtn).click({
+                                force: true,
+                            })
+                            cy.get(firstDayNextMonthBtn).click({ force: true })
+                        } else {
+                            cy.get('a').click({ force: true })
+                        }
+                    })
             })
     }
 
