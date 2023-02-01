@@ -39,6 +39,7 @@
     "dependencies": {
         "@badeball/cypress-cucumber-preprocessor": "^13.0.2",
         "@cypress/browserify-preprocessor": "^3.0.2",
+        "cypress-plugin-api": "^2.10.0",
         "mssql": "^7.3.0",
         "pg": "^8.7.1",
         "xlsx": "^0.17.4"

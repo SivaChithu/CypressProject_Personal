@@ -83,7 +83,7 @@ export class CommonFunctions {
                 },
                 body: body,
             }
-            cy.request(payload).as('container')
+            cy.api(payload).as('container')
             cy.get('@container').should((response) => {
                 expect(response.body.Keys[0]).to.have.property(
                     'Status',
@@ -158,7 +158,7 @@ export class CommonFunctions {
                 },
                 body: body,
             }
-            cy.request(payload).as('container')
+            cy.api(payload).as('container')
             cy.get('@container').should((response) => {
                 expect(response.body.Keys[0]).to.have.property(
                     'Status',
@@ -231,7 +231,7 @@ export class CommonFunctions {
                 },
                 body: body,
             }
-            cy.request(payload).as('booking')
+            cy.api(payload).as('booking')
             cy.get('@booking').should((response) => {
                 expect(response.body.Keys[0]).to.have.property(
                     'Status',

@@ -22,5 +22,6 @@
     "plate": "TSR8114",
     "chassisUnit": "",
     "bookingsztyp-iso": "40GS",
-    "bookingsztyp-cd": "40GS"
+    "bookingsztyp-cd": "40GS",
+    "snapshotOnly": true
 }

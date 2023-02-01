@@ -1,4 +1,5 @@
 import addContext from 'mochawesome/addContext'
+import 'cypress-plugin-api'
 
 Cypress.on('uncaught:exception', () => {
     return false
