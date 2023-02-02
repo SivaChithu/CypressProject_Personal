@@ -1,6 +1,7 @@
 node_modules
 cypress/results/
 cypress/reports/
+cypress/downloads/
 cypress/screenshots/
 cypress/cucumber-json/*
 .npmrc

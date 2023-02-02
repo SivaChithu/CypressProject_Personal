@@ -149,7 +149,7 @@ export class AddVisit extends CommonFunctions {
                             })
                             cy.get(firstDayNextMonthBtn).click({ force: true })
                         } else {
-                            cy.get('a').click({ force: true })
+                            cy.get(element).find('a').click({ force: true })
                         }
                     })
             })

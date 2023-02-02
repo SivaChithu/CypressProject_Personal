@@ -62,6 +62,7 @@ Then(
     (moveStatus) => {
         advanceSearch.displayToolBoxSearch()
         advanceSearch.openAdvanceSearch()
+        cy.wait(3000)
         advanceSearch.selectMoveStatusDropdown('Equal')
         advanceSearch.selectMoveStatusValue(moveStatus)
         advanceSearch.submitAdvanceSearch()
