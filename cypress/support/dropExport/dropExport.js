@@ -5,7 +5,9 @@ const addVisit = new AddVisit()
 
 Given('The user creates a new Drop Export Visit for ETSOAK', () => {
     let container = addVisit.randomContainer()
+    let booking = Cypress.env('dropExportBookingNumber')
     Cypress.env('container', container)
+    Cypress.env('bookingNumber', booking)
     addVisit.clickAddVisit()
     addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))
