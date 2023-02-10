@@ -43,11 +43,8 @@ export class Menu {
             'ADMINISTRATION': function () {
                 return (value = 3)
             },
-            'default': function () {
-                return (value = 0)
-            },
         }
-        value = (values[itemName] || values['default'])()
+        value = values[itemName]()
         // If the menu item is not expanded, it'll click it
         cy.get(menuMyAppointmentsDd || menuVisitsDd)
             .as('menu')
@@ -63,11 +60,11 @@ export class Menu {
      * Select one sub-item in the hamburguer menu
      *
      * @example
-     *    Menu.selectMenuSubItem1('Containers')
+     *    Menu.selectMenuSubItemEmodalCommunityPortal('Containers')
      *    Click on ‘Containers’ inside EMODAL COMMUNITY PORTAL
      */
 
-    selectMenuSubItem1(subItemName) {
+    selectMenuSubItemEmodalCommunityPortal(subItemName) {
         let value
         var values = {
             'CONTAINERS': function () {
@@ -91,11 +88,8 @@ export class Menu {
             'PREGATE VISITS': function () {
                 return (value = 12)
             },
-            'default': function () {
-                return (value = 0)
-            },
         }
-        value = (values[subItemName] || values['default'])()
+        value = values[subItemName]()
 
         cy.get(menuSubMyAppointmentsDd || menuSubVisitsDd)
             .eq(value)

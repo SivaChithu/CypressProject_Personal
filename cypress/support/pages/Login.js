@@ -3,6 +3,8 @@ let passwordSelector = '#Password'
 let loginButtonSelector = '#btnLogin'
 let titleMyAppointmentsTxb = 'span.app-title'
 let titleVisitsTxb = 'h1.TMIntHeader1 span'
+let logingwBtn = 'a + a.a_login'
+let modulegwLb = '#moduleTitle'
 
 export class Login {
     /**
@@ -20,6 +22,21 @@ export class Login {
     }
 
     /**
+     * Introduces the credentials for a successful login
+     *
+     * @example
+     *    Login.loginGW()
+     */
+
+    loginGW(header) {
+        this.navigate()
+        this.logInClick()
+        this.username(Cypress.env('username'))
+        this.password(Cypress.env('password'))
+        this.loginButtongw(header)
+    }
+
+    /**
      * Navigate to the root URL
      *
      * @example
@@ -28,6 +45,18 @@ export class Login {
 
     navigate() {
         cy.visit('/')
+    }
+
+    /**
+     * Click on the login button
+     *
+     * @example
+     *    Login.logInClick()
+     */
+
+    logInClick() {
+        cy.get(logingwBtn).click()
+        return this
     }
 
     /**
@@ -69,6 +98,22 @@ export class Login {
                     'have.text',
                     headerText
                 )
+            })
+        return this
+    }
+
+    /**
+     * Waits for the page to load after submiting the login
+     *
+     * @example
+     *    Login.loginButtongw('User Profile')
+     */
+
+    loginButtongw(headerText) {
+        cy.get(loginButtonSelector)
+            .click({})
+            .then(() => {
+                cy.get(modulegwLb).should('have.text', headerText)
             })
         return this
     }

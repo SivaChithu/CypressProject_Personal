@@ -42,6 +42,9 @@ let addvisitForm = 'div.modal-content[modal-transclude=""]'
 let calendarTb = 'table.ui-datepicker-calendar tbody'
 let chassisUnit = 'input[placeholder="Unit #"]:enabled'
 let chassisType = 'input[title="Chassis Type"]'
+let sizeTypeDd = 'select[title="Equipment Size/Type"]'
+let ticketNumberAlert =
+    'div.modal-content[modal-transclude=""] div.modal-body h1 span'
 
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
@@ -175,9 +178,12 @@ export class AddVisit extends CommonFunctions {
      */
 
     selectSingleDropMove() {
-        cy.get(dropMovesRbtn).eq(1).click().should('be.checked')
+        cy.get(dropMovesRbtn).eq(1).click({ force: true }).should('be.checked')
         cy.get(moveForms).should('have.length.at.least', 2)
-        cy.get(pickMovesRbtn).first().click().should('be.checked')
+        cy.get(pickMovesRbtn)
+            .first()
+            .click({ force: true })
+            .should('be.checked')
         cy.get(moveForms).should('have.length.below', 2)
     }
 
@@ -442,9 +448,30 @@ export class AddVisit extends CommonFunctions {
 
     saveAndCloseVisit() {
         cy.get(saveCloseBtn)
-            .click()
+            .click({ force: true })
             .then(() => {
                 cy.get(addvisitForm).should('not.be.visible')
+            })
+    }
+
+    /**
+     * Validate Ticket Number upon visit creation
+     *
+     * @example
+     *    addVisit.validateTicketAlert()
+     */
+
+    validateTicketAlert() {
+        cy.get(saveCloseBtn)
+            .click({ force: true })
+            .then(() => {
+                cy.get(ticketNumberAlert).then((element) => {
+                    let text = element.text().trim()
+
+                    expect(text).to.contain(
+                        'has been created awaiting terminal approval. Please check ticket status before arriving at the gate'
+                    )
+                })
             })
     }
 
@@ -590,5 +617,17 @@ export class AddVisit extends CommonFunctions {
 
     enterSealNumber(seal) {
         cy.get(sealTxb).clear().type(seal)
+    }
+
+    /**
+     *  Select the Size type
+     *
+     * @example
+     *    addVisit.selectSizeType('20DV')
+     *
+     */
+
+    selectSizeType(sizeType) {
+        cy.get(sizeTypeDd).select(sizeType)
     }
 }

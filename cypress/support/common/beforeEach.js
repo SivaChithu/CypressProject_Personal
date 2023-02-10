@@ -2,25 +2,34 @@ import { Before } from '@badeball/cypress-cucumber-preprocessor'
 import { Login } from '../pages/Login'
 import { MovesView } from '../pages/movesView'
 import { Menu } from '../pages/Menu'
+import { Menugw } from '../pages/Menugw'
 
 let login = new Login()
 const move = new MovesView()
 const menu = new Menu()
-
-// this will get called before each scenario
-Before(() => {
-    login.login()
-    menu.displayMenu()
-    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
-})
+const menugw = new Menugw()
 
 // this will only get called before scenarios tagged with @foo
 Before({ tags: '@visits' }, () => {
-    menu.selectMenuSubItem1('PREGATE VISITS')
+    login.login()
+    menu.displayMenu()
+    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
+    menu.selectMenuSubItemEmodalCommunityPortal('PREGATE VISITS')
     move.validatePage('PREGATE VISITS')
 })
 
 Before({ tags: '@moves' }, () => {
-    menu.selectMenuSubItem1('PREGATE MOVES')
+    login.login()
+    menu.displayMenu()
+    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
+    menu.selectMenuSubItemEmodalCommunityPortal('PREGATE MOVES')
     move.validatePage('PREGATE MOVES')
+})
+
+Before({ tags: '@gwmove' }, () => {
+    login.loginGW('User Profile')
+    menugw.displayMenu()
+    menugw.selectMenuItem('APPOINTMENTS')
+    menugw.selectMenuSubItemAppointments('MOVES VIEW')
+    move.validatePage('MOVES VIEW')
 })
