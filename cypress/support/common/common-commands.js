@@ -7,6 +7,7 @@ import { AdvanceSearch } from '../pages/advanceSearch'
 import { MovesView } from '../pages/movesView'
 import { Action } from '../pages/action'
 import { AddVisit } from '../pages/addVisit'
+import { Logout } from '../pages/Logout'
 
 let login = new Login()
 let commonFunctions = new CommonFunctions()
@@ -15,6 +16,7 @@ let advanceSearch = new AdvanceSearch()
 let move = new MovesView()
 let action = new Action()
 let addVisit = new AddVisit()
+let logout = new Logout()
 
 When('The user clicks on {string}', (menuItem) => {
     menu.displayMenu()
@@ -161,4 +163,8 @@ Then('The user reschedule the visit by {string} in different day', (option) => {
     }
     addVisit.saveAndCloseVisit()
     move.storeTicketNumber()
+})
+
+Then('The user logged out the application', () => {
+    logout.logoutSteps()
 })

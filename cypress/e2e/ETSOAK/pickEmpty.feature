@@ -20,3 +20,5 @@ Scenario: Complete a Pick Empty appointment
 	Then The user 'REBOOK' the visit by 'DATE' in the same day
 	Then The user performs a new search to the last visit by 'BOOKING'
 	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
+	Then The user logged out the application
+	

@@ -25,3 +25,4 @@ Scenario: Complete a Pick Import appointment
 	Then The user performs a new search to the last visit by 'CONTAINER'
 	Then The user filters by Move Status 'CONFIRMED' in advance search
 	Then The Appointment is displayed with 'CONFIRMED' status
+    Then The user logged out the application

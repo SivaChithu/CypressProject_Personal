@@ -25,3 +25,4 @@ Scenario: Create a Pick Bare appointment
 	Then The user performs a new search to the last visit by 'BOOKING'
 	Then The user filters by Move Status 'CONFIRMED' in advance search
 	Then The Appointment is displayed with 'CONFIRMED' status
+	Then The user logged out the application
