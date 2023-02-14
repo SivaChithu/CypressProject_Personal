@@ -57,7 +57,6 @@ export class AdvanceSearch {
      */
 
     selectTicketDropdown(value) {
-        cy.wait(2000)
         cy.get(ticketNumberLb).parent().next().find('select').select(value)
     }
 

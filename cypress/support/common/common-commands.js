@@ -34,6 +34,7 @@ Given('that the user logged in the application', () => {
 When('The user searches the visit created by {string}', (option) => {
     advanceSearch.displayToolBoxSearch()
     advanceSearch.openAdvanceSearch()
+    cy.wait(5000)
     if (option === 'CONTAINER') {
         advanceSearch.selectContainerDropdown('Equal')
         advanceSearch.enterContainerNumber()
@@ -118,12 +119,15 @@ Then(
     (editType, option) => {
         if (editType === 'EDIT') {
             action.editVisits()
-        } else if (editType === 'REBOOK') {
+        } else if (editType === 'REBOOK' || editType === 'REBOOKGW') {
             action.rebookVisit()
         }
         if (option === 'SLOT') {
             if (editType === 'REBOOK') {
                 addVisit.selectNewSlotAppointment(1)
+            } else if (editType === 'REBOOKGW') {
+                addVisit.selectNewSlotAppointmentGW(1)
+                cy.wait(5000)
             } else {
                 addVisit.changeSlotAppointmentSameDay()
             }
@@ -167,4 +171,9 @@ Then('The user reschedule the visit by {string} in different day', (option) => {
 
 Then('The user logged out the application', () => {
     logout.logoutSteps()
+})
+
+Then('The Ticket number is stored from the Pop-up', () => {
+    addVisit.storeTicketFromPopUpGW()
+    cy.wait(5000)
 })

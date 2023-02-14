@@ -45,6 +45,8 @@ let chassisType = 'input[title="Chassis Type"]'
 let sizeTypeDd = 'select[title="Equipment Size/Type"]'
 let ticketNumberAlert =
     'div.modal-content[modal-transclude=""] div.modal-body h1 span'
+let ticketMessageLb = 'h1 span[ng-bind-html]'
+let closeMessageBtn = 'div.modal-footer button[ng-click="close()"]'
 
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
@@ -97,11 +99,12 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
-     * Select the first available slot appointment when rebook
+     * Select the slot appointment by Index Number
+     * when rebooking an eModal Appointment
      *
      * @example
-     *    AddVisit.selectSlotAppointment()
-     *    This will select the first slot appointmen available
+     *    AddVisit.selectSlotAppointment(1)
+     *    This will select the first slot appointment available
      */
 
     selectNewSlotAppointment(index) {
@@ -109,6 +112,18 @@ export class AddVisit extends CommonFunctions {
         cy.get(checkAllBox).should('be.visible').click()
     }
 
+    /**
+     * Select the slot appointment by Index Number
+     * when rebooking a G&W Appointment
+     *
+     * @example
+     *    AddVisit.selectSlotAppointmentGW(1)
+     *    This will select the first slot appointment available
+     */
+
+    selectNewSlotAppointmentGW(index) {
+        cy.get(newSlotAppointmentSelector).should('be.visible').select(index)
+    }
     /**
      * Select the current day for Date Picker
      *
@@ -463,8 +478,10 @@ export class AddVisit extends CommonFunctions {
 
     validateTicketAlert() {
         cy.get(saveCloseBtn)
+            .as('button')
             .click({ force: true })
             .then(() => {
+                cy.get('@button').click({ force: true })
                 cy.get(ticketNumberAlert).then((element) => {
                     let text = element.text().trim()
 
@@ -629,5 +646,32 @@ export class AddVisit extends CommonFunctions {
 
     selectSizeType(sizeType) {
         cy.get(sizeTypeDd).select(sizeType)
+    }
+
+    /**
+     *  Validates G&W message in Pop-up Alert
+     *  And Store its ticket number to the environment
+     *  variable ‘ticket’
+     *
+     * @example
+     *    addVisit.storeTicketFromPopUpGW()
+     *
+     */
+
+    storeTicketFromPopUpGW() {
+        cy.get(ticketMessageLb)
+            .then((element) => {
+                let label = element.text().trim()
+                let ticketNumber = label.split(' ')[1]
+                expect(label).to.contain(
+                    'has been created awaiting terminal approval. Please check ticket status before arriving at the gate'
+                )
+                Cypress.env('ticket', ticketNumber)
+            })
+            .then(() => {
+                cy.get(closeMessageBtn).click({
+                    force: true,
+                })
+            })
     }
 }

@@ -1,5 +1,5 @@
 let profileselection = '.icons-right #div_ico_hdr_Person'
-let logoutButton = 'a[href="https://testportcheck.uatemodal.com/logout"]'
+let logoutButton = 'div[style="display: block;"] ul li a'
 
 export class Logout {
     logoutSteps() {
@@ -8,10 +8,10 @@ export class Logout {
     }
 
     profile() {
-        cy.get(profileselection).click()
+        cy.get(profileselection).click({ force: true })
     }
 
     logout() {
-        cy.get(logoutButton).click()
+        cy.get(logoutButton).last().click({ force: true })
     }
 }

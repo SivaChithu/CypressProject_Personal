@@ -34,7 +34,7 @@ steps:
     - script: npm run report:execute-cucumber-formattter
       displayName: 'Execute cucumber formatter'
 
-    - script: npm run cy:runHOAT-ETSOAK -- --spec "cypress/e2e/$(terminal)/$(moveType).feature"
+    - script: npm run cy:runHOAT-$(terminal) -- --spec "cypress/e2e/$(terminal)/$(moveType).feature"
       displayName: 'Test Execution'
       continueOnError: true
 
