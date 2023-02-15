@@ -85,6 +85,18 @@ export class AdvanceSearch {
     }
 
     /**
+     * Select the Filter to search by Move type
+     *
+     * @example
+     *    AdvanceSearch.selectMoveTypeDropdown('Equal')
+     *    It sets the dropdowns to be ‘Equal’, ‘StartsWith’,.. etc.
+     */
+
+    selectMoveTypeDropdown(value) {
+        cy.get(dropdownFilters).eq(3).select(value)
+    }
+
+    /**
      * Select the Status to search by Move status
      *
      * @example
@@ -95,6 +107,29 @@ export class AdvanceSearch {
     selectMoveStatusValue(value) {
         cy.get(moveStatusAllDd)
             .eq(3)
+            .click({ force: true })
+            .then(() => {
+                cy.get(searchSelectionTxb)
+                    .type(value)
+                    .then(() => {
+                        cy.get(moveStatusSelection)
+                            .contains(value)
+                            .click({ force: true })
+                    })
+            })
+    }
+
+    /**
+     * Select the Status to search by Move type
+     *
+     * @example
+     *    AdvanceSearch.selectMoveTypeValue('DROP BARE CHASSIS')
+     *    It selects the status to search such as ‘DROP EXPORT’, ‘PICK IMPORT’,.. etc.
+     */
+
+    selectMoveTypeValue(value) {
+        cy.get(moveStatusAllDd)
+            .eq(2)
             .click({ force: true })
             .then(() => {
                 cy.get(searchSelectionTxb)

@@ -73,6 +73,20 @@ Then(
     }
 )
 
+Then(
+    'The user filters by Move Type {string} in advance search',
+    (moveStatus) => {
+        advanceSearch.displayToolBoxSearch()
+        advanceSearch.openAdvanceSearch()
+        cy.wait(3000)
+        advanceSearch.selectMoveTypeDropdown('Equal')
+        advanceSearch.selectMoveTypeValue(moveStatus)
+        advanceSearch.submitAdvanceSearch()
+        move.storeTicketNumber()
+        cy.wait(3000)
+    }
+)
+
 Then('The ticket number is stored', () => {
     move.storeTicketNumber()
 })
