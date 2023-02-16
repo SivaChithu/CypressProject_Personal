@@ -6,9 +6,11 @@
     "terminal": "GBCDF",
     "container": "",
     "ticket": "",
-    "dropEmptyContainerNumber": "",
-    "ticketDropEmpty": "",
-    "referenceDropEmpty": "",
+    "bookingNumber": "",
+    "dropEmptyContainer": "",
+    "dropEmptyReference": "",
+    "pickLoadContainer": "",
+    "pickLoadReference": "",
     "sizeType": "20DV",
-    "plate": "TSR8114"
+    "plate": "LPR945"
 }

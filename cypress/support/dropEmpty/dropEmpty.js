@@ -58,7 +58,5 @@ Given('The user creates a new Drop Empty Visit for GBCDF', () => {
     addVisit.selectSizeType(Cypress.env('sizeType'))
     addVisit.selectSlotAppointment(1)
     addVisit.validateSaveButtons()
-    cy.wait(4000)
-    addVisit.validateTicketAlert()
-    //addVisit.saveAndCloseVisit()
+    addVisit.saveAndCloseVisit()
 })

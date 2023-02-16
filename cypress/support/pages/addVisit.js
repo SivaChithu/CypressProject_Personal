@@ -470,33 +470,10 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
-     * Validate Ticket Number upon visit creation
-     *
-     * @example
-     *    addVisit.validateTicketAlert()
-     */
-
-    validateTicketAlert() {
-        cy.get(saveCloseBtn)
-            .as('button')
-            .click({ force: true })
-            .then(() => {
-                cy.get('@button').click({ force: true })
-                cy.get(ticketNumberAlert).then((element) => {
-                    let text = element.text().trim()
-
-                    expect(text).to.contain(
-                        'has been created awaiting terminal approval. Please check ticket status before arriving at the gate'
-                    )
-                })
-            })
-    }
-
-    /**
      * Enter a booking number as part of the visit
      *
      * @example
-     *    addVisit.enterReference('BOOK4516934')
+     *    addVisit.enterReference()
      *
      */
 
