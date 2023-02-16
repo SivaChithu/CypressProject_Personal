@@ -7,10 +7,16 @@
     "container": "",
     "ticket": "",
     "bookingNumber": "",
-    "dropEmptyContainer": "",
     "dropEmptyReference": "",
-    "pickLoadContainer": "",
+    "dropEmptyContainer": "",
+    "dropLoadReference": "",
+    "dropLoadContainer": "",
     "pickLoadReference": "",
+    "pickLoadContainer": "",
+    "pickEmptyReference": "",
+    "pickEmptyContainer": "",
     "sizeType": "20DV",
+    "sealNumber": "TNDH6954",
+    "weight": "100",
     "plate": "LPR945"
 }

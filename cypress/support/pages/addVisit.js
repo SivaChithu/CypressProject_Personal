@@ -43,8 +43,7 @@ let calendarTb = 'table.ui-datepicker-calendar tbody'
 let chassisUnit = 'input[placeholder="Unit #"]:enabled'
 let chassisType = 'input[title="Chassis Type"]'
 let sizeTypeDd = 'select[title="Equipment Size/Type"]'
-let ticketNumberAlert =
-    'div.modal-content[modal-transclude=""] div.modal-body h1 span'
+let weightTxb = 'input[title="Verified Gross Weight"]'
 let ticketMessageLb = 'h1 span[ng-bind-html]'
 let closeMessageBtn = 'div.modal-footer button[ng-click="close()"]'
 
@@ -650,5 +649,18 @@ export class AddVisit extends CommonFunctions {
                     force: true,
                 })
             })
+    }
+
+    /**
+     *  Introduces the Weight of the container
+     *  in Drop Load Appointments for G&W
+     *
+     * @example
+     *    addVisit.enterWeightGW('100')
+     *
+     */
+
+    enterWeightGW(weight) {
+        cy.get(weightTxb).clear().type(weight)
     }
 }

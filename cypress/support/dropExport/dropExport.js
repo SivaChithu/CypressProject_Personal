@@ -1,3 +1,4 @@
+/* eslint-disable cypress/no-unnecessary-waiting */
 import { AddVisit } from '../pages/addVisit'
 import { Given } from '@badeball/cypress-cucumber-preprocessor'
 
@@ -17,6 +18,29 @@ Given('The user creates a new Drop Export Visit for ETSOAK', () => {
     addVisit.enterContainerWithDelay(Cypress.env('container'))
     addVisit.selectOwnChassis()
     addVisit.enterTruckPlateWithDelay(Cypress.env('plate'))
+    addVisit.selectSlotAppointment(1)
+    addVisit.validateSaveButtons()
+    addVisit.saveAndCloseVisit()
+})
+
+Given('The user creates a new Drop Load Visit for GBCDF', () => {
+    let container = Cypress.env('dropLoadContainer')
+    let booking = Cypress.env('dropLoadReference')
+    Cypress.env('container', container)
+    Cypress.env('bookingNumber', booking)
+    addVisit.clickAddVisit()
+    addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    addVisit.selectTerminal(Cypress.env('terminal'))
+    addVisit.selectSingleDropMove()
+    addVisit.selectMovetype('Drop Load')
+    cy.wait(5000)
+    addVisit.enterReference()
+    addVisit.enterTruckPlate()
+    cy.wait(3000)
+    addVisit.enterContainer()
+    addVisit.selectSizeType(Cypress.env('sizeType'))
+    addVisit.enterSealNumber(Cypress.env('sealNumber'))
+    addVisit.enterWeightGW(Cypress.env('weight'))
     addVisit.selectSlotAppointment(1)
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
