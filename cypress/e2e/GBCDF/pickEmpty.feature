@@ -5,7 +5,7 @@ Feature: Complete a Pick Empty transanction
 	reschedule, cancel and rebook in the appointment
 
 @gwmove
-Scenario: Complete a Empty appointment
+Scenario: Complete a Pick Empty appointment
     Given The user creates a new Pick Empty Visit for GBCDF
     Then The Ticket number is stored from the Pop-up
 	When The user searches the visit created by 'TICKET'

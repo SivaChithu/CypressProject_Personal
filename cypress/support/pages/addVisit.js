@@ -202,6 +202,19 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     * Select Twin Pick move
+     *
+     * @example
+     *    AddVisit.selectTwinPickMove()
+     *
+     */
+
+    selectTwinPickMove() {
+        cy.get(pickMovesRbtn).eq(2).click({ force: true }).should('be.checked')
+        cy.get(moveForms).should('have.length', 2)
+    }
+
+    /**
      * Select the corresponding Move type from the dropdown
      *
      * @example
@@ -241,6 +254,31 @@ export class AddVisit extends CommonFunctions {
                     .clear()
                     .type(Cypress.env('container'))
                     .should('have.value', Cypress.env('container'))
+            })
+    }
+
+    /**
+     * Type the Second Container number in the textbox for Unit
+     *
+     * @example
+     *    addVisit.enterSecondContainer('RNDM9874685')
+     *
+     */
+
+    enterSecondContainer(containerNumber) {
+        cy.get(containerTxb)
+            .as('container')
+            .last()
+            .should('not.be.disabled')
+            .then(() => {
+                cy.get('@container')
+                    .last()
+                    .clear()
+                    .type(containerNumber)
+                    .should('have.value', containerNumber)
+            })
+            .then(() => {
+                cy.get('@container').last().type('{downArrow}')
             })
     }
 
@@ -485,6 +523,21 @@ export class AddVisit extends CommonFunctions {
                     data.reference || Cypress.env('bookingNumber')
                 )
         })
+    }
+
+    /**
+     * Enter second reference for Dual moves or Twins
+     *
+     * @example
+     *    addVisit.enterSecondReference('BOOK693548')
+     *
+     */
+
+    enterSecondReference(referenceNumber) {
+        cy.get(referenceTxt)
+            .last()
+            .type(referenceNumber)
+            .should('have.value', referenceNumber)
     }
 
     /**

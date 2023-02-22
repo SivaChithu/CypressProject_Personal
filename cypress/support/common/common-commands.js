@@ -45,6 +45,11 @@ When('The user searches the visit created by {string}', (option) => {
         advanceSearch.enterTicketNumber()
         advanceSearch.submitAdvanceSearch()
         move.validateTicketNumber()
+    } else if (option == 'TICKETS') {
+        advanceSearch.selectTicketDropdown('Equal')
+        advanceSearch.enterTicketNumber()
+        advanceSearch.submitAdvanceSearch()
+        move.validateTicketNumbers()
     } else if (option === 'BOOKING') {
         advanceSearch.selectBookingDropdown('Equal')
         advanceSearch.enterBookingNumber()

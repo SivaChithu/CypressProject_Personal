@@ -87,6 +87,27 @@ export class MovesView {
     }
 
     /**
+     * Validate the Ticket Numbers of 2 results
+     *
+     * @example
+     *    MovesView.validateTicketNumbers()
+     *    Validates the same ticket Number in 2 moves
+     */
+
+    validateTicketNumbers() {
+        cy.get(ticketNumberLb)
+            .should('have.length', 2)
+            .then(() => {
+                cy.get(ticketNumberLb)
+                    .first()
+                    .should('have.text', Cypress.env('ticket'))
+                cy.get(ticketNumberLb)
+                    .last()
+                    .should('have.text', Cypress.env('ticket'))
+            })
+    }
+
+    /**
      * Validate the Container Number of the results
      *
      * @example
