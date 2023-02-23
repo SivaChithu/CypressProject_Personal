@@ -17,15 +17,12 @@ Scenario: Create a Drop Bare appointment
 	When The user filters by Move Status 'CONFIRMED' in advance search
 	Then The Appointment is displayed with 'CONFIRMED' status
 	Then The user reschedule the visit by 'SLOT' in different day
-	#And The user resets the filters
-	#Then The user performs a new search to the last visit by 'BOOKING'
-	#Then The Appointment is displayed with 'CONFIRMED' status
-	
-	#Then The user cancels the appointment
-	#Then The user filters by Move Status 'CANCELED' in advance search
-	#Then The Appointment is displayed with 'CANCELED' status
-	#Then The user 'REBOOK' the visit by 'SLOT' in the same day
-	#Then The user performs a new search to the last visit by 'BOOKING'
-	#Then The user filters by Move Status 'CONFIRMED' in advance search
-	#Then The Appointment is displayed with 'CONFIRMED' status
+	And The user resets the filters
+	Then The user filters by Move Status 'CONFIRMED' in advance search
+	Then The user filters by Move Type 'DROP BARE CHASSIS' in advance search
+	Then The Appointment is displayed with 'CONFIRMED' status
+	Then The ticket number is stored
+	When The user searches the visit created by 'TICKET'
+	Then The Appointment is displayed with 'CONFIRMED' status
+	Then The user cancels the appointment
 	Then The user logged out the application

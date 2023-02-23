@@ -87,8 +87,9 @@ Then(
         advanceSearch.selectMoveTypeDropdown('Equal')
         advanceSearch.selectMoveTypeValue(moveStatus)
         advanceSearch.submitAdvanceSearch()
+        cy.wait(1500)
         move.storeTicketNumber()
-        cy.wait(3000)
+        cy.wait(1500)
     }
 )
 

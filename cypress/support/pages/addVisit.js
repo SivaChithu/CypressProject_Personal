@@ -645,7 +645,7 @@ export class AddVisit extends CommonFunctions {
                     let nextDayArray = Object.entries(listDay)
 
                     let nextDaySorted = nextDayArray.sort((a, b) => a[1] - b[1])
-                    let indexDay = parseInt(nextDaySorted[1][1]) + 1 //Adding the first element bypassed in Dates and Value Objects
+                    let indexDay = parseInt(nextDaySorted[1][1]) - 1 //Adding the first element bypassed in Dates and Value Objects
                     cy.get('@slot').select(valueSorted[indexDay][1])
                 } else {
                     throw new Error('There is just 1 slot')
