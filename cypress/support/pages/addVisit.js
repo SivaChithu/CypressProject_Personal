@@ -236,6 +236,27 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     * Select the corresponding Move type from the second dropdown
+     *
+     * @example
+     *    addVisit.selectSecondMovetype('Drop Empty')
+     *
+     */
+
+    selectSecondMovetype(moveType) {
+        cy.get(movetypeDb)
+            .as('move')
+            .last()
+            .select(moveType)
+            .then(() => {
+                cy.get('@move')
+                    .last()
+                    .find(':selected')
+                    .should('have.text', moveType)
+            })
+    }
+
+    /**
      * Type the container number in the textbox for Unit
      *
      * @example
@@ -258,14 +279,14 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
-     * Type the Second Container number in the textbox for Unit
+     * Type the Last Container number for dual and twin moves
      *
      * @example
-     *    addVisit.enterSecondContainer('RNDM9874685')
+     *    addVisit.enterContainerGW('RNDM9874685')
      *
      */
 
-    enterSecondContainer(containerNumber) {
+    enterContainerGW(containerNumber) {
         cy.get(containerTxb)
             .as('container')
             .last()
@@ -273,12 +294,16 @@ export class AddVisit extends CommonFunctions {
             .then(() => {
                 cy.get('@container')
                     .last()
-                    .clear()
-                    .type(containerNumber)
-                    .should('have.value', containerNumber)
+                    .clear({ force: true })
+                    .type(containerNumber, { force: true })
             })
             .then(() => {
-                cy.get('@container').last().type('{downArrow}')
+                this.enterTruckPlate()
+            })
+            .then(() => {
+                cy.get('@container')
+                    .last()
+                    .should('have.value', containerNumber)
             })
     }
 
@@ -443,7 +468,9 @@ export class AddVisit extends CommonFunctions {
      */
 
     enterTruckPlate() {
-        cy.get(plateTxb).clear().type(Cypress.env('plate'))
+        cy.get(plateTxb)
+            .clear({ force: true })
+            .type(Cypress.env('plate'), { force: true })
     }
 
     /**
@@ -526,18 +553,27 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
-     * Enter second reference for Dual moves or Twins
+     * Enter the last reference for Dual moves or Twins
      *
      * @example
-     *    addVisit.enterSecondReference('BOOK693548')
+     *    addVisit.enterReferenceGW('BOOK693548')
      *
      */
 
-    enterSecondReference(referenceNumber) {
+    enterReferenceGW(referenceNumber) {
         cy.get(referenceTxt)
+            .as('reference')
             .last()
-            .type(referenceNumber)
+            .type(referenceNumber, { force: true })
             .should('have.value', referenceNumber)
+            .then(() => {
+                this.enterTruckPlate()
+            })
+            .then(() => {
+                cy.get('@reference')
+                    .last()
+                    .should('have.value', referenceNumber)
+            })
     }
 
     /**
