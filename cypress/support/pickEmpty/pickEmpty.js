@@ -34,8 +34,9 @@ Given('The user creates a new Pick Empty Visit for PA', () => {
 })
 
 Given('The user creates a new Pick Empty Visit for GBCDF', () => {
-    let container = Cypress.env('pickEmptyContainer')
-    let booking = Cypress.env('pickEmptyReference')
+    let pickEmpty = Cypress.env('pickEmpty')
+    let booking = pickEmpty.reference
+    let container = pickEmpty.container
     Cypress.env('container', container)
     Cypress.env('bookingNumber', booking)
     addVisit.clickAddVisit()
@@ -53,12 +54,13 @@ Given('The user creates a new Pick Empty Visit for GBCDF', () => {
 })
 
 Given('The user creates a new Pick Empty Twin Visit for GBCDF', () => {
-    let container1 = Cypress.env('pickEmptyTiwnContainer1')
-    let booking1 = Cypress.env('pickEmptyTwinReference1')
-    let container2 = Cypress.env('pickEmptyTiwnContainer2')
-    let booking2 = Cypress.env('pickEmptyTwinReference2')
-    Cypress.env('container', container1)
+    let pickEmptyTwin = Cypress.env('pickEmptyTwin')
+    let booking1 = pickEmptyTwin.reference1
+    let container1 = pickEmptyTwin.container1
+    let booking2 = pickEmptyTwin.reference2
+    let container2 = pickEmptyTwin.container2
     Cypress.env('bookingNumber', booking1)
+    Cypress.env('container', container1)
     addVisit.clickAddVisit()
     addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))

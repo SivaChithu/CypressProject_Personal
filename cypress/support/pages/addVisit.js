@@ -215,6 +215,19 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     * Select Twin Drop move
+     *
+     * @example
+     *    AddVisit.selectTwinDropMove()
+     *
+     */
+
+    selectTwinDropMove() {
+        cy.get(dropMovesRbtn).eq(2).click({ force: true }).should('be.checked')
+        cy.get(moveForms).should('have.length', 2)
+    }
+
+    /**
      * Select the corresponding Move type from the dropdown
      *
      * @example
@@ -714,6 +727,19 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     *  Select the Size type for Twin and Dual move
+     *  for G&W
+     *
+     * @example
+     *    addVisit.selectSizeTypeGW('20DV')
+     *
+     */
+
+    selectSizeTypeGW(sizeType) {
+        cy.get(sizeTypeDd).last().select(sizeType)
+    }
+
+    /**
      *  Validates G&W message in Pop-up Alert
      *  And Store its ticket number to the environment
      *  variable ‘ticket’
@@ -750,6 +776,6 @@ export class AddVisit extends CommonFunctions {
      */
 
     enterWeightGW(weight) {
-        cy.get(weightTxb).clear().type(weight)
+        cy.get(weightTxb).last().clear().type(weight)
     }
 }

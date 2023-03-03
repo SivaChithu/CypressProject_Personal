@@ -7,22 +7,46 @@
     "container": "",
     "ticket": "",
     "bookingNumber": "",
-    "dropEmptyReference": "",
-    "dropEmptyContainer": "",
-    "dropLoadReference": "",
-    "dropLoadContainer": "",
-    "pickLoadReference": "",
-    "pickLoadContainer": "",
-    "pickEmptyReference": "",
-    "pickEmptyContainer": "",
-    "pickEmptyTwinReference1": "",
-    "pickEmptyTiwnContainer1": "",
-    "pickEmptyTwinReference2": "",
-    "pickEmptyTiwnContainer2": "",
-    "pickLoadTwinReference1": "",
-    "pickLoadTiwnContainer1": "",
-    "pickLoadTwinReference2": "",
-    "pickLoadTiwnContainer2": "",
+    "dropEmpty": {
+        "reference": "",
+        "container": ""
+    },
+    "dropLoad": {
+        "reference": "",
+        "container": ""
+    },
+    "pickLoad": {
+        "reference": "",
+        "container": ""
+    },
+    "pickEmpty": {
+        "reference": "",
+        "container": ""
+    },
+    "pickEmptyTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "pickLoadTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "dropEmptyTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "dropLoadTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
     "sizeType": "20DV",
     "sealNumber": "TNDH6954",
     "weight": "100",
