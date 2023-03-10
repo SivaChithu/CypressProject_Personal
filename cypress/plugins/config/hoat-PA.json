@@ -3,24 +3,62 @@
     "loginUrl": "http://pe1id.uatemodal.com/connect/token",
     "username": "hoatram2",
     "password": "advent11",
-    "availableStatus": "http://10.20.40.106:80/Imports/Post315Message",
-    "booking": "http://10.20.40.106:80/Imports/Post301Message",
     "truckingCompany": "hoatram2",
     "terminal": "PA",
     "container": "",
     "ticket": "",
-    "line": "ONEY",
-    "line-cd": "ONEY",
-    "iso": "2209",
-    "sizeType": "20DR86",
-    "yard-loc": "A400",
     "bookingNumber": "",
+    "dropEmpty": {
+        "reference": "",
+        "container": ""
+    },
+    "dropExport": {
+        "reference": "",
+        "container": ""
+    },
+    "pickImport": {
+        "reference": "",
+        "container": ""
+    },
+    "pickEmpty": {
+        "reference": "",
+        "container": ""
+    },
+    "pickEmptyTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "pickImportTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "dropEmptyTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "dropExportTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "sizeType": "20DV",
+    "sealNumber": "TNDH6954",
+    "weight": "100",
+    "plate": "LPR945",
     "Location": "Warehouse 1",
     "Street": "777 Brockton Avenue",
     "City": "Abington",
     "State": "MA",
     "Zip": "2351",
     "Country": "USA",
-    "plate": "JEP1254",
+    "yard-loc": "A400",
+    "gensetNumber": "",
     "snapshotOnly": true
 }

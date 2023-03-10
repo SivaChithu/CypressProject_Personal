@@ -376,7 +376,7 @@ export class AddVisit extends CommonFunctions {
     enterContainerWithDelay() {
         cy.get(containerTxb)
             .first()
-            .type(Cypress.env('container'), { delay: 1000 })
+            .type(Cypress.env('container'), { delay: 1500 })
             .should('have.value', Cypress.env('container'))
     }
 

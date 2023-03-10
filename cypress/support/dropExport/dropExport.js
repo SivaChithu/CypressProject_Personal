@@ -90,3 +90,23 @@ Given('The user creates a new Drop Load Twin Visit for GBCDF', () => {
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
+
+Given('The user creates a new Drop Export Visit for PA', () => {
+    let dropExport = Cypress.env('dropExport')
+    let booking = dropExport.reference
+    let container = dropExport.container
+    Cypress.env('bookingNumber', booking)
+    Cypress.env('container', container)
+    addVisit.clickAddVisit()
+    addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    addVisit.selectTerminal(Cypress.env('terminal'))
+    addVisit.selectSingleDropMove()
+    addVisit.selectMovetype('Drop Export')
+    addVisit.enterReferenceWithDelay()
+    addVisit.enterContainerWithDelay()
+    addVisit.selectOwnChassis()
+    addVisit.enterTruckPlateWithDelay(Cypress.env('plate'))
+    addVisit.DatePickerCurrentDay()
+    addVisit.validateSaveButtons()
+    addVisit.saveAndCloseVisit()
+})
