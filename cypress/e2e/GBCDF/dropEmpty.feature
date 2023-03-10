@@ -6,8 +6,8 @@ Feature: Complete a Drop Empty transanction
 
 @gwmove
 Scenario: Complete a Drop Empty appointment
-    #Given The user creates a new Drop Empty Visit for GBCDF
-	#Then The Ticket number is stored from the Pop-up
+    Given The user creates a new Drop Empty Visit for GBCDF
+	Then The Ticket number is stored from the Pop-up
 	When The user searches the visit created by 'TICKET'
 	Then The Appointment is displayed with 'CONFIRMED' status
 	Then The user 'EDIT' the visit by 'SLOT' in the same day
