@@ -20,8 +20,8 @@ Given('The user creates a new Pick Import Visit for ETSOAK', () => {
 })
 
 Given('The user creates a new Pick Import Visit for PA', () => {
-    let container = Cypress.env('pickImportContainerNumber')
-    Cypress.env('container', container)
+    let pickImport = Cypress.env('pickImport')
+    Cypress.env('container', pickImport.container)
     addVisit.clickAddVisit()
     addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))

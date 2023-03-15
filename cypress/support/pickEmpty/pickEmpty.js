@@ -11,6 +11,7 @@ Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
     cy.wait(3000)
     addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))
+    cy.wait(3000)
     addVisit.selectMovetype('Pick Empty')
     cy.wait(3000)
     addVisit.enterReference()
@@ -21,11 +22,12 @@ Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
 })
 
 Given('The user creates a new Pick Empty Visit for PA', () => {
-    let bookingNumber = Cypress.env('pickEmptyBookingNumber')
-    Cypress.env('bookingNumber', bookingNumber)
+    let pickEmpty = Cypress.env('pickEmpty')
+    Cypress.env('bookingNumber', pickEmpty.reference)
     addVisit.clickAddVisit()
     addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))
+    cy.wait(3000)
     addVisit.selectMovetype('Pick Empty')
     addVisit.enterReference()
     addVisit.DatePickerCurrentDay()
