@@ -228,6 +228,19 @@ export class AddVisit extends CommonFunctions {
     }
 
     /**
+     * Select Dual Pick move
+     *
+     * @example
+     *    AddVisit.selectDualPickMove()
+     *
+     */
+
+    selectDualPickMove() {
+        cy.get(pickMovesRbtn).eq(1).click({ force: true }).should('be.checked')
+        cy.get(moveForms).should('have.length', 2)
+    }
+
+    /**
      * Select the corresponding Move type from the dropdown
      *
      * @example
