@@ -53,6 +53,24 @@
         "referencePick2": "",
         "containerPick2": ""
     },
+    "dropEmptyPickLoadDual": {
+        "referenceDrop1": "",
+        "containerDrop1": "",
+        "referencePick2": "",
+        "containerPick2": ""
+    },
+    "dropLoadPickLoadDual": {
+        "referenceDrop1": "",
+        "containerDrop1": "",
+        "referencePick2": "",
+        "containerPick2": ""
+    },
+    "dropEmptyPickEmptyDual": {
+        "referenceDrop1": "",
+        "containerDrop1": "",
+        "referencePick2": "",
+        "containerPick2": ""
+    },
     "sizeType": "20DV",
     "sealNumber": "TNDH6954",
     "weight": "100",
