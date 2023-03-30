@@ -33,3 +33,10 @@ Before({ tags: '@gwmove' }, () => {
     menugw.selectMenuSubItemAppointments('MOVES VIEW')
     move.validatePage('MOVES VIEW')
 })
+
+Before({ tags: '@addappt' }, () => {
+    login.login()
+    menu.displayMenu()
+    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
+    menu.selectMenuSubItemEmodalCommunityPortal('ADD APPOINTMENT')
+})
