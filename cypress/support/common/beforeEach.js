@@ -20,10 +20,6 @@ Before({ tags: '@visits' }, () => {
 
 Before({ tags: '@moves' }, () => {
     login.login()
-    menu.displayMenu()
-    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
-    menu.selectMenuSubItemEmodalCommunityPortal('PREGATE MOVES')
-    move.validatePage('PREGATE MOVES')
 })
 
 Before({ tags: '@gwmove' }, () => {

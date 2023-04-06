@@ -1,8 +1,7 @@
 let usernameSelector = '#Username'
 let passwordSelector = '#Password'
 let loginButtonSelector = '#btnLogin'
-let titleMyAppointmentsTxb = 'span.app-title'
-let titleVisitsTxb = 'h1.TMIntHeader1 span'
+let titleDefaultPageTxb = 'h1.TMIntHeader2 span'
 let logingwBtn = 'a + a.a_login'
 let modulegwLb = '#moduleTitle'
 
@@ -18,7 +17,7 @@ export class Login {
         this.navigate()
         this.username(Cypress.env('username'))
         this.password(Cypress.env('password'))
-        this.loginButton('eModal Community Portal')
+        this.loginButton('PREGATE MOVES')
     }
 
     /**
@@ -85,7 +84,7 @@ export class Login {
 
     /**
      * Waits for the page to load after submiting the login
-     *
+     * And Validate the tittle of the Default Landing Page
      * @example
      *    Login.loginButton('eModal Community Portal')
      */
@@ -94,10 +93,7 @@ export class Login {
         cy.get(loginButtonSelector)
             .click({})
             .then(() => {
-                cy.get(titleMyAppointmentsTxb || titleVisitsTxb).should(
-                    'have.text',
-                    headerText
-                )
+                cy.get(titleDefaultPageTxb).should('have.text', headerText)
             })
         return this
     }

@@ -1,9 +1,9 @@
 {
     "baseUrl": "http://testportcheck.uatemodal.com/",
     "loginUrl": "http://pe1id.uatemodal.com/connect/token",
-    "username": "hoatram2",
-    "password": "advent11",
-    "truckingCompany": "hoatram2",
+    "username": "legacyram",
+    "password": "pregateQA12#$",
+    "truckingCompany": "legacyemodal",
     "terminal": "PA",
     "container": "",
     "ticket": "",
