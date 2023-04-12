@@ -14,6 +14,7 @@ let bookingNumberLb = `span[ng-bind="move.CargoRef_Num.length > BookingNumLength
 let statusVBS = 'span[class~="label"][tooltip]'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
 let clearFilterBtn = '#clearUnAuthCont'
+let statusASB = '.label-default'
 
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
@@ -253,5 +254,26 @@ export class MovesView {
 
     resetFilters() {
         cy.get(clearFilterBtn).click()
+    }
+
+    /**
+     * Wait for ASB confirmation, from PENDING TO ACCEPTED STATUS
+     *
+     * @example
+     *    MovesView.waitASBStatus()
+     *
+     */
+    waitASBStatus() {
+        cy.get(statusASB).as('asbstatus')
+        cy.get('span').each(() => {
+            cy.get('@asbstatus')
+                .first()
+                .then((obj2) => {
+                    if (obj2.text().trim() == 'PENDING') {
+                        cy.get(quickSearchBtn).click({ force: true })
+                        cy.wait(10000)
+                    }
+                })
+        })
     }
 }

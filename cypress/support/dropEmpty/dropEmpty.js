@@ -105,3 +105,27 @@ Given('The user creates a new Drop Empty Twin Visit for GBCDF', () => {
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
+
+Given('The user creates a new Drop Empty Visit for TRPOAK', () => {
+    let dropEmpty = Cypress.env('dropEmpty')
+    let container = dropEmpty.container
+    Cypress.env('container', container)
+    addVisit.clickAddVisit()
+    addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    cy.wait(3000)
+    addVisit.selectTerminal(Cypress.env('terminal'))
+    cy.wait(3000)
+    addVisit.selectSingleDropMove()
+    addVisit.selectMovetype('Drop Empty')
+    cy.wait(3000)
+    addVisit.enterContainer()
+    addVisit.selectOwnChassis()
+    cy.wait(5000)
+    addVisit.enterISO()
+    addVisit.enterTruckPlate()
+    cy.wait(5000)
+    addVisit.selectSlotAppointment(1)
+    addVisit.validateSaveButtons()
+    addVisit.saveAndCloseVisit()
+})
+

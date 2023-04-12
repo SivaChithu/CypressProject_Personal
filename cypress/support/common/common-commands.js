@@ -8,6 +8,7 @@ import { MovesView } from '../pages/movesView'
 import { Action } from '../pages/action'
 import { AddVisit } from '../pages/addVisit'
 import { Logout } from '../pages/Logout'
+import { WatchList } from '../pages/watchList'
 
 let login = new Login()
 let commonFunctions = new CommonFunctions()
@@ -17,6 +18,7 @@ let move = new MovesView()
 let action = new Action()
 let addVisit = new AddVisit()
 let logout = new Logout()
+let watchlist = new WatchList()
 
 When('The user clicks on {string}', (menuItem) => {
     menu.displayMenu()
@@ -196,4 +198,21 @@ Then('The user logged out the application', () => {
 Then('The Ticket number is stored from the Pop-up', () => {
     addVisit.storeTicketFromPopUpGW()
     cy.wait(5000)
+})
+
+Then('The user reload the page to wait for ASB Confirmation', () => {
+    cy.wait(3000)
+    move.waitASBStatus()
+})
+
+Then('The Container number is displaying in the Container watchlist', () => {
+    watchlist.navigatePregateMovesToContainers()
+    watchlist.openAdvanceSrchInContainersWatchlist()
+    watchlist.srchContainerInWatchList()
+    watchlist.verifyContainerInWatchlist()
+})
+
+Then('the user log out from the Container watchlist', () => {
+    cy.wait(5000)
+    logout.logoutFromContainersWatchlist()
 })
