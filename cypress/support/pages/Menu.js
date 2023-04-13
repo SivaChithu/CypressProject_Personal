@@ -21,6 +21,18 @@ export class Menu {
     }
 
     /**
+     * Open the hamburguer menu
+     *
+     * @example
+     *    Menu.displayMenuPregateMoves()
+     *
+     */
+
+    displayMenuPregateMoves() {
+        cy.get(menuVisitsBtn).click()
+    }
+
+    /**
      * Select one item in the hamburguer menu
      *
      * @example
@@ -94,5 +106,43 @@ export class Menu {
         cy.get(menuSubMyAppointmentsDd || menuSubVisitsDd)
             .eq(value)
             .click()
+    }
+
+    /**
+     * Select one sub-item in the hamburguer menu
+     *
+     * @example
+     *    Menu.selectMenuSubItemEmodal('Containers')
+     *    Click on ‘Containers’ inside EMODAL COMMUNITY PORTAL
+     */
+
+    selectMenuSubItemEmodal(subItemName) {
+        let value
+        var values = {
+            'CONTAINERS': function () {
+                return (value = 0)
+            },
+            'BOOKINGS': function () {
+                return (value = 1)
+            },
+            'GROUP CODES': function () {
+                return (value = 2)
+            },
+            'ADD APPOINTMENT': function () {
+                return (value = 9)
+            },
+            'PREGATE MOVES': function () {
+                return (value = 10)
+            },
+            'MY APPOINTMENTS': function () {
+                return (value = 11)
+            },
+            'PREGATE VISITS': function () {
+                return (value = 12)
+            },
+        }
+        value = values[subItemName]()
+
+        cy.get(menuSubVisitsDd).eq(value).click()
     }
 }

@@ -27,7 +27,7 @@ let refTypeValue = 'string:BKG'
 
 let commonFunctions = new CommonFunctions()
 
-const xls_filepath = 'cypress/fixtures/'
+const txt_filepath = 'cypress/fixtures/'
 const json_data = 'cypress/fixtures/jsonData.json'
 
 export class MultiVisit extends CommonFunctions {
@@ -98,12 +98,15 @@ export class MultiVisit extends CommonFunctions {
      */
 
     enterBookingNums(typeOfMove) {
+        let bookingNumbers = ''
         cy.readFile(json_data).then((json) => {
             for (var j = 0; j < 2; j++) {
+                bookingNumbers = bookingNumbers + json.reference[j] + ','
                 cy.get(refNbrFld + typeOfMove + "']")
                     .type(json.reference[j])
                     .type(',')
             }
+            Cypress.env('bookingNumber', bookingNumbers)
             return
         })
     }
@@ -136,12 +139,16 @@ export class MultiVisit extends CommonFunctions {
      */
 
     enterContainerNums(typeOfMove) {
+        let containerConcatenate = ''
         cy.readFile(json_data).then((json) => {
             for (var j = 0; j < 2; j++) {
+                containerConcatenate =
+                    containerConcatenate + json.container[j] + ','
                 cy.get(cntrNbrFld + typeOfMove + "']")
                     .type(json.container[j])
                     .type(',')
             }
+            Cypress.env('container', containerConcatenate)
             return
         })
     }
@@ -150,14 +157,20 @@ export class MultiVisit extends CommonFunctions {
      * Select File
      *
      * @example
-     *    multiVisit.selectFileInput('IP', 'ExcelData_cntr.csv')
+     *    multiVisit.selectFileInput('IP', 'ExcelData_cntr.txt')
      *
      */
 
     selectFileInput(typeOfMove, FileName) {
-        cy.get(browseFile + typeOfMove + ']').selectFile(
-            xls_filepath + FileName
-        )
+        let pathToFile = txt_filepath + FileName
+        let containerConcatenate = ''
+        cy.readFile(pathToFile).then((txt) => {
+            const information = txt.split('\n')
+            containerConcatenate = information[1] + ',' + information[2]
+            Cypress.env('container', containerConcatenate)
+            return
+        })
+        cy.get(browseFile + typeOfMove + ']').selectFile(pathToFile)
     }
 
     /**
@@ -196,6 +209,7 @@ export class MultiVisit extends CommonFunctions {
 
     selectSaveAll() {
         cy.get(saveAll).click()
+        cy.wait(5000)
     }
 
     /**

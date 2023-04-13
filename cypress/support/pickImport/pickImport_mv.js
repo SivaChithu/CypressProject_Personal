@@ -6,18 +6,18 @@ const multiVisit = new MultiVisit()
 //Pick Import=IP
 //By selecting file from explorer
 Given(
-    'The user creates a new Pick Import Multi Visit for ETSOAK By selecting file',
+    'The user creates a new Pick Import Multi Visit By selecting file',
     () => {
         multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
         multiVisit.selectTerminal(Cypress.env('terminal'))
         multiVisit.selectMove('PICK IMPORT')
-        multiVisit.selectFileInput('IP', 'ExcelData_cntr.csv')
+        multiVisit.selectFileInput('IP', 'ExcelData_cntr.txt')
         multiVisit.selectSubmit('IP')
         multiVisit.selectSaveAll()
     }
 )
 //By entering value in text field
-Given('The user creates a new Pick Import Multi Visit for ETSOAK', () => {
+Given('The user creates a new Pick Import Multi Visit', () => {
     multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     multiVisit.selectTerminal(Cypress.env('terminal'))
     multiVisit.selectMove('PICK IMPORT')

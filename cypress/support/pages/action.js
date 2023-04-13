@@ -52,7 +52,7 @@ export class Action extends AddVisit {
         if (option) {
             cy.get(okCancelBtn).click({ force: true })
         } else {
-            cy.get(cancelCancelBtn).click()
+            cy.get(cancelCancelBtn).click({ force: true })
         }
     }
 

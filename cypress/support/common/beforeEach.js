@@ -32,7 +32,6 @@ Before({ tags: '@gwmove' }, () => {
 
 Before({ tags: '@addappt' }, () => {
     login.login()
-    menu.displayMenu()
-    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
-    menu.selectMenuSubItemEmodalCommunityPortal('ADD APPOINTMENT')
+    menu.displayMenuPregateMoves()
+    menu.selectMenuSubItemEmodal('ADD APPOINTMENT')
 })

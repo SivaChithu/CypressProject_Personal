@@ -216,3 +216,27 @@ Then('the user log out from the Container watchlist', () => {
     cy.wait(5000)
     logout.logoutFromContainersWatchlist()
 })
+
+Then('The user goes to the Pregate Moves screen', () => {
+    menu.displayMenuPregateMoves()
+    menu.selectMenuSubItemEmodal('PREGATE MOVES')
+    cy.wait(5000)
+})
+
+When(
+    'The user searches the visit created by {string} with MultiVisit',
+    (option) => {
+        advanceSearch.displayToolBoxSearch()
+        advanceSearch.openAdvanceSearch()
+        cy.wait(5000)
+        if (option === 'CONTAINERS') {
+            advanceSearch.enterContainerNumber()
+            advanceSearch.selectContainerDropdown('In')
+        } else if (option === 'BOOKINGS') {
+            advanceSearch.selectBookingDropdown('In')
+            advanceSearch.enterBookingNumber()
+        }
+        advanceSearch.submitAdvanceSearch()
+        cy.wait(5000)
+    }
+)

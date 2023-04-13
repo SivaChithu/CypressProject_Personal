@@ -12,7 +12,7 @@ Given(
         multiVisit.selectTerminal(Cypress.env('terminal'))
         multiVisit.selectMove('DROP EXPORT')
         multiVisit.selectMaxItems('XD')
-        multiVisit.selectFileInput('XD', 'ExcelData_ref.csv')
+        multiVisit.selectFileInput('XD', 'ExcelData_ref.txt')
         multiVisit.selectSubmit('XD')
         multiVisit.selectSaveAll()
     }

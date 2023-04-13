@@ -11,7 +11,7 @@ Given(
         multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
         multiVisit.selectTerminal(Cypress.env('terminal'))
         multiVisit.selectMove('DROP EMPTY')
-        multiVisit.selectFileInput('MD', 'ExcelData_cntr.csv')
+        multiVisit.selectFileInput('MD', 'ExcelData_cntr.txt')
         multiVisit.selectSubmit('MD')
         multiVisit.selectSaveAll()
     }

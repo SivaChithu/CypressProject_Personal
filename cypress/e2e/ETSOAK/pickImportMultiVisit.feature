@@ -6,8 +6,8 @@ Feature: Complete a Pick Import transanction
 
     @addappt 
     Scenario: Create a Multi visit Pick Import appointment
-    Given The user creates a new Pick Import Multi Visit for ETSOAK
+    Given The user creates a new Pick Import Multi Visit
 	
     @addappt 
     Scenario: Create a Multi visit Pick Import appointment with file selection
-	Given The user creates a new Pick Import Multi Visit for ETSOAK By selecting file
+	Given The user creates a new Pick Import Multi Visit By selecting file
