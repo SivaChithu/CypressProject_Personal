@@ -10,7 +10,7 @@ Given('The user creates a new Pick Empty Multi Visit By selecting file', () => {
     multiVisit.selectTerminal(Cypress.env('terminal'))
     multiVisit.selectMove('PICK EMPTY')
     multiVisit.selectMaxItems('MP')
-    multiVisit.selectFileInput('MP', 'ExcelData_ref.txt')
+    multiVisit.selectFileInput('MP', 'ExcelData_ref.txt', 'bookingNumber')
     multiVisit.selectSubmit('MP')
     multiVisit.selectSaveAll()
 })

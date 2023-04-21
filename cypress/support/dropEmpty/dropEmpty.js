@@ -128,4 +128,3 @@ Given('The user creates a new Drop Empty Visit for TRPOAK', () => {
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
-

@@ -6,21 +6,20 @@ const multiVisit = new MultiVisit()
 //Drop Export=XD
 //By selecting file from explorer
 Given(
-    'The user creates a new Drop Export Multi Visit for ETSOAK By selecting file',
+    'The user creates a new Drop Export Multi Visit By selecting file',
     () => {
         multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
         multiVisit.selectTerminal(Cypress.env('terminal'))
         multiVisit.selectMove('DROP EXPORT')
         multiVisit.selectMaxItems('XD')
-        multiVisit.selectFileInput('XD', 'ExcelData_ref.txt')
+        multiVisit.selectFileInput('XD', 'ExcelData_ref.txt', 'bookingNumber')
         multiVisit.selectSubmit('XD')
         multiVisit.selectSaveAll()
     }
 )
+
 //By entering value in text field
-Given('The user creates a new Drop Export Multi Visit for ETSOAK', () => {
-    let booking = Cypress.env('multiVisitReference')
-    Cypress.env('bookingNums', booking)
+Given('The user creates a new Drop Export Multi Visit', () => {
     multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     multiVisit.selectTerminal(Cypress.env('terminal'))
     multiVisit.selectMove('DROP EXPORT')

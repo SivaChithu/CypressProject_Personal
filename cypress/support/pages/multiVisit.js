@@ -161,13 +161,13 @@ export class MultiVisit extends CommonFunctions {
      *
      */
 
-    selectFileInput(typeOfMove, FileName) {
+    selectFileInput(typeOfMove, FileName, typeOfData) {
         let pathToFile = txt_filepath + FileName
         let containerConcatenate = ''
         cy.readFile(pathToFile).then((txt) => {
             const information = txt.split('\n')
             containerConcatenate = information[1] + ',' + information[2]
-            Cypress.env('container', containerConcatenate)
+            Cypress.env(typeOfData, containerConcatenate)
             return
         })
         cy.get(browseFile + typeOfMove + ']').selectFile(pathToFile)

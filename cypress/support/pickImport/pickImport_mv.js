@@ -11,7 +11,7 @@ Given(
         multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
         multiVisit.selectTerminal(Cypress.env('terminal'))
         multiVisit.selectMove('PICK IMPORT')
-        multiVisit.selectFileInput('IP', 'ExcelData_cntr.txt')
+        multiVisit.selectFileInput('IP', 'ExcelData_cntr.txt', 'container')
         multiVisit.selectSubmit('IP')
         multiVisit.selectSaveAll()
     }

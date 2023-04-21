@@ -6,8 +6,8 @@ Feature: Complete a Drop Empty transanction from Multivisit
     
 @addappt 
     Scenario: Create a Multi visit Drop Empty appointment
-    Given The user creates a new Drop Empty Multi Visit for ETSOAK
+    Given The user creates a new Drop Empty Multi Visit
 	
 @addappt 
     Scenario: Create a Multi visit Drop Empty appointment with file selection
-	Given The user creates a new Drop Empty Multi Visit for ETSOAK By selecting file
+	Given The user creates a new Drop Empty Multi Visit By selecting file
