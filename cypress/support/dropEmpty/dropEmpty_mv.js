@@ -23,3 +23,12 @@ Given('The user creates a new Drop Empty Multi Visit', () => {
     multiVisit.selectSubmit('MD')
     multiVisit.selectSaveAll()
 })
+
+Given('The user creates a new Drop Empty Multi Visit in GBCDF', () => {
+    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    multiVisit.selectTerminal(Cypress.env('terminal'))
+    multiVisit.selectMove('DROP EMPTY')
+    multiVisit.enterTestData('dropEmptyMultiVisit', 'references')
+    multiVisit.selectMaxNumberItems('dropEmptyMultiVisit')
+    multiVisit.submitForm()
+})

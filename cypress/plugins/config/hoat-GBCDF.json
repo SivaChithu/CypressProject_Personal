@@ -71,6 +71,10 @@
         "referencePick2": "",
         "containerPick2": ""
     },
+    "dropEmptyMultiVisit": {
+        "references": [""],
+        "containers": [""]
+    },
     "sizeType": "20DV",
     "sealNumber": "TNDH6954",
     "weight": "100",

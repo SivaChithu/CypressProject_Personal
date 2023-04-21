@@ -30,6 +30,14 @@ Before({ tags: '@gwmove' }, () => {
     move.validatePage('MOVES VIEW')
 })
 
+Before({ tags: '@gwmulti' }, () => {
+    login.loginGW('User Profile')
+    menugw.displayMenu()
+    menugw.selectMenuItem('APPOINTMENTS')
+    menugw.selectMenuSubItemAppointments('ADD APPOINTMENT')
+    move.validatePage('VISITS VIEW')
+})
+
 Before({ tags: '@addappt' }, () => {
     login.login()
     menu.displayMenuPregateMoves()

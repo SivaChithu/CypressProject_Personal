@@ -46,6 +46,7 @@ let sizeTypeDd = 'select[title="Equipment Size/Type"]'
 let weightTxb = 'input[title="Verified Gross Weight"]'
 let ticketMessageLb = 'h1 span[ng-bind-html]'
 let closeMessageBtn = 'div.modal-footer button[ng-click="close()"]'
+let multiVisitBtn = 'span[ng-click="redirect()"]'
 
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
@@ -59,6 +60,17 @@ export class AddVisit extends CommonFunctions {
 
     clickAddVisit() {
         cy.get(addVisitBtn).click()
+    }
+
+    /**
+     * Click on Multi-Visit button
+     *
+     * @example
+     *    AddVisit.clickMultiVisit()
+     */
+
+    clickMultiVisit() {
+        cy.get(multiVisitBtn).click()
     }
 
     /**

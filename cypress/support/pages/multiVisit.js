@@ -24,6 +24,12 @@ let saveMsg = 'ul[title=Messages]'
 let moreBtn = '#genMsg span[title=More]'
 let refTypeFld = '#tab'
 let refTypeValue = 'string:BKG'
+let textArea =
+    'div.tab-pane.panel.active[ng-class^="{active : AddMovesDialog.ActiveTab ==="] div'
+let maxItemsDd =
+    'div.tab-pane.panel.active[ng-class^="{active : AddMovesDialog.ActiveTab ==="]  input[ng-model^="Maxitems"]'
+let submitGWBtn =
+    'div.tab-pane.panel.active[ng-class^="{active : AddMovesDialog.ActiveTab ==="] button[ng-click^="uploadFile"]'
 
 let commonFunctions = new CommonFunctions()
 
@@ -130,6 +136,68 @@ export class MultiVisit extends CommonFunctions {
         }
     }
 
+    /**
+     * Enter test dada in Multi-Visit text area.
+     * Please refer to the hoat-GBCDF json for the correct
+     * Move Type and Data Type
+     *
+     * @argument {String} Move type
+     * @argument {String} Data type
+     *
+     * @example
+     *      multiVisit.enterTestData('dropEmptyMultiVisit','references')
+     *
+     */
+
+    enterTestData(moveType, dataType) {
+        let data = Object.values(Cypress.env(moveType))
+        // [[DROE5824115, REFE5226931], [CONT5824115, JVCN5226931]
+        let selector = ''
+        cy.get(textArea)
+            .then((item) => {
+                if (item.hasClass('active')) {
+                    selector = `${textArea}.active textarea`
+                } else {
+                    selector = `${textArea} textarea`
+                }
+            })
+            .then(() => {
+                let index
+                if (dataType == 'references') {
+                    index = 0
+                } else if (dataType == 'containers') {
+                    index = 1
+                }
+                for (let i = 0; i < data[index].length; i++) {
+                    cy.get(selector).type(data[index][i]).type(',')
+                }
+            })
+    }
+
+    /**
+     * Enter the amount of items in the references
+     * of hoat-GBCDF json according to the Move Type
+     *
+     * @argument {String} Move type
+     * @example
+     *      multiVisit.selectMaxNumberItems('dropEmptyMultiVisit')
+     *
+     */
+    selectMaxNumberItems(moveType) {
+        let data = Object.values(Cypress.env(moveType))
+        cy.get(maxItemsDd).clear().type(data[0].length)
+    }
+
+    /**
+     * Submit the form
+     *
+     * @example
+     *      multiVisit.clickSubmit()
+     *
+     */
+    submitForm() {
+        cy.get(submitGWBtn).should('be.enabled').click()
+    }
     /**
      * Enter more than 1 container numbers in multi visit screen
      *
