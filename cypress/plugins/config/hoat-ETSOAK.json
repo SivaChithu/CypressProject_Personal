@@ -19,7 +19,12 @@
     "dropExportBookingNumber": "",
     "pickBareBookingNumber": "",
     "pickEmptyBookingNumber": "",
+    "dropExportPickImportDual": {
+        "referenceDrop": "",
+        "containerPick": ""
+    },
     "Location": "Warehouse 1",
+    "sealNumber": "S1",
     "Street": "777 Brockton Avenue",
     "City": "Abington",
     "State": "MA",

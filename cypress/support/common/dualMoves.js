@@ -123,6 +123,39 @@ Given(
 )
 
 Given(
+    'The user creates a new Drop Export and Pick Import Dual Visit for ETSOAK',
+    () => {
+        let dualMove = Cypress.env('dropExportPickImportDual')
+        let booking = dualMove.referenceDrop
+        let container = dualMove.containerPick
+        Cypress.env('container', container)
+        Cypress.env('bookingNumber', booking)
+        addVisit.clickAddVisit()
+        addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+        cy.wait(5000)
+        addVisit.selectTerminal(Cypress.env('terminal'))
+        cy.wait(5000)
+        addVisit.selectSingleDropMove()
+        addVisit.selectMovetype('Drop Export')
+        cy.wait(6000)
+        addVisit.enterReferenceGW(booking)
+        cy.wait(5000)
+        addVisit.enterSealNumber(Cypress.env('sealNumber'))
+        cy.wait(5000)
+        addVisit.selectSlotAppointment(1)
+        cy.wait(8000)
+        addVisit.selectDualPickMove()
+        cy.wait(5000)
+        addVisit.selectSecondMovetype('Pick Import')
+        cy.wait(5000)
+        addVisit.enterContainerGW(container)
+        cy.wait(5000)
+        addVisit.validateSaveButtons()
+        addVisit.saveAndCloseVisit()
+    }
+)
+
+Given(
     'The user creates a new Drop Empty and Pick Empty Dual Visit for GBCDF',
     () => {
         let dualMove = Cypress.env('dropEmptyPickEmptyDual')
