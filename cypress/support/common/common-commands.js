@@ -8,7 +8,7 @@ import { MovesView } from '../pages/movesView'
 import { Action } from '../pages/action'
 import { AddVisit } from '../pages/addVisit'
 import { Logout } from '../pages/Logout'
-import { WatchList } from '../pages/watchList'
+import { WatchList } from '../pages/watchlist'
 
 let login = new Login()
 let commonFunctions = new CommonFunctions()
