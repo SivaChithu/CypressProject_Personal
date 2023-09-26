@@ -2,7 +2,7 @@
 const report = require('multiple-cucumber-html-reporter')
 
 report.generate({
-    jsonDir: './cucumber-json',
+    jsonDir: './results/Cucumber',
     reportPath: './reports/cucumber-htmlreport',
     metadata: {
         browser: {
