@@ -1,7 +1,7 @@
 let usernameSelector = '#Username'
 let passwordSelector = '#Password'
 let loginButtonSelector = '#btnLogin'
-let titleDefaultPageTxb = 'h1.TMIntHeader2 span'
+let titleDefaultPageTxb = '.headertitle.ng-star-inserted'
 let logingwBtn = 'a + a.a_login'
 let modulegwLb = '#moduleTitle'
 
@@ -17,7 +17,7 @@ export class Login {
         this.navigate()
         this.username(Cypress.env('username'))
         this.password(Cypress.env('password'))
-        this.loginButton('PREGATE MOVES')
+        this.loginButton('My Appointments')
     }
 
     /**

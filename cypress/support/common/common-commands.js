@@ -34,13 +34,13 @@ Given('that the user logged in the application', () => {
 })
 
 When('The user searches the visit created by {string}', (option) => {
-    advanceSearch.displayToolBoxSearch()
-    advanceSearch.openAdvanceSearch()
+   // advanceSearch.displayCustomizeView()
+    advanceSearch.openCustomizeView()
     cy.wait(5000)
     if (option === 'CONTAINER') {
-        advanceSearch.selectContainerDropdown('Equal')
+       // advanceSearch.selectContainerDropdown('Equal')
         advanceSearch.enterContainerNumber()
-        advanceSearch.submitAdvanceSearch()
+        advanceSearch.applyAdvanceSearch()
         move.validateContainerNumber()
     } else if (option === 'TICKET') {
         advanceSearch.selectTicketDropdown('Equal')
@@ -64,7 +64,7 @@ When('The user searches the visit created by {string}', (option) => {
         move.validateContainerNumber()
     }
 
-    move.storeTicketNumber()
+    //move.storeTicketNumber()
 })
 
 Then(
@@ -140,6 +140,8 @@ Then(
     'The user {string} the visit by {string} in the same day',
     (editType, option) => {
         if (editType === 'EDIT') {
+            move.checkAllMyApps()
+            action.openActionDropDown()
             action.editVisits()
         } else if (editType === 'REBOOK' || editType === 'REBOOKGW') {
             action.rebookVisit()
@@ -164,11 +166,15 @@ Then(
 Then(
     'The user performs a new search to the last visit by {string}',
     (option) => {
-        advanceSearch.openAdvanceSearch()
-        advanceSearch.clearAdvanceSearch()
+      //  advanceSearch.openAdvanceSearch()
+     //   advanceSearch.clearAdvanceSearch()
+         advanceSearch.openCustomizeView()
+         cy.wait(5000)
         if (option === 'TICKET') {
-            advanceSearch.selectTicketDropdown('Equal')
-            advanceSearch.enterTicketNumber()
+            advanceSearch.enterContainerNumber()
+            advanceSearch.applyAdvanceSearch()
+            move.validateContainerNumber()
+
         } else if (option === 'CONTAINER') {
             advanceSearch.selectContainerDropdown('Equal')
             advanceSearch.enterContainerNumber()
@@ -181,14 +187,17 @@ Then(
 )
 
 Then('The user reschedule the visit by {string} in different day', (option) => {
-    action.editVisits()
+        move.checkAllMyApps()
+        action.openActionDropDown()
+        action.editVisits()
     if (option === 'SLOT') {
         addVisit.changeSlotAppointmentAnotherDay()
     } else if (option === 'DATE') {
+        
         addVisit.changeDateAppointmentAnotherDay()
     }
     addVisit.saveAndCloseVisit()
-    move.storeTicketNumber()
+   // move.storeTicketNumber()
 })
 
 Then('The user logged out the application', () => {

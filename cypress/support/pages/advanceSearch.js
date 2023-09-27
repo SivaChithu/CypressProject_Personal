@@ -1,13 +1,13 @@
 /* eslint-disable cypress/no-unnecessary-waiting */
 /// <reference types= "cypress" />
 
-let advanceSearchDd = 'span#divSearchButtons'
+let openSearchBarMenu = 'button.save-custom-view-icon-btn:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
 let quickSearchIcon = 'button[ng-click="quickSearchFilter()"]'
 let dropdownFilters = 'select.filterinputStyle'
-let filterInputTxb =
-    '#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
-let submitAdvanceSearchBtn = 'button[ng-click="okSearch()"]'
-let searchDropdownLb = 'div.grid-headerNew #labelsearch'
+let containerInputTxb = '#mat-input-6'
+let filterInputTxb ='#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
+let applyAdvanceSearchBtn = '.btn-submit > span:nth-child(1)'
+let customizeViewBtn = '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div > button:nth-child(3) > span.mat-button-wrapper > mat-icon'
 let ticketNumberLb = '#divFilterPart2 div:nth-child(2) div span'
 let moveStatusAllDd =
     'isteven-multi-select span button[ng-disabled="disable-button"]'
@@ -15,7 +15,7 @@ let searchSelectionTxb =
     'isteven-multi-select span button[ng-disabled="disable-button"] + div.show div div input.inputFilter'
 let moveStatusSelection =
     'div.checkboxLayer.show div.checkBoxContainer div.multiSelectItem input + span'
-let searchBar = 'div#SearchId'
+let customizeViewBar = '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div'
 
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
@@ -29,12 +29,10 @@ export class AdvanceSearch {
      *    before performing the action
      */
 
-    displayToolBoxSearch() {
-        cy.get(searchBar).then((item) => {
-            if (item.hasClass('ng-hide')) {
-                cy.get(searchDropdownLb).click()
-            }
-        })
+    displayCustomizeView() {
+        cy.get(openSearchBarMenu).click()
+        cy.get(customizeViewBar).should('be.visible')
+       
     }
 
     /**
@@ -44,8 +42,8 @@ export class AdvanceSearch {
      *    AdvanceSearch.openAdvanceSearch()
      */
 
-    openAdvanceSearch() {
-        cy.get(advanceSearchDd).click()
+    openCustomizeView() {
+        cy.get(customizeViewBtn).click()
     }
 
     /**
@@ -69,6 +67,7 @@ export class AdvanceSearch {
      */
 
     selectContainerDropdown(value) {
+      
         cy.get(dropdownFilters).eq(9).select(value)
     }
 
@@ -178,8 +177,7 @@ export class AdvanceSearch {
      */
 
     enterContainerNumber() {
-        cy.get(filterInputTxb)
-            .eq(3)
+        cy.get(containerInputTxb)
             .clear({ force: true })
             .type(Cypress.env('container'))
     }
@@ -221,8 +219,8 @@ export class AdvanceSearch {
      *
      */
 
-    submitAdvanceSearch() {
-        cy.get(submitAdvanceSearchBtn).click()
+    applyAdvanceSearch() {
+        cy.get(applyAdvanceSearchBtn).click()
     }
 
     /**
@@ -235,5 +233,11 @@ export class AdvanceSearch {
 
     submitQuickSearch() {
         cy.get(quickSearchIcon).click()
+    }
+
+    displayActionsMenu() {
+        cy.get(openSearchBarMenu).click()
+        cy.get(customizeViewBar).should('be.visible')
+       
     }
 }

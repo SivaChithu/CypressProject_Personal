@@ -8,7 +8,7 @@ let testFieldSelector = "input[ng-change='PreValidate($index)']"
 let slotDd = "select[id='apptSlot']"
 let newSlotAppointmentSelector = "select[title='Slot']"
 let checkAllBox = 'input#chkRebookAll'
-let addVisitBtn = 'span[ng-click="openAddEdit()"]'
+let addVisitBtn = '#my-appointments > mat-card-content > div:nth-child(1) > div.btn-add-action.ng-star-inserted > button:nth-child(1)'
 let truckingCompanyDd = 'select[title="Trucking Company"]'
 let dropMovesRbtn = 'input[name="dropoffgroup"]'
 let pickMovesRbtn = 'input[name="pickupgroup"]'
@@ -33,7 +33,7 @@ let closeAlertBtn = 'button[ng-click="close()"]'
 let referenceTxt = 'input[title="Reference Number"]'
 let datePickerBtn =
     'div.flex-colm.move-input-20.ng-scope input + img.ui-datepicker-trigger'
-let currentDate = '.ui-datepicker-days-cell-over .ui-state-default'
+let currentDate = '.ui-state-highlight'
 let nextMonthBtn = 'a[data-handler="next"] span'
 let firstDayNextMonthBtn =
     '.ui-datepicker-unselectable +td[data-handler="selectDay"]'

@@ -18,7 +18,7 @@ Before({ tags: '@visits' }, () => {
     move.validatePage('PREGATE VISITS')
 })
 
-Before({ tags: '@moves' }, () => {
+Before({ tags: '@MyAppointments' }, () => {
     login.login()
 })
 

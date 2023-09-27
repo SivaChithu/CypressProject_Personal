@@ -2,7 +2,7 @@
 
 import { AddVisit } from './addVisit'
 
-let editBtn = 'button[title="Edit"]'
+let editBtn = '#mat-menu-panel-5 > div > div > div > div:nth-child(1) > button'
 let cancelBtn = 'button[title="Cancel"]'
 let okCancelBtn = 'button[ng-click="ok()"]'
 let cancelCancelBtn = 'ng-click="cancel()"'
@@ -10,7 +10,8 @@ let rebookBtn = 'button[title="Rebook"]'
 let visitsCounterLb = '.navbar-right span'
 let nodataFountLb = '#Appttable div'
 let slotDd = 'select[title="Slot"]'
-let editVisitHeaderLb = 'div.panel-body-hack h4'
+let editVisitHeaderLb = '#ctl00_lblHdrPageName'
+let openActionsDD = 'button.mat-menu-trigger:nth-child(2) > span:nth-child(1)'
 
 export class Action extends AddVisit {
     /**
@@ -24,7 +25,7 @@ export class Action extends AddVisit {
         cy.get(editBtn)
             .click({ force: true })
             .then(() => {
-                cy.get(editVisitHeaderLb).should('contain.text', 'Edit Visit')
+                cy.get(editVisitHeaderLb).should('contain', 'EDIT VISIT')
             })
     }
 
@@ -107,5 +108,9 @@ export class Action extends AddVisit {
 
     selectSlotAppointment(index) {
         cy.get(slotDd).select(index)
+    }
+
+    openActionDropDown(){
+        cy.get(openActionsDD).click()
     }
 }

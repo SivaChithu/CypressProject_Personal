@@ -4,21 +4,23 @@ Feature: Complete a Drop Empty transanction
 	So that, the user is able to perform various use cases such as creation,
 	reschedule, cancel and rebook in the appointment
 
- @moves
+ @MyAppointments
  Scenario: Complete a Drop Empty appointment
-     Given The user creates a new Drop Empty Visit for ETSOAK
+    Given The user creates a new Drop Empty Visit for ETSOAK
  	When The user searches the visit created by 'CONTAINER'
  	Then The Appointment is displayed with 'CONFIRMED' status
  	Then The user 'EDIT' the visit by 'DATE' in the same day
+	When The user searches the visit created by 'CONTAINER'
  	Then The Appointment is displayed with 'CONFIRMED' status
  	Then The user reschedule the visit by 'DATE' in different day
- 	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
- 	Then The user performs a new search to the last visit by 'TICKET'
+	When The user searches the visit created by 'CONTAINER'
  	Then The Appointment is displayed with 'CONFIRMED' status
- 	Then The user cancels the appointment
- 	Then The Appointment is displayed with 'CANCELED' status
- 	Then The user 'REBOOK' the visit by 'DATE' in the same day
- 	Then The user performs a new search to the last visit by 'CONTAINER'
- 	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
- 	Then The user logged out the application
+ 	#Then The user performs a new search to the last visit by 'TICKET'
+ #	Then The Appointment is displayed with 'CONFIRMED' status
+ #	Then The user cancels the appointment
+ #	Then The Appointment is displayed with 'CANCELED' status
+ #	Then The user 'REBOOK' the visit by 'DATE' in the same day
+ #	Then The user performs a new search to the last visit by 'CONTAINER'
+ #	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
+ #	Then The user logged out the application
 

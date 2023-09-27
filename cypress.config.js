@@ -12,9 +12,11 @@ module.exports = defineConfig({
         reportPageTitle: 'Pregate Test Suite',
         configFile: 'reporter-config.json',
     },
-    chromeWebSecurity: false,
+    chromeWebSecurity: true,
     pageLoadTimeout: 150000,
     defaultCommandTimeout: 90000,
+    viewportHeight: 1000,
+     viewportWidth: 1400, 
     e2e: {
         // We've imported your old cypress plugins here.
         // You may want to clean this up later by importing these.
