@@ -5,6 +5,7 @@ let openSearchBarMenu = 'button.save-custom-view-icon-btn:nth-child(1) > span:nt
 let quickSearchIcon = 'button[ng-click="quickSearchFilter()"]'
 let dropdownFilters = 'select.filterinputStyle'
 let containerInputTxb = '#mat-input-6'
+let referenceInputTxb  = '#mat-input-7'
 let filterInputTxb ='#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
 let applyAdvanceSearchBtn = '.btn-submit > span:nth-child(1)'
 let customizeViewBtn = '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div > button:nth-child(3) > span.mat-button-wrapper > mat-icon'
@@ -264,6 +265,14 @@ export class AdvanceSearch {
         })
         
     }
+
+    /**
+     * Check All in Appt Status in customize view
+     *
+     * @example
+     *    AdvanceSearch.selectAllApptStatus()
+     *
+     */
     selectAllApptStatus(){
         cy.get(clickApptStatus).click({ force: true }).then(() => {
             cy.get(checkAllApptStatus)
@@ -274,5 +283,20 @@ export class AdvanceSearch {
       
         })
     }
+
+        /**
+     * Type the Booking number stored in Cypress.env in customize view reference field in my appointments
+     *
+     * @example
+     *    AdvanceSearch.enterreferenceNumberInCustomizeView()
+     *
+     */
+
+        enterReferenceNumber() {
+            cy.get(referenceInputTxb)
+                .clear({ force: true })
+                .type(Cypress.env('pickEmptyBookingNumber'))
     
+}
+
 }

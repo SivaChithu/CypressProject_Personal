@@ -56,9 +56,8 @@ When('The user searches the visit created by {string}', (option) => {
         advanceSearch.submitAdvanceSearch()
         move.validateTicketNumbers()
     } else if (option === 'BOOKING') {
-        advanceSearch.selectBookingDropdown('Equal')
-        advanceSearch.enterBookingNumber()
-        advanceSearch.submitAdvanceSearch()
+        advanceSearch.enterReferenceNumber()
+        advanceSearch.applyAdvanceSearch()
         move.validateBookingNumber()
     } else if (option === 'CONTAINER RESCHEDULED') {
         advanceSearch.selectContainerDropdown('Equal')

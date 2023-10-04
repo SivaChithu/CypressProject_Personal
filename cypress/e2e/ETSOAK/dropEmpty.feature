@@ -1,8 +1,8 @@
 Feature: Complete a Drop Empty transanction
-	As a trucker user already logged in the application
-	I want to go to the Add Visit option in pregate moves screen
-	So that, the user is able to perform various use cases such as creation,
-	reschedule, cancel and rebook in the appointment
+    As a trucker user already logged in to the application
+	I want to go to the Add Visit screen through My Appointments page
+	So that, as a user, will be able to perform various use cases such as creation,
+	   reschedule, cancel, and rebook with the appointment.
 
  @MyAppointments
  Scenario: Complete a Drop Empty appointment

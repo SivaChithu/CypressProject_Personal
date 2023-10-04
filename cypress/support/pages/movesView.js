@@ -10,17 +10,17 @@ let quickSearchTxb = '#txtfilterSearch'
 let quickSearchBtn = 'button#divSearchButtons'
 let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
-let counterLb = 'div.MAFooterIntdiv11 span'
+//let counterLb = 'div.MAFooterIntdiv11 span'
 let ticketNumberLb = '.ticket_color'
 let containerNumberLb = '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr > td.mat-cell.cdk-cell.unit.fw-600.cdk-column-container.mat-column-container.ng-star-inserted > div > div > span > a'
-let bookingNumberLb = `span[ng-bind="move.CargoRef_Num.length > BookingNumLength ? (move.CargoRef_Num.substr(0,(BookingNumLength-3)))+' ...' : move.CargoRef_Num"]`
+let bookingNumberLb = '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr'
 let statusVBS = 'tr.mat-row:nth-child(1)'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
 let clearFilterBtn = '#clearUnAuthCont'
 let statusASB = '.label-default'
 let checkAllBtn = '#mat-checkbox-1 > label:nth-child(1) > div:nth-child(1)'
 
-const dataPath = 'cypress/fixtures/dataCreated.json'
+//const dataPath = 'cypress/fixtures/dataCreated.json'
 
 export class MovesView {
     /**
@@ -141,20 +141,14 @@ export class MovesView {
      */
 
     validateBookingNumber() {
-        cy.readFile(dataPath).then((data) => {
-            cy.get(counterLb)
-                .should('contain.text', 'Total Count: ')
-                .then(() => {
-                    cy.get(ticketNumberLb)
-                        .should('have.length.at.least', 1)
-                        .then(() => {
-                            cy.get(bookingNumberLb + ':first').should(
-                                'have.text',
-                                data.reference || Cypress.env('bookingNumber')
-                            )
-                        })
-                })
-        })
+    cy.get(ticketNumberLb)
+       .should('have.length.at.least', 1)
+       .then(() => {
+           cy.get(bookingNumberLb).should(
+               'contain',
+               Cypress.env('pickEmptyBookingNumber')
+           )
+       })
     }
 
     /**
