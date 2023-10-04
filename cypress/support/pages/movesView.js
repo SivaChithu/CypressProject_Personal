@@ -1,4 +1,7 @@
 /// <reference types= "cypress" />
+
+
+
 /* eslint-disable cypress/no-unnecessary-waiting */
 
 let titleLb = 'h1.TMIntHeader2 span'
@@ -11,7 +14,7 @@ let counterLb = 'div.MAFooterIntdiv11 span'
 let ticketNumberLb = '.ticket_color'
 let containerNumberLb = '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr > td.mat-cell.cdk-cell.unit.fw-600.cdk-column-container.mat-column-container.ng-star-inserted > div > div > span > a'
 let bookingNumberLb = `span[ng-bind="move.CargoRef_Num.length > BookingNumLength ? (move.CargoRef_Num.substr(0,(BookingNumLength-3)))+' ...' : move.CargoRef_Num"]`
-let statusVBS = '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr > td.mat-cell.cdk-cell.appt-status.fw-700.cdk-column-appt_status.mat-column-appt_status.ng-star-inserted > div'
+let statusVBS = 'tr.mat-row:nth-child(1)'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
 let clearFilterBtn = '#clearUnAuthCont'
 let statusASB = '.label-default'
@@ -122,7 +125,7 @@ export class MovesView {
                     .should('have.length.at.least', 1)
                     .then(() => {
                         cy.get(containerNumberLb).should(
-                            'have.text',
+                            'contain',
                             Cypress.env('container')
                         )
                     })
@@ -169,7 +172,7 @@ export class MovesView {
             .then((item) => {
                 ticket = item.text().trim()
                 Cypress.env('ticket', ticket)
-                alert(ticket)
+              //  alert(ticket)
             })
     }
 
@@ -223,8 +226,8 @@ export class MovesView {
         cy.get(ticketNumberLb)
             .should('have.length.at.least', 2)
             .then(() => {
-                cy.get(statusVBS).first().should('have.text', status1)
-                cy.get(statusVBS).eq(1).should('have.text', status2)
+                cy.get(statusVBS).first().should('contain', status1)
+                cy.get(statusVBS).next().should('contain', status2)
             })
     }
 

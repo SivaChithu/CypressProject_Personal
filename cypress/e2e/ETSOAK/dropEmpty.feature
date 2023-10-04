@@ -8,13 +8,13 @@ Feature: Complete a Drop Empty transanction
  Scenario: Complete a Drop Empty appointment
     Given The user creates a new Drop Empty Visit for ETSOAK
  	When The user searches the visit created by 'CONTAINER'
- 	Then The Appointment is displayed with 'CONFIRMED' status
+    Then The Appointment is displayed with 'CONFIRMED' status
  	Then The user 'EDIT' the visit by 'DATE' in the same day
 	When The user searches the visit created by 'CONTAINER'
- 	Then The Appointment is displayed with 'CONFIRMED' status
+    Then The Appointment is displayed with 'CONFIRMED' status
  	Then The user reschedule the visit by 'DATE' in different day
 	When The user searches the visit created by 'CONTAINER'
- 	Then The Appointment is displayed with 'CONFIRMED' status
+ 	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
  	#Then The user performs a new search to the last visit by 'TICKET'
  #	Then The Appointment is displayed with 'CONFIRMED' status
  #	Then The user cancels the appointment

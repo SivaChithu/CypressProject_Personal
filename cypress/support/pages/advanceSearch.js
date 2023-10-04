@@ -16,7 +16,9 @@ let searchSelectionTxb =
 let moveStatusSelection =
     'div.checkboxLayer.show div.checkBoxContainer div.multiSelectItem input + span'
 let customizeViewBar = '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div'
-
+let clickApptStatus = '#mat-select-value-9 > span:nth-child(1) > span'
+let apptStatusSelection = '#mat-select-102-panel'
+let checkAllApptStatus = '#mat-checkbox-25 > label'
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
 export class AdvanceSearch {
@@ -36,10 +38,10 @@ export class AdvanceSearch {
     }
 
     /**
-     * Click on the Dropdown for Advance Search
+     * Click on the customize view button for Advance Search in my appointments
      *
      * @example
-     *    AdvanceSearch.openAdvanceSearch()
+     *    AdvanceSearch.openCustomizeView()
      */
 
     openCustomizeView() {
@@ -169,7 +171,7 @@ export class AdvanceSearch {
     }
 
     /**
-     * Type the Container number stored in Cypress.env
+     * Type the Container number stored in Cypress.env in customize view container field in my appointments
      *
      * @example
      *    AdvanceSearch.enterContainerNumber()
@@ -212,10 +214,10 @@ export class AdvanceSearch {
     }
 
     /**
-     * Submit the Advance Search
+     * To click on apply button in customize view in my appointments
      *
      * @example
-     *    AdvanceSearch.submitAdvanceSearch()
+     *    AdvanceSearch.applyAdvanceSearch()
      *
      */
 
@@ -234,10 +236,43 @@ export class AdvanceSearch {
     submitQuickSearch() {
         cy.get(quickSearchIcon).click()
     }
-
+ /**
+     * to display customize view bar when due to view port size customize view bar is not displaying in my appointments
+     *
+     * @example
+     *    AdvanceSearch.displayActionsMenu()
+     *
+     */
     displayActionsMenu() {
         cy.get(openSearchBarMenu).click()
         cy.get(customizeViewBar).should('be.visible')
        
     }
+/**
+     * Select appointment status in customize view
+     *
+     * @example
+     *    AdvanceSearch.selectApptStatusCustomizeView()
+     *
+     */
+
+    selectApptStatusCustomizeView(value){
+        cy.get(clickApptStatus).click({ force: true }).then(() => {
+            cy.get(apptStatusSelection).next()
+                .contains(value)
+                .click({ force: true })
+        })
+        
+    }
+    selectAllApptStatus(){
+        cy.get(clickApptStatus).click({ force: true }).then(() => {
+            cy.get(checkAllApptStatus)
+                .click({ force: true }).then(() =>{
+                    cy.get('body').click();
+                })
+
+      
+        })
+    }
+    
 }

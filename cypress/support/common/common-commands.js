@@ -37,6 +37,9 @@ When('The user searches the visit created by {string}', (option) => {
    // advanceSearch.displayCustomizeView()
     advanceSearch.openCustomizeView()
     cy.wait(5000)
+    
+    advanceSearch.selectAllApptStatus()
+    cy.wait(5000)
     if (option === 'CONTAINER') {
        // advanceSearch.selectContainerDropdown('Equal')
         advanceSearch.enterContainerNumber()
