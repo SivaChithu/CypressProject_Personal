@@ -146,7 +146,7 @@ export class MovesView {
        .then(() => {
            cy.get(bookingNumberLb).should(
                'contain',
-               Cypress.env('pickEmptyBookingNumber')
+               Cypress.env('bookingNumber')
            )
        })
     }

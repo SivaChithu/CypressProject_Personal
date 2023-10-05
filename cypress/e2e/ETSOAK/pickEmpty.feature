@@ -1,8 +1,8 @@
 Feature: Complete a Pick Empty transanction
     As a trucker user already logged in to the application
 	I want to go to the Add Visit screen through My Appointments page
-	So that, as a user, will be able to perform various use cases such as creation,
-	  reschedule, cancel, and rebook with the appointment.
+	So that, as a user, will be able to perform various use cases such as create,
+	  reschedule, cancel, and rebook the appointment.
 
  @MyAppointments
 Scenario: Complete a Pick Empty appointment

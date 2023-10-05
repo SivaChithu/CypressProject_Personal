@@ -295,7 +295,7 @@ export class AdvanceSearch {
         enterReferenceNumber() {
             cy.get(referenceInputTxb)
                 .clear({ force: true })
-                .type(Cypress.env('pickEmptyBookingNumber'))
+                .type(Cypress.env('bookingNumber'))
     
 }
 

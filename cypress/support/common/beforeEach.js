@@ -1,3 +1,4 @@
+/* eslint-disable cypress/no-unnecessary-waiting */
 import { Before } from '@badeball/cypress-cucumber-preprocessor'
 import { Login } from '../pages/Login'
 import { MovesView } from '../pages/movesView'
@@ -20,6 +21,7 @@ Before({ tags: '@visits' }, () => {
 
 Before({ tags: '@MyAppointments' }, () => {
     login.login()
+    cy.wait(5000)
 })
 
 Before({ tags: '@gwmove' }, () => {
