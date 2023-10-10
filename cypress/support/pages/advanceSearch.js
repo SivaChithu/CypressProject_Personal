@@ -1,14 +1,20 @@
 /* eslint-disable cypress/no-unnecessary-waiting */
 /// <reference types= "cypress" />
 
-let openSearchBarMenu = 'button.save-custom-view-icon-btn:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
-let quickSearchIcon = 'button[ng-click="quickSearchFilter()"]'
+let viewsDropDown =
+    '.mat-menu-trigger > .mat-button-wrapper > .mat-tooltip-trigger'
+let listOfViews = '.saved-views-btn-menu >.white-space-pre'
+let openSearchBarMenu =
+    'button.save-custom-view-icon-btn:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
+let quickSearchIcon = 'input[placeholder="Search"]'
 let dropdownFilters = 'select.filterinputStyle'
 let containerInputTxb = '#mat-input-6'
-let referenceInputTxb  = '#mat-input-7'
-let filterInputTxb ='#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
+let referenceInputTxb = '#mat-input-7'
+let filterInputTxb =
+    '#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
 let applyAdvanceSearchBtn = '.btn-submit > span:nth-child(1)'
-let customizeViewBtn = '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div > button:nth-child(3) > span.mat-button-wrapper > mat-icon'
+let customizeViewBtn =
+    '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div > button:nth-child(3) > span.mat-button-wrapper > mat-icon'
 let ticketNumberLb = '#divFilterPart2 div:nth-child(2) div span'
 let moveStatusAllDd =
     'isteven-multi-select span button[ng-disabled="disable-button"]'
@@ -16,10 +22,12 @@ let searchSelectionTxb =
     'isteven-multi-select span button[ng-disabled="disable-button"] + div.show div div input.inputFilter'
 let moveStatusSelection =
     'div.checkboxLayer.show div.checkBoxContainer div.multiSelectItem input + span'
-let customizeViewBar = '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div'
+let customizeViewBar =
+    '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div'
 let clickApptStatus = '#mat-select-value-9 > span:nth-child(1) > span'
 let apptStatusSelection = '#mat-select-102-panel'
 let checkAllApptStatus = '#mat-checkbox-25 > label'
+
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
 export class AdvanceSearch {
@@ -32,10 +40,17 @@ export class AdvanceSearch {
      *    before performing the action
      */
 
+    selectDefaultView(view) {
+        cy.get(viewsDropDown).click()
+        cy.get(listOfViews).then((viewName) => {
+            cy.wrap(viewName).contains(view).click()
+            cy.wait(5000)
+        })
+    }
+
     displayCustomizeView() {
         cy.get(openSearchBarMenu).click()
         cy.get(customizeViewBar).should('be.visible')
-       
     }
 
     /**
@@ -70,7 +85,6 @@ export class AdvanceSearch {
      */
 
     selectContainerDropdown(value) {
-      
         cy.get(dropdownFilters).eq(9).select(value)
     }
 
@@ -234,10 +248,10 @@ export class AdvanceSearch {
      *
      */
 
-    submitQuickSearch() {
-        cy.get(quickSearchIcon).click()
+    submitQuickSearch(option) {
+        cy.get(quickSearchIcon).type(option)
     }
- /**
+    /**
      * to display customize view bar when due to view port size customize view bar is not displaying in my appointments
      *
      * @example
@@ -247,9 +261,8 @@ export class AdvanceSearch {
     displayActionsMenu() {
         cy.get(openSearchBarMenu).click()
         cy.get(customizeViewBar).should('be.visible')
-       
     }
-/**
+    /**
      * Select appointment status in customize view
      *
      * @example
@@ -257,13 +270,15 @@ export class AdvanceSearch {
      *
      */
 
-    selectApptStatusCustomizeView(value){
-        cy.get(clickApptStatus).click({ force: true }).then(() => {
-            cy.get(apptStatusSelection).next()
-                .contains(value)
-                .click({ force: true })
-        })
-        
+    selectApptStatusCustomizeView(value) {
+        cy.get(clickApptStatus)
+            .click({ force: true })
+            .then(() => {
+                cy.get(apptStatusSelection)
+                    .next()
+                    .contains(value)
+                    .click({ force: true })
+            })
     }
 
     /**
@@ -273,18 +288,19 @@ export class AdvanceSearch {
      *    AdvanceSearch.selectAllApptStatus()
      *
      */
-    selectAllApptStatus(){
-        cy.get(clickApptStatus).click({ force: true }).then(() => {
-            cy.get(checkAllApptStatus)
-                .click({ force: true }).then(() =>{
-                    cy.get('body').click();
-                })
-
-      
-        })
+    selectAllApptStatus() {
+        cy.get(clickApptStatus)
+            .click({ force: true })
+            .then(() => {
+                cy.get(checkAllApptStatus)
+                    .click({ force: true })
+                    .then(() => {
+                        cy.get('body').click()
+                    })
+            })
     }
 
-        /**
+    /**
      * Type the Booking number stored in Cypress.env in customize view reference field in my appointments
      *
      * @example
@@ -292,11 +308,9 @@ export class AdvanceSearch {
      *
      */
 
-        enterReferenceNumber() {
-            cy.get(referenceInputTxb)
-                .clear({ force: true })
-                .type(Cypress.env('bookingNumber'))
-    
-}
-
+    enterReferenceNumber() {
+        cy.get(referenceInputTxb)
+            .clear({ force: true })
+            .type(Cypress.env('bookingNumber'))
+    }
 }

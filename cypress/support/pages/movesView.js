@@ -1,7 +1,5 @@
 /// <reference types= "cypress" />
 
-
-
 /* eslint-disable cypress/no-unnecessary-waiting */
 
 let titleLb = 'h1.TMIntHeader2 span'
@@ -12,14 +10,16 @@ let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
 //let counterLb = 'div.MAFooterIntdiv11 span'
 let ticketNumberLb = '.ticket_color'
-let containerNumberLb = '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr > td.mat-cell.cdk-cell.unit.fw-600.cdk-column-container.mat-column-container.ng-star-inserted > div > div > span > a'
-let bookingNumberLb = '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr'
+let containerNumberLb =
+    '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr > td.mat-cell.cdk-cell.unit.fw-600.cdk-column-container.mat-column-container.ng-star-inserted > div > div > span > a'
+let bookingNumberLb =
+    '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr'
 let statusVBS = 'tr.mat-row:nth-child(1)'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
 let clearFilterBtn = '#clearUnAuthCont'
 let statusASB = '.label-default'
 let checkAllBtn = '#mat-checkbox-1 > label:nth-child(1) > div:nth-child(1)'
-
+let checkBoxBtn = '.mat-checkbox input[type="checkbox"]'
 //const dataPath = 'cypress/fixtures/dataCreated.json'
 
 export class MovesView {
@@ -121,15 +121,14 @@ export class MovesView {
      */
 
     validateContainerNumber() {
-                cy.get(ticketNumberLb)
-                    .should('have.length.at.least', 1)
-                    .then(() => {
-                        cy.get(containerNumberLb).should(
-                            'contain',
-                            Cypress.env('container')
-                        )
-                    })
-            
+        cy.get(ticketNumberLb)
+            .should('have.length.at.least', 1)
+            .then(() => {
+                cy.get(containerNumberLb).should(
+                    'contain',
+                    Cypress.env('container')
+                )
+            })
     }
 
     /**
@@ -141,14 +140,14 @@ export class MovesView {
      */
 
     validateBookingNumber() {
-    cy.get(ticketNumberLb)
-       .should('have.length.at.least', 1)
-       .then(() => {
-           cy.get(bookingNumberLb).should(
-               'contain',
-               Cypress.env('bookingNumber')
-           )
-       })
+        cy.get(ticketNumberLb)
+            .should('have.length.at.least', 1)
+            .then(() => {
+                cy.get(bookingNumberLb).should(
+                    'contain',
+                    Cypress.env('bookingNumber')
+                )
+            })
     }
 
     /**
@@ -166,7 +165,7 @@ export class MovesView {
             .then((item) => {
                 ticket = item.text().trim()
                 Cypress.env('ticket', ticket)
-              //  alert(ticket)
+                //  alert(ticket)
             })
     }
 
@@ -179,8 +178,7 @@ export class MovesView {
      */
 
     validateStatus(status) {
-       
-                cy.get(statusVBS).first().should('contain', status)
+        cy.get(statusVBS).first().should('contain', status)
     }
 
     /**
@@ -224,7 +222,15 @@ export class MovesView {
                 cy.get(statusVBS).next().should('contain', status2)
             })
     }
-
+    validateTwoStatus_RB(status1, status2, status3) {
+        cy.get(ticketNumberLb)
+            .should('have.length.at.least', 3)
+            .then(() => {
+                cy.get(statusVBS).first().should('contain', status1)
+                cy.get(statusVBS).next().should('contain', status2)
+                cy.get(statusVBS).nextUntil().should('contain', status3)
+            })
+    }
     /**
      * Sorts the results by Status
      *
@@ -270,7 +276,14 @@ export class MovesView {
         })
     }
 
-    checkAllMyApps(){
+    checkAllMyApps() {
         cy.get(checkAllBtn).click()
+    }
+    checkSingleAppt() {
+        cy.get(checkBoxBtn).each(($elem, index) => {
+            if (index === 1) {
+                cy.wrap($elem).click({ force: true })
+            }
+        })
     }
 }

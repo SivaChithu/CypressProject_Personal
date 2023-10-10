@@ -8,7 +8,8 @@ let testFieldSelector = "input[ng-change='PreValidate($index)']"
 let slotDd = "select[id='apptSlot']"
 let newSlotAppointmentSelector = "select[title='Slot']"
 let checkAllBox = 'input#chkRebookAll'
-let addVisitBtn = '#my-appointments > mat-card-content > div:nth-child(1) > div.btn-add-action.ng-star-inserted > button:nth-child(1)'
+let addVisitBtn =
+    '#my-appointments > mat-card-content > div:nth-child(1) > div.btn-add-action.ng-star-inserted > button:nth-child(1)'
 let truckingCompanyDd = 'select[title="Trucking Company"]'
 let dropMovesRbtn = 'input[name="dropoffgroup"]'
 let pickMovesRbtn = 'input[name="pickupgroup"]'

@@ -15,12 +15,14 @@ Feature: Complete a Drop Empty transanction
  	Then The user reschedule the visit by 'DATE' in different day
 	When The user searches the visit created by 'CONTAINER'
  	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
- 	#Then The user performs a new search to the last visit by 'TICKET'
- #	Then The Appointment is displayed with 'CONFIRMED' status
- #	Then The user cancels the appointment
- #	Then The Appointment is displayed with 'CANCELED' status
- #	Then The user 'REBOOK' the visit by 'DATE' in the same day
- #	Then The user performs a new search to the last visit by 'CONTAINER'
- #	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
- #	Then The user logged out the application
+	When The user reload the page with defaultview
+	When The user searches 'CONTAINER' 
+	Then The Appointment is displayed with 'CONFIRMED' status
+	Then The user cancels the appointment
+	Then The Appointment is displayed with 'CANCELED' status
+	Then The user 'REBOOK' the visit by 'DATE' in the same day
+	When The user searches the visit created by 'CONTAINER'
+    Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
+	#Then The user logged out the application
+
 

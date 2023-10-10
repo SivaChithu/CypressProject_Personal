@@ -2,17 +2,18 @@
 
 import { AddVisit } from './addVisit'
 
-let editBtn = '#mat-menu-panel-5 > div > div > div > div:nth-child(1) > button'
-let cancelBtn = 'button[title="Cancel"]'
-let okCancelBtn = 'button[ng-click="ok()"]'
-let cancelCancelBtn = 'ng-click="cancel()"'
-let rebookBtn = 'button[title="Rebook"]'
+let editBtn = '#mat-menu-panel-5 > div > div > div > div:nth-child(1) > button' //button .mat-edit
+let cancelBtn = 'button .mat-red'
+let okCancelBtn = '.mat-dialog-actions button.btn-submit'
+let cancelCancelBtn = '.mat-dialog-actions button.mat-button'
+let rebookBtn = 'button .menu-item-rebook'
+//let checkinBtn = 'button .mat-green'
 let visitsCounterLb = '.navbar-right span'
 let nodataFountLb = '#Appttable div'
 let slotDd = 'select[title="Slot"]'
 let editVisitHeaderLb = '#ctl00_lblHdrPageName'
 let openActionsDD = 'button.mat-menu-trigger:nth-child(2) > span:nth-child(1)'
-
+let actionDrpDown = 'mat-icon[mattooltip="Actions"]'
 export class Action extends AddVisit {
     /**
      * Click on Action Dropdown for Editing the appointment
@@ -110,7 +111,10 @@ export class Action extends AddVisit {
         cy.get(slotDd).select(index)
     }
 
-    openActionDropDown(){
+    openActionDropDown() {
         cy.get(openActionsDD).click()
+    }
+    openSingleMoveActionDD() {
+        cy.get(actionDrpDown).first().click()
     }
 }

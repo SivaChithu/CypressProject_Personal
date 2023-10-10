@@ -34,14 +34,14 @@ Given('that the user logged in the application', () => {
 })
 
 When('The user searches the visit created by {string}', (option) => {
-   // advanceSearch.displayCustomizeView()
+    // advanceSearch.displayCustomizeView()
     advanceSearch.openCustomizeView()
     cy.wait(5000)
-    
+
     advanceSearch.selectAllApptStatus()
     cy.wait(5000)
     if (option === 'CONTAINER') {
-       // advanceSearch.selectContainerDropdown('Equal')
+        // advanceSearch.selectContainerDropdown('Equal')
         advanceSearch.enterContainerNumber()
         advanceSearch.applyAdvanceSearch()
         move.validateContainerNumber()
@@ -96,6 +96,21 @@ Then(
         cy.wait(1500)
     }
 )
+When('The user searches {string}', (option) => {
+    // advanceSearch.submitQuickSearch()
+    cy.wait(5000)
+    if (option === 'CONTAINER') {
+        advanceSearch.submitQuickSearch(Cypress.env('container'))
+        move.validateContainerNumber()
+    } else if (option === 'TICKET') {
+        advanceSearch.selectTicketDropdown('Equal')
+        advanceSearch.submitQuickSearch(Cypress.env('ticket'))
+        move.validateTicketNumber()
+    } else if (option === 'BOOKING') {
+        advanceSearch.submitQuickSearch(Cypress.env('bookingNumber'))
+        move.validateBookingNumber()
+    }
+})
 
 Then('The ticket number is stored', () => {
     move.storeTicketNumber()
@@ -131,11 +146,19 @@ Then(
         move.storeTicketNumber()
     }
 )
-
+Then(
+    'The Appointments are displayed with {string} and {string} and {string} status',
+    (statusVBS1, statusVBS2, statusTOS) => {
+        cy.wait(8000)
+        move.validateTwoStatus_RB(statusVBS1, statusVBS2, statusTOS)
+        move.storeTicketNumber()
+    }
+)
 Then('The user cancels the appointment', () => {
+    move.checkAllMyApps()
+    action.openActionDropDown()
     action.cancelVisit()
     action.confirmCancel(true)
-    commonFunctions.loadingConfirmation()
 })
 
 Then(
@@ -146,6 +169,8 @@ Then(
             action.openActionDropDown()
             action.editVisits()
         } else if (editType === 'REBOOK' || editType === 'REBOOKGW') {
+            move.checkSingleAppt()
+            action.openActionDropDown()
             action.rebookVisit()
         }
         if (option === 'SLOT') {
@@ -168,15 +193,14 @@ Then(
 Then(
     'The user performs a new search to the last visit by {string}',
     (option) => {
-      //  advanceSearch.openAdvanceSearch()
-     //   advanceSearch.clearAdvanceSearch()
-         advanceSearch.openCustomizeView()
-         cy.wait(5000)
+        //  advanceSearch.openAdvanceSearch()
+        //   advanceSearch.clearAdvanceSearch()
+        advanceSearch.openCustomizeView()
+        cy.wait(5000)
         if (option === 'TICKET') {
             advanceSearch.enterContainerNumber()
             advanceSearch.applyAdvanceSearch()
             move.validateContainerNumber()
-
         } else if (option === 'CONTAINER') {
             advanceSearch.selectContainerDropdown('Equal')
             advanceSearch.enterContainerNumber()
@@ -189,19 +213,21 @@ Then(
 )
 
 Then('The user reschedule the visit by {string} in different day', (option) => {
-        move.checkAllMyApps()
-        action.openActionDropDown()
-        action.editVisits()
+    move.checkAllMyApps()
+    action.openActionDropDown()
+    action.editVisits()
     if (option === 'SLOT') {
         addVisit.changeSlotAppointmentAnotherDay()
     } else if (option === 'DATE') {
-        
         addVisit.changeDateAppointmentAnotherDay()
     }
     addVisit.saveAndCloseVisit()
-   // move.storeTicketNumber()
+    // move.storeTicketNumber()
 })
 
+When('The user reload the page with defaultview', () => {
+    advanceSearch.selectDefaultView('Default View')
+})
 Then('The user logged out the application', () => {
     logout.logoutSteps()
 })

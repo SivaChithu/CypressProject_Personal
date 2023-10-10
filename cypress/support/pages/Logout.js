@@ -1,5 +1,5 @@
-let profileselection = '.icons-right #div_ico_hdr_Person'
-let logoutButton = 'div[style="display: block;"] ul li a'
+let profileselection = 'mat-icon[aria-label="person"]'
+let logoutButton = '.logoutrow button'
 let profileselectionContainers = 'button.mat-focus-indicator:nth-child(12)'
 let logoutButtonContainers = 'button.mat-menu-item:nth-child(3)'
 
