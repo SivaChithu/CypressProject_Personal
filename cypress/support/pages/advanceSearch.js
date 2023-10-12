@@ -10,6 +10,7 @@ let quickSearchIcon = 'input[placeholder="Search"]'
 let dropdownFilters = 'select.filterinputStyle'
 let containerInputTxb = '#mat-input-6'
 let referenceInputTxb = '#mat-input-7'
+//let RefreshBtn = 'button.mat-tooltip-trigger:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
 let filterInputTxb =
     '#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
 let applyAdvanceSearchBtn = '.btn-submit > span:nth-child(1)'
@@ -189,11 +190,11 @@ export class AdvanceSearch {
      * Type the Container number stored in Cypress.env in customize view container field in my appointments
      *
      * @example
-     *    AdvanceSearch.enterContainerNumber()
+     *    AdvanceSearch.enterContainerNumberInCustomizeView()
      *
      */
 
-    enterContainerNumber() {
+    enterContainerNumberInCustomizeView() {
         cy.get(containerInputTxb)
             .clear({ force: true })
             .type(Cypress.env('container'))
@@ -308,7 +309,7 @@ export class AdvanceSearch {
      *
      */
 
-    enterReferenceNumber() {
+    enterReferenceNumberInCustomizeView() {
         cy.get(referenceInputTxb)
             .clear({ force: true })
             .type(Cypress.env('bookingNumber'))

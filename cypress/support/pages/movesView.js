@@ -6,6 +6,7 @@ let titleLb = 'h1.TMIntHeader2 span'
 let searchDropdownLb = 'div.grid-headerNew #labelsearch'
 let quickSearchTxb = '#txtfilterSearch'
 let quickSearchBtn = 'button#divSearchButtons'
+let RefreshBtn = 'button.mat-tooltip-trigger:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
 let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
 //let counterLb = 'div.MAFooterIntdiv11 span'
@@ -15,6 +16,7 @@ let containerNumberLb =
 let bookingNumberLb =
     '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr'
 let statusVBS = 'tr.mat-row:nth-child(1)'
+let statusTos = 'td.mat-cell:nth-child(8) > div:nth-child(1) > div:nth-child(1) > span'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
 let clearFilterBtn = '#clearUnAuthCont'
 let statusASB = '.label-default'
@@ -44,7 +46,7 @@ export class MovesView {
      */
 
     performQuickSearch(data) {
-        cy.get(searchDropdownLb).click()
+       cy.get(searchDropdownLb).click()
         cy.get(quickSearchTxb).clear().type(data)
         cy.get(quickSearchBtn).click()
     }
@@ -191,17 +193,18 @@ export class MovesView {
      */
 
     waitVBSStatus() {
-        cy.get(statusVBS).as('vbstatus')
+        cy.get(statusTos).as('status')
         cy.get('span').each((obj1, index) => {
-            cy.get('@vbstatus')
+            cy.get('@status')
                 .first()
                 .then((obj2) => {
                     if (obj2.text().trim() == 'PENDING') {
-                        cy.get(quickSearchBtn).click({ force: true })
+                        cy.get(RefreshBtn).click({ force: true })
                         cy.wait(7000)
                     }
                 })
             cy.log(index)
+            
         })
     }
 
@@ -269,7 +272,7 @@ export class MovesView {
                 .first()
                 .then((obj2) => {
                     if (obj2.text().trim() == 'PENDING') {
-                        cy.get(quickSearchBtn).click({ force: true })
+                        cy.get(RefreshBtn).click({ force: true })
                         cy.wait(10000)
                     }
                 })
@@ -285,5 +288,24 @@ export class MovesView {
                 cy.wrap($elem).click({ force: true })
             }
         })
+    }
+
+      /**
+     * Validate the Chassis Number of the results
+     *
+     * @example
+     *    Move.validateChassisNumber()
+     *    The first ticket number should match the data stored in Cypress.env('chassisNumber')
+     */
+
+      validateChassisNumber() {
+        cy.get(ticketNumberLb)
+            .should('have.length.at.least', 1)
+            .then(() => {
+                cy.get(ticketNumberLb).should(
+                    'have.text',
+                    Cypress.env('chassisNumber')
+                )
+            })
     }
 }

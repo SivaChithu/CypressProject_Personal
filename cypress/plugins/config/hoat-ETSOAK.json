@@ -3,6 +3,7 @@
     "loginUrl": "http://pe1id.uatemodal.com/connect/token",
     "username": "legacyram",
     "password": "pregateQA12#$",
+    "token": "",
     "availableStatus": "http://10.20.40.106:80/Imports/Post315Message",
     "booking": "http://10.20.40.106:80/Imports/Post301Message",
     "truckingCompany": "legacyemodalram",
@@ -16,8 +17,10 @@
     "yard-loc": "AA2",
     "iso": "22G1",
     "bookingNumber": "",
+    "chassisNumber": "",
     "dropExportBookingNumber": "",
     "pickBareBookingNumber": "",
+    "dropBareChassisNumber": "",
     "pickEmptyBookingNumber": "",
     "dropExportPickImportDual": {
         "referenceDrop": "",

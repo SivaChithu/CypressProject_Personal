@@ -42,7 +42,7 @@ When('The user searches the visit created by {string}', (option) => {
     cy.wait(5000)
     if (option === 'CONTAINER') {
         // advanceSearch.selectContainerDropdown('Equal')
-        advanceSearch.enterContainerNumber()
+        advanceSearch.enterContainerNumberInCustomizeView()
         advanceSearch.applyAdvanceSearch()
         move.validateContainerNumber()
     } else if (option === 'TICKET') {
@@ -56,7 +56,7 @@ When('The user searches the visit created by {string}', (option) => {
         advanceSearch.submitAdvanceSearch()
         move.validateTicketNumbers()
     } else if (option === 'BOOKING') {
-        advanceSearch.enterReferenceNumber()
+        advanceSearch.enterReferenceNumberInCustomizeView()
         advanceSearch.applyAdvanceSearch()
         move.validateBookingNumber()
     } else if (option === 'CONTAINER RESCHEDULED') {

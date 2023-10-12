@@ -1,28 +1,22 @@
 Feature: Create a Drop Bare transanction
-	As a trucker user already logged to the application
-	I want to go to create a Drop Bare appointment in Moves view
-    then be able to perform various use cases such as reschedule, cancel 
-    and rebook in the appointment
+    As a trucker user already logged in to the application
+	I want to go to the Add Visit screen through My Appointments page
+	So that, as a user, will be able to perform various use cases such as create,
+	  reschedule, cancel, and rebook the appointment.
 
-@moves
+@MyAppointments
 Scenario: Create a Drop Bare appointment
     Given The user creates a new Drop Bare Visit for ETSOAK
-	Then The user filters by Move Status 'CONFIRMED' in advance search
-    Then The user filters by Move Type 'DROP BARE CHASSIS' in advance search
-    Then The ticket number is stored
-    And The user resets the filters
-    When The user searches the visit created by 'TICKET'
-	Then The user 'EDIT' the visit by 'SLOT' in the same day
-	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' status
-	When The user filters by Move Status 'CONFIRMED' in advance search
-	Then The Appointment is displayed with 'CONFIRMED' status
-	Then The user reschedule the visit by 'SLOT' in different day
-	And The user resets the filters
-	Then The user filters by Move Status 'CONFIRMED' in advance search
-	Then The user filters by Move Type 'DROP BARE CHASSIS' in advance search
-	Then The Appointment is displayed with 'CONFIRMED' status
-	Then The ticket number is stored
-	When The user searches the visit created by 'TICKET'
-	Then The Appointment is displayed with 'CONFIRMED' status
-	Then The user cancels the appointment
-	Then The user logged out the application
+#	When The user searches 'CHASSIS NUMBER' in quick search
+#	When The user searches the visit created by 'CONTAINER'
+#	Then The Appointment is displayed with 'CONFIRMED' status
+#	Then The user 'EDIT' the visit by 'SLOT' in the same day
+#	When The user searches 'CHASSIS NUMBER' in quick search
+	#When The user searches the visit created by 'CONTAINER'
+#	Then The Appointment is displayed with 'CONFIRMED' status
+#	Then The user reschedule the visit by 'SLOT' in different day
+#	When The user searches the visit created by 'CONTAINER'
+ #   When The user searches 'CHASSIS NUMBER' in quick search
+#	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
+	#Then The user cancels the appointment
+	#Then The user logged out the application

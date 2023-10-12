@@ -804,4 +804,16 @@ export class AddVisit extends CommonFunctions {
     enterWeightGW(weight) {
         cy.get(weightTxb).last().clear().type(weight)
     }
+
+
+      /**
+     * Enter a chassis number to create drop bare chassis apppointment
+     *
+     * @example
+     *    addVisit.enterChasssisNumber()
+     *
+     */
+    enterChasssisNumber() {
+        cy.get(containerTxb).type(Cypress.env('chassisNumber'))
+    }
 }
