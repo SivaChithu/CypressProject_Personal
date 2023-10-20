@@ -27,7 +27,7 @@ Given('The user creates a new Drop Empty Visit for ETSOAK', () => {
     addVisit.saveAndCloseVisit()
 })
 
-Given('The user creates a new Drop Empty Visit for PA', () => {
+Given('The user creates a new Drop Empty Visit for PCT', () => {
     let container = addVisit.randomContainer()
     Cypress.env('container', container)
     addVisit.clickAddVisit()
@@ -43,7 +43,8 @@ Given('The user creates a new Drop Empty Visit for PA', () => {
     addVisit.selectOwnChassis()
     addVisit.enterISO()
     addVisit.enterTruckPlate()
-    addVisit.DatePickerCurrentDay()
+    addVisit.selectSlotAppointment(1)
+   // addVisit.DatePickerCurrentDay()
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })

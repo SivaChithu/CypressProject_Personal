@@ -22,7 +22,7 @@ Given('The user creates a new Pick Import Visit for ETSOAK', () => {
     addVisit.saveAndCloseVisit()
 })
 
-Given('The user creates a new Pick Import Visit for PA', () => {
+Given('The user creates a new Pick Import Visit for PCT', () => {
     let pickImport = Cypress.env('pickImport')
     Cypress.env('container', pickImport.container)
     addVisit.clickAddVisit()

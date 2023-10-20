@@ -21,7 +21,7 @@ Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
     addVisit.saveAndCloseVisit()
 })
 
-Given('The user creates a new Pick Empty Visit for PA', () => {
+Given('The user creates a new Pick Empty Visit for PCT', () => {
     let pickEmpty = Cypress.env('pickEmpty')
     Cypress.env('bookingNumber', pickEmpty.reference)
     addVisit.clickAddVisit()

@@ -1,0 +1,67 @@
+{
+    "baseUrl": "http://testportcheck.uatemodal.com/",
+    "loginUrl": "http://pe1id.uatemodal.com/connect/token",
+    "username": "legacyram",
+    "password": "pregateQA12#$",
+    "truckingCompany": "legacyemodalram",
+    "terminal": "PCT",
+    "container": "",
+    "ticket": "",
+    "bookingNumber": "",
+    "dropEmpty": {
+        "reference": "",
+        "container": ""
+    },
+    "dropExport": {
+        "reference": "",
+        "container": ""
+    },
+    "pickImport": {
+        "reference": "",
+        "container": ""
+    },
+    "pickEmpty": {
+        "reference": "",
+        "container": ""
+    },
+    "pickEmptyTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "pickImportTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "dropEmptyTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "dropExportTwin": {
+        "reference1": "",
+        "container1": "",
+        "reference2": "",
+        "container2": ""
+    },
+    "sizeType": "20DV",
+    "sealNumber": "TNDH6954",
+    "weight": "100",
+    "plate": "LPR945",
+    "Location": "Warehouse 1",
+    "Street": "777 Brockton Avenue",
+    "City": "Abington",
+    "State": "MA",
+    "Zip": "2351",
+    "line": "ONEY",
+    "line-cd": "ONEY",
+    "iso": "20PF",
+    "Country": "USA",
+    "yard-loc": "A400",
+    "gensetNumber": "",
+    "snapshotOnly": true
+}
