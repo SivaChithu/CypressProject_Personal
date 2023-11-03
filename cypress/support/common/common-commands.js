@@ -64,10 +64,6 @@ When('The user searches the visit created by {string}', (option) => {
         advanceSearch.enterContainerNumber()
         advanceSearch.submitAdvanceSearch()
         move.validateContainerNumber()
-    } else if (option === 'GROUPCODE') {
-        advanceSearch.enterGroupcodeNumberInCustomizeView()
-        advanceSearch.applyAdvanceSearch()
-        move.validateGroupcodeNumber()
     }
 
     //move.storeTicketNumber()
@@ -247,30 +243,10 @@ Then('The user reload the page to wait for ASB Confirmation', () => {
 })
 
 Then('The Container number is displaying in the Container watchlist', () => {
-    menu.displayMenu()
-    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
-    menu.selectMenuSubItemEmodalCommunityPortal('CONTAINERS')
-    watchlist.openAdvanceSrchInWatchlist()
+    watchlist.navigatePregateMovesToContainers()
+    watchlist.openAdvanceSrchInContainersWatchlist()
     watchlist.srchContainerInWatchList()
     watchlist.verifyContainerInWatchlist()
-})
-
-Then('The Container number is displaying in the Booking watchlist', () => {
-    menu.displayMenu()
-    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
-    menu.selectMenuSubItemEmodalCommunityPortal('BOOKINGS')
-    watchlist.openAdvanceSrchInWatchlist()
-    watchlist.srchBookingInWatchList()
-    watchlist.verifyBookingInWatchlist()
-})
-
-Then('The GroupCode number is displaying in the GroupCode watchlist', () => {
-    menu.displayMenu()
-    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
-    menu.selectMenuSubItemEmodalCommunityPortal('GROUP CODES')
-    watchlist.openAdvanceSrchInWatchlist()
-    watchlist.srchGroupCodeInWatchList()
-    watchlist.verifyGroupCodeInWatchlist()
 })
 
 Then('the user log out from the Container watchlist', () => {
@@ -301,42 +277,3 @@ When(
         cy.wait(5000)
     }
 )
-When('The user sorts the appointment', () => {
-    advanceSearch.selectSortBy()
-})
-Then('The user sorts the appointment order', () => {
-    advanceSearch.selectOrder()
-})
-
-// /*temporary solution*/
-// Then('The user searches the cancelled visit {string}', (option) => {
-//     advanceSearch.openCustomizeView()
-//     cy.wait(5000)
-//     advanceSearch.selectCancelApptStatus()
-//     cy.wait(5000)
-//     if (option === 'CONTAINER') {
-//         // advanceSearch.selectContainerDropdown('Equal')
-//         advanceSearch.enterContainerNumberInCustomizeView()
-//         advanceSearch.applyAdvanceSearch()
-//         move.validateContainerNumber()
-//     } else if (option === 'TICKET') {
-//         advanceSearch.selectTicketDropdown('Equal')
-//         advanceSearch.enterTicketNumber()
-//         advanceSearch.submitAdvanceSearch()
-//         move.validateTicketNumber()
-//     } else if (option == 'TICKETS') {
-//         advanceSearch.selectTicketDropdown('Equal')
-//         advanceSearch.enterTicketNumber()
-//         advanceSearch.submitAdvanceSearch()
-//         move.validateTicketNumbers()
-//     } else if (option === 'BOOKING') {
-//         advanceSearch.enterReferenceNumberInCustomizeView()
-//         advanceSearch.applyAdvanceSearch()
-//         move.validateBookingNumber()
-//     } else if (option === 'CONTAINER RESCHEDULED') {
-//         advanceSearch.selectContainerDropdown('Equal')
-//         advanceSearch.enterContainerNumber()
-//         advanceSearch.submitAdvanceSearch()
-//         move.validateContainerNumber()
-//     }
-//})
