@@ -23,6 +23,7 @@ Scenario: Create a Drop Export appointment
 	Then The user 'REBOOK' the visit by 'SLOT' in the same day
 	When The user searches the visit created by 'BOOKING'
 	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
+	Then The Booking number is displaying in the Booking watchlist 
 	#Then The user logged out the application
 
 	

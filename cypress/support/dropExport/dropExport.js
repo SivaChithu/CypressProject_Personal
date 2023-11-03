@@ -96,7 +96,7 @@ Given('The user creates a new Drop Load Twin Visit for GBCDF', () => {
     addVisit.saveAndCloseVisit()
 })
 
-Given('The user creates a new Drop Export Visit for PCT', () => {
+Given('The user creates a new Drop Export Visit for PA', () => {
     let dropExport = Cypress.env('dropExport')
     let booking = dropExport.reference
     let container = dropExport.container
@@ -116,8 +116,7 @@ Given('The user creates a new Drop Export Visit for PCT', () => {
     cy.wait(5000)
     addVisit.selectOwnChassis()
     addVisit.enterTruckPlate(Cypress.env('plate'))
-    addVisit.selectSlotAppointment(1)
-    //addVisit.DatePickerCurrentDay()
+    addVisit.DatePickerCurrentDay()
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })

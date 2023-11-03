@@ -17,20 +17,23 @@ Scenario: Create a Drop Export appointment
 	Then The Appointment is displayed with 'CONFIRMED' status
 #RESCHEDULE THE PREGATE FOR THE FUTURE DATE
 	Then The user reschedule the visit by 'SLOT' in different day
+	When The user searches the visit created by 'BOOKING'
+	Then The user sorts the appointment order
+	When The user sorts the appointment
 	And the user reload the page to wait TOS Confirmation
-	And The Appointment is displayed with 'CONFIRMED' status
-#CANCEL THE PREGATE
-#	Then The user cancels the appointment
-	#Then The Appointment is displayed with 'CANCELED' status
-#REBOOK THE CANCELED PREGATE
-#	Then The user 'REBOOK' the visit by 'DATE' in the same day
-	#And The user filters by Move Status 'PENDING' in advance search
-	#And The user performs a new search to the last visit by 'CONTAINER'
-	#And The ticket number is stored
-	#And The user resets the filters
-	#Then The user searches the visit created by 'TICKET'
-#	And the user reload the page to wait TOS Confirmation
-	#And The Appointment is displayed with '*CONFIRMED' status
-  #  Then The user logged out the application
+	Then The user sorts the appointment order
+	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
+#CANCEL THE PREGATE 
+ 	When The user reload the page with defaultview
+	When The user searches 'BOOKING' 
+	Then The Appointment is displayed with 'CONFIRMED' status
+ 	Then The user cancels the appointment
+	Then The Appointment is displayed with 'CANCELED' status
+#REBOOK THE PREGATE FOR THE FUTURE DATE
+ 	Then The user 'REBOOK' the visit by 'SLOT' in the same day
+	When The user searches the visit created by 'BOOKING'
+	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
+	Then The Booking number is displaying in the Booking watchlist
+
 
 # Update dropExport JSON Object in hoat-PA.json file with valid reference number, random container number and truck plate

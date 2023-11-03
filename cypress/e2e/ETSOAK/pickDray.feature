@@ -15,12 +15,14 @@ Scenario: Create a Pick Dray appointment
 	Then The user reschedule the visit by 'SLOT' in different day
 	When The user searches the visit created by 'CONTAINER'
 	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
-#	Then The ticket number is stored
-#	Then The user cancels the appointment
-#	Then The user filters by Move Status 'CANCELED' in advance search
-#	Then The Appointment is displayed with 'CANCELED' status
-#	When The user 'REBOOK' the visit by 'SLOT' in the same day
-#	Then The user performs a new search to the last visit by 'CONTAINER'
-#	Then The user filters by Move Status 'CONFIRMED' in advance search
-#	Then The Appointment is displayed with 'CONFIRMED' status
+	When The user reload the page with defaultview
+	When The user searches 'CONTAINER' 
+	Then The Appointment is displayed with 'CONFIRMED' status
+	When The user cancels the appointment
+	Then The Appointment is displayed with 'CANCELED' status
+	Then The user 'REBOOK' the visit by 'SLOT' in the same day
+	When The user searches the visit created by 'CONTAINER'
+    Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
+	Then The Container number is displaying in the Container watchlist
+
 #	Then The user logged out the application

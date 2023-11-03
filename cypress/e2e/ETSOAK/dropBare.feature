@@ -7,6 +7,7 @@ Feature: Create a Drop Bare transanction
 @MyAppointments
 Scenario: Create a Drop Bare appointment
     Given The user creates a new Drop Bare Visit for ETSOAK
+	
 #	When The user searches 'CHASSIS NUMBER' in quick search
 #	When The user searches the visit created by 'CONTAINER'
 #	Then The Appointment is displayed with 'CONFIRMED' status

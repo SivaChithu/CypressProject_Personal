@@ -19,9 +19,20 @@ Scenario: Create a Drop Empty appointment
 #RESCHEDULE THE PREGATE FOR THE FUTURE DATE
  	Then The user reschedule the visit by 'SLOT' in different day
 	When The user searches the visit created by 'CONTAINER'
+	Then The user sorts the appointment order
+	When The user sorts the appointment
 	And the user reload the page to wait TOS Confirmation
+	Then The user sorts the appointment order
  	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
-#CANCEL THE PREGATE
-#	Then The user cancels the appointment
-#	Then The Appointment is displayed with 'CANCELED' status
-#	Then The user logged out the application
+#CANCEL THE PREGATE 
+    When The user reload the page with defaultview
+	When The user searches 'CONTAINER' 
+	Then The Appointment is displayed with 'CONFIRMED' status
+ 	Then The user cancels the appointment
+	Then The Appointment is displayed with 'CANCELED' status
+#REBOOK THE PREGATE FOR THE FUTURE DATE
+ 	Then The user 'REBOOK' the visit by 'SLOT' in the same day
+	When The user searches the visit created by 'CONTAINER'
+	And the user reload the page to wait TOS Confirmation
+	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
+	Then The Container number is displaying in the Container watchlist

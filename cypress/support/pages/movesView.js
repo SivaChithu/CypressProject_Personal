@@ -6,7 +6,8 @@ let titleLb = 'h1.TMIntHeader2 span'
 let searchDropdownLb = 'div.grid-headerNew #labelsearch'
 let quickSearchTxb = '#txtfilterSearch'
 let quickSearchBtn = 'button#divSearchButtons'
-let RefreshBtn = 'button.mat-tooltip-trigger:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
+let RefreshBtn =
+    'button.mat-tooltip-trigger:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
 let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
 //let counterLb = 'div.MAFooterIntdiv11 span'
@@ -16,7 +17,8 @@ let containerNumberLb =
 let bookingNumberLb =
     '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr'
 let statusVBS = 'tr.mat-row:nth-child(1)'
-let statusTos = 'td.mat-cell:nth-child(8) > div:nth-child(1) > div:nth-child(1) > span'
+let statusTos =
+    'td.mat-cell:nth-child(8) > div:nth-child(1) > div:nth-child(1) > span'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
 let clearFilterBtn = '#clearUnAuthCont'
 let statusASB = '.label-default'
@@ -46,7 +48,7 @@ export class MovesView {
      */
 
     performQuickSearch(data) {
-       cy.get(searchDropdownLb).click()
+        cy.get(searchDropdownLb).click()
         cy.get(quickSearchTxb).clear().type(data)
         cy.get(quickSearchBtn).click()
     }
@@ -204,7 +206,6 @@ export class MovesView {
                     }
                 })
             cy.log(index)
-            
         })
     }
 
@@ -289,8 +290,7 @@ export class MovesView {
             }
         })
     }
-
-      /**
+    /**
      * Validate the Chassis Number of the results
      *
      * @example
@@ -298,13 +298,31 @@ export class MovesView {
      *    The first ticket number should match the data stored in Cypress.env('chassisNumber')
      */
 
-      validateChassisNumber() {
+    validateChassisNumber() {
         cy.get(ticketNumberLb)
             .should('have.length.at.least', 1)
             .then(() => {
                 cy.get(ticketNumberLb).should(
                     'have.text',
                     Cypress.env('chassisNumber')
+                )
+            })
+    }
+    /**
+     * Validate the Booking Number of the results
+     *
+     * @example
+     *    MovesView.validateBookingNumber()
+     *    The first Booking number should match the data stored in Cypress.env
+     */
+
+    validateGroupcodeNumber() {
+        cy.get(ticketNumberLb)
+            .should('have.length.at.least', 1)
+            .then(() => {
+                cy.get(bookingNumberLb).should(
+                    'contain',
+                    Cypress.env('pickImportGroupcodeNumber')
                 )
             })
     }

@@ -8,9 +8,8 @@ let openSearchBarMenu =
     'button.save-custom-view-icon-btn:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
 let quickSearchIcon = 'input[placeholder="Search"]'
 let dropdownFilters = 'select.filterinputStyle'
-let containerInputTxb = '#mat-input-6'
-let referenceInputTxb = '#mat-input-7'
-//let RefreshBtn = 'button.mat-tooltip-trigger:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
+let containerInputTxb = 'input[data-placeholder="Container"]' //'#mat-input-6'
+let referenceInputTxb = 'input[data-placeholder="Reference"]' //'#mat-input-7'
 let filterInputTxb =
     '#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
 let applyAdvanceSearchBtn = '.btn-submit > span:nth-child(1)'
@@ -27,8 +26,12 @@ let customizeViewBar =
     '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div'
 let clickApptStatus = '#mat-select-value-9 > span:nth-child(1) > span'
 let apptStatusSelection = '#mat-select-102-panel'
-let checkAllApptStatus = '#mat-checkbox-71 > label > div'
-
+let checkAllApptStatus = '.mat-select-panel .mat-checkbox-inner-container' //#mat-checkbox-25 > label
+//let apptStatusCheckBox = '.mat-option-text'
+//let apptStatus = '.mat-select-multiple .mat-select-value-text'
+let sortByDropDown = '.list-optionsbox .view-sort-overflowspan'
+let sortByOptions = '.mat-menu-panel button'
+let sortOrderBtn = '.save-custom-view-icon-btn .mat-warn'
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
 export class AdvanceSearch {
@@ -314,4 +317,64 @@ export class AdvanceSearch {
             .clear({ force: true })
             .type(Cypress.env('bookingNumber'))
     }
+    /**
+     * Type the GroupCode number stored in Cypress.env in customize view reference field in my appointments
+     *
+     * @example
+     *    AdvanceSearch.enterGroupcodeNumberInCustomizeView()
+     *
+     */
+
+    enterGroupcodeNumberInCustomizeView() {
+        cy.get(referenceInputTxb)
+            .clear({ force: true })
+            .type(Cypress.env('pickImportGroupcodeNumber'))
+    }
+    /**
+     * Select the Sort By in my appointments page
+     *
+     * @example
+     *    AdvanceSearch.selectSortBy()
+     *
+     */
+    selectSortBy() {
+        cy.get(sortByDropDown).click()
+        cy.get(sortByOptions).then((sortOptions) => {
+            cy.wrap(sortOptions).contains('Ticket#').click({ force: true })
+        })
+    }
+    /**
+     * Select the Sort Order in my appointments page
+     *
+     * @example
+     *    AdvanceSearch.selectOrder()
+     *
+     */
+    selectOrder() {
+        cy.get(sortOrderBtn).click()
+    }
+
+    /**
+     * Select the Cancel CheckBox in customize view in my appointments
+     *
+     * @example
+     *    AdvanceSearch.selectCancelApptStatus()
+     *
+     */
+
+    //Temporaray solution
+    // selectCancelApptStatus() {
+    //     cy.get(apptStatus)
+    //         .click({ force: true })
+    //         .then(() => {
+    //             cy.get(apptStatusCheckBox).then((chkBox) => {
+    //                 cy.wrap(chkBox)
+    //                     .contains('CANCELED')
+    //                     .click({ force: true })
+    //                     .then(() => {
+    //                         cy.get('body').click()
+    //                     })
+    //             })
+    //         })
+    // }
 }

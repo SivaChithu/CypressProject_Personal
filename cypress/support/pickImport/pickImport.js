@@ -22,6 +22,25 @@ Given('The user creates a new Pick Import Visit for ETSOAK', () => {
     addVisit.saveAndCloseVisit()
 })
 
+Given(
+    'Complete a Pick Import appointment with GroupCode Visit for ETSOAK',
+    () => {
+        let groupcode = Cypress.env('pickImportGroupcodeNumber')
+        Cypress.env('groupcode', groupcode)
+        addVisit.clickAddVisit()
+        addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+        cy.wait(5000)
+        addVisit.selectTerminal(Cypress.env('terminal'))
+        cy.wait(5000)
+        addVisit.selectMovetype('Pick Import')
+        cy.wait(5000)
+        addVisit.enterGroupcode()
+        addVisit.selectSlotAppointment(1)
+        addVisit.validateSaveButtons()
+        addVisit.saveAndCloseVisit()
+    }
+)
+
 Given('The user creates a new Pick Import Visit for PCT', () => {
     let pickImport = Cypress.env('pickImport')
     Cypress.env('container', pickImport.container)
