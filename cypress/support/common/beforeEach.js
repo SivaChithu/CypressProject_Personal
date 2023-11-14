@@ -20,7 +20,7 @@ Before({ tags: '@visits' }, () => {
 })
 
 Before({ tags: '@MyAppointments' }, () => {
-    login.login()
+    login.logineModal()
     cy.wait(5000)
 })
 

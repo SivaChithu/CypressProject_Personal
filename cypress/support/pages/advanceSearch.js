@@ -27,7 +27,7 @@ let customizeViewBar =
     '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div'
 let clickApptStatus = '#mat-select-value-9 > span:nth-child(1) > span'
 let apptStatusSelection = '#mat-select-102-panel'
-let checkAllApptStatus = '#mat-checkbox-71 > label > div'
+let checkAllApptStatus = '.mat-select-panel .mat-checkbox-inner-container'
 
 const dataPath = 'cypress/fixtures/dataCreated.json'
 

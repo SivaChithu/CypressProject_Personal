@@ -13,7 +13,7 @@ export class Login {
      *    Login.login()
      */
 
-    login() {
+    logineModal() {
         this.navigate()
         this.username(Cypress.env('username'))
         this.password(Cypress.env('password'))
@@ -43,7 +43,7 @@ export class Login {
      */
 
     navigate() {
-        cy.visit('/')
+        cy.visit('/')       
     }
 
     /**
