@@ -19,12 +19,35 @@ Given(
 )
 
 //By entering value in text field
-Given('The user creates a new Drop Export Multi Visit', () => {
+Given('The user creates a new Drop Export Multi Visit for ETSOAK', () => {
+    multiVisit.clickMultiVisit()
     multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     multiVisit.selectTerminal(Cypress.env('terminal'))
     multiVisit.selectMove('DROP EXPORT')
     multiVisit.selectMaxItems('XD')
-    multiVisit.enterBookingNums('XD')
+    multiVisit.enterBookingNums('XD','ETSOAKXD')
+    multiVisit.selectSubmit('XD')
+    multiVisit.selectSaveAll()
+})
+
+Given('The user creates a new Drop Export Multi Visit for PCT', () => {
+    multiVisit.clickMultiVisit()
+    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    multiVisit.selectTerminal(Cypress.env('terminal'))
+    multiVisit.selectMove('DROP EXPORT')
+    multiVisit.selectMaxItems('XD')
+    multiVisit.enterBookingNums('XD','PCTXD')
+    multiVisit.selectSubmit('XD')
+    multiVisit.selectSaveAll()
+})
+
+Given('The user creates a new Drop Export Multi Visit for TRPOAK', () => {
+    multiVisit.clickMultiVisit()
+    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    multiVisit.selectTerminal(Cypress.env('terminal'))
+    multiVisit.selectMove('DROP EXPORT')
+    multiVisit.selectMaxItems('XD')
+    multiVisit.enterBookingNums('XD','TRPOAKXD')
     multiVisit.selectSubmit('XD')
     multiVisit.selectSaveAll()
 })

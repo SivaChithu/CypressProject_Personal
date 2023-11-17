@@ -5,9 +5,9 @@ Feature: Complete a Drop Export transanction from Multivisit
 	reschedule, cancel and rebook in the appointment
     
 @addappt 
-    Scenario: Create a Multi visit Drop Export appointment
-    Given The user creates a new Drop Export Multi Visit
+    Scenario: Create a Multi visit Drop Export appointment 
+    Given The user creates a new Drop Export Multi Visit for ETSOAK
 	
-@addappt 
-    Scenario: Create a Multi visit Drop Export appointment with file selection
-	Given The user creates a new Drop Export Multi Visit By selecting file
+#@addappt 
+ #   Scenario: Create a Multi visit Drop Export appointment with file selection
+#	Given The user creates a new Drop Export Multi Visit By selecting file

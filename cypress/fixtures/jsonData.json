@@ -1,4 +1,14 @@
 {
-    "container": ["LEPI0900377", "REND6995474"],
-    "reference": ["TEST010102", "BOOK4550946"]
+    "containerImportEtsoak": ["WYHP3909803", "IVWS8209087"],
+
+    "referenceExportEtsoak": ["EA98122", "EA90123"],
+    "referenceEmptyEtsoak": ["EA90124", "EXU13770"],
+    "containerImportPct": ["ASGK2064365", "HSZV5031668"],
+
+    "referenceExportPct": ["EXU13010", "EXU13011"],
+    "referenceEmptyPct": ["EXU13012", "EXU13013"],
+    "containerImportTRPOAK": ["LEPI0900377", "REND6995474"],
+
+    "referenceExportTRPOAK": ["TEST010102", "BOOK4550946"],
+    "referenceEmptyTRPOAK": ["TEST010102", "BOOK4550946"]
 }

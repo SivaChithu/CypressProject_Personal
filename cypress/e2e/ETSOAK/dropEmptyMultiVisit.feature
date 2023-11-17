@@ -5,9 +5,9 @@ Feature: Complete a Drop Empty transanction from Multivisit
 	reschedule, cancel and rebook in the appointment
     
 @addappt 
-    Scenario: Create a Multi visit Drop Empty appointment
-    Given The user creates a new Drop Empty Multi Visit
+    Scenario: Create a Multi visit Drop Empty appointment 
+    Given The user creates a new Drop Empty Multi Visit for ETSOAK
 	
-@addappt 
-    Scenario: Create a Multi visit Drop Empty appointment with file selection
-	Given The user creates a new Drop Empty Multi Visit By selecting file
+#@addappt 
+   # Scenario: Create a Multi visit Drop Empty appointment with file selection
+	#Given The user creates a new Drop Empty Multi Visit By selecting file

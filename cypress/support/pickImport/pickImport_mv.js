@@ -17,11 +17,32 @@ Given(
     }
 )
 //By entering value in text field
-Given('The user creates a new Pick Import Multi Visit', () => {
+Given('The user creates a new Pick Import Multi Visit for ETSOAK', () => {
+    multiVisit.clickMultiVisit()
     multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     multiVisit.selectTerminal(Cypress.env('terminal'))
     multiVisit.selectMove('PICK IMPORT')
-    multiVisit.enterContainerNums('IP')
+    multiVisit.enterContainerNums('IP','ETSOAKIP')
+    multiVisit.selectSubmit('IP')
+    multiVisit.selectSaveAll()
+})
+
+Given('The user creates a new Pick Import Multi Visit for PCT', () => {
+    multiVisit.clickMultiVisit()
+    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    multiVisit.selectTerminal(Cypress.env('terminal'))
+    multiVisit.selectMove('PICK IMPORT')
+    multiVisit.enterContainerNums('IP','PCTIP')
+    multiVisit.selectSubmit('IP')
+    multiVisit.selectSaveAll()
+})
+
+Given('The user creates a new Pick Import Multi Visit for TRPOAK', () => {
+    multiVisit.clickMultiVisit()
+    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    multiVisit.selectTerminal(Cypress.env('terminal'))
+    multiVisit.selectMove('PICK IMPORT')
+    multiVisit.enterContainerNums('IP','TRPOAKIP')
     multiVisit.selectSubmit('IP')
     multiVisit.selectSaveAll()
 })

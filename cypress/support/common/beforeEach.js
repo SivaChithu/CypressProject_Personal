@@ -41,7 +41,6 @@ Before({ tags: '@gwmulti' }, () => {
 })
 
 Before({ tags: '@addappt' }, () => {
-    login.login()
-    menu.displayMenuPregateMoves()
-    menu.selectMenuSubItemEmodal('ADD APPOINTMENT')
+    login.logineModal()
+  //  menu.selectMenuSubItemEmodal('ADD APPOINTMENT')
 })

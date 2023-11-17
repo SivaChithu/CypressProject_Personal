@@ -3,7 +3,7 @@ import { CommonFunctions } from '../common/common-functions'
 import { AddVisit } from '../pages/addVisit'
 
 const addVisit = new AddVisit()
-
+let multiVisitBtn = 'span[class="mat-button-wrapper"]'
 let terminalTab =
     "select[ng-change='GetAddMovesDetails(AddMovesDialog.ActiveTerminal)']"
 let movesTab =
@@ -103,19 +103,68 @@ export class MultiVisit extends CommonFunctions {
      *
      */
 
-    enterBookingNums(typeOfMove) {
+enterBookingNums(typeOfMove, ref) {
+  if(ref === 'ETSOAKXD'){
         let bookingNumbers = ''
         cy.readFile(json_data).then((json) => {
+           
             for (var j = 0; j < 2; j++) {
-                bookingNumbers = bookingNumbers + json.reference[j] + ','
+               
+                bookingNumbers =bookingNumbers + json.referenceExportEtsoak[j] + ','
                 cy.get(refNbrFld + typeOfMove + "']")
-                    .type(json.reference[j])
+                    .type(json.referenceExportEtsoak[j])
                     .type(',')
             }
             Cypress.env('bookingNumber', bookingNumbers)
             return
         })
     }
+
+    else if(ref === 'ETSOAKMP'){
+        let bookingNumbers = ''
+        cy.readFile(json_data).then((json) => {
+           
+            for (var j = 0; j < 2; j++) {
+               
+                bookingNumbers =bookingNumbers + json.referenceEmptyEtsoak[j] + ','
+                cy.get(refNbrFld + typeOfMove + "']")
+                    .type(json.referenceEmptyEtsoak[j])
+                    .type(',')
+            }
+            Cypress.env('bookingNumber', bookingNumbers)
+            return
+        })
+    }
+    else if(ref === 'PCTMP'){
+        let bookingNumbers = ''
+        cy.readFile(json_data).then((json) => {
+           
+            for (var j = 0; j < 2; j++) {
+               
+                bookingNumbers =bookingNumbers + json.referenceEmptyPct[j] + ','
+                cy.get(refNbrFld + typeOfMove + "']")
+                    .type(json.referenceEmptyPct[j])
+                    .type(',')
+            }
+            Cypress.env('bookingNumber', bookingNumbers)
+            return
+        })
+    }
+    else if(ref === 'PCTXD'){
+        let bookingNumbers = ''
+        cy.readFile(json_data).then((json) => {
+           
+            for (var j = 0; j < 2; j++) {
+               
+                bookingNumbers =bookingNumbers + json.referenceExportPct[j] + ','
+                cy.get(refNbrFld + typeOfMove + "']")
+                    .type(json.referenceExportPct[j])
+                    .type(',')
+            }
+            Cypress.env('bookingNumber', bookingNumbers)
+            return
+        })
+    }}
 
     /**
      * Enter more than 1 random container numbers in multi visit screen
@@ -206,20 +255,49 @@ export class MultiVisit extends CommonFunctions {
      *
      */
 
-    enterContainerNums(typeOfMove) {
+    enterContainerNums(typeOfMove, ref) {
+        if(ref === 'ETSOAKIP'){
         let containerConcatenate = ''
         cy.readFile(json_data).then((json) => {
             for (var j = 0; j < 2; j++) {
                 containerConcatenate =
-                    containerConcatenate + json.container[j] + ','
+                    containerConcatenate + json.containerImportEtsoak[j] + ','
                 cy.get(cntrNbrFld + typeOfMove + "']")
-                    .type(json.container[j])
+                    .type(json.containerImportEtsoak[j])
                     .type(',')
             }
             Cypress.env('container', containerConcatenate)
             return
         })
     }
+    else if(ref === 'PCTIP'){
+        let containerConcatenate = ''
+        cy.readFile(json_data).then((json) => {
+            for (var j = 0; j < 2; j++) {
+                containerConcatenate =
+                    containerConcatenate + json.containerImportPct[j] + ','
+                cy.get(cntrNbrFld + typeOfMove + "']")
+                    .type(json.containerImportPct[j])
+                    .type(',')
+            }
+            Cypress.env('container', containerConcatenate)
+            return
+        })
+    }
+    if(ref === 'TRPOAKIP'){
+        let containerConcatenate = ''
+        cy.readFile(json_data).then((json) => {
+            for (var j = 0; j < 2; j++) {
+                containerConcatenate =
+                    containerConcatenate + json.containerImportTRPOAK[j] + ','
+                cy.get(cntrNbrFld + typeOfMove + "']")
+                    .type(json.containerImportTRPOAK[j])
+                    .type(',')
+            }
+            Cypress.env('container', containerConcatenate)
+            return
+        })
+    }}
 
     /**
      * Select File
@@ -331,5 +409,15 @@ export class MultiVisit extends CommonFunctions {
 
     selectAddMoves() {
         cy.get(addMovesTab).click()
+    }
+   /**
+     * Click on multi visit button in my appointments screen
+     *
+     * @example
+     *    addVisit.clickMultiVisit()
+     *
+     */
+    clickMultiVisit(){
+        cy.get(multiVisitBtn).contains('Multi Visit').click({force:true})
     }
 }

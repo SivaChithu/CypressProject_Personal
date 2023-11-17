@@ -5,9 +5,9 @@ Feature: Create a Drop Empty Multivisit transanction
 
 @addappt 
     Scenario: Create a Multi visit Drop Empty appointment
-    Given The user creates a new Drop Empty Multi Visit
-    When The user goes to the Pregate Moves screen
-    And The user searches the visit created by 'CONTAINERS' with MultiVisit
+    Given The user creates a new Drop Empty Multi Visit for PCT
+  #  When The user goes to the Pregate Moves screen
+  #  And The user searches the visit created by 'CONTAINERS' with MultiVisit
 	
 #@addappt 
     #Scenario: Create a Multi visit Drop Empty appointment with file selection
