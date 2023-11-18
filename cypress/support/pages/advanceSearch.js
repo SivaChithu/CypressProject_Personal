@@ -5,7 +5,7 @@ let viewsDropDown =
     '.mat-menu-trigger > .mat-button-wrapper > .mat-tooltip-trigger'
 let listOfViews = '.saved-views-btn-menu >.white-space-pre'
 let openSearchBarMenu =
-    'button.save-custom-view-icon-btn:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
+    'button.save-custom-view-icon-btn mat-icon[aria-label="save"]'
 let quickSearchIcon = 'input[placeholder="Search"]'
 let dropdownFilters = 'select.filterinputStyle'
 let containerInputTxb = '#mat-input-6'
@@ -15,7 +15,7 @@ let filterInputTxb =
     '#FRdivFilterPart2Intdiv1 div:nth-child(3) div div div:nth-child(2) input.ng-valid[ng-model="con.vLow"]'
 let applyAdvanceSearchBtn = '.btn-submit > span:nth-child(1)'
 let customizeViewBtn =
-    '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div > button:nth-child(3) > span.mat-button-wrapper > mat-icon'
+    'button.mat-button-base.view-btn mat-icon[aria-label="filter options"]'
 let ticketNumberLb = '#divFilterPart2 div:nth-child(2) div span'
 let moveStatusAllDd =
     'isteven-multi-select span button[ng-disabled="disable-button"]'
@@ -28,7 +28,25 @@ let customizeViewBar =
 let clickApptStatus = '#mat-select-value-9 > span:nth-child(1) > span'
 let apptStatusSelection = '#mat-select-102-panel'
 let checkAllApptStatus = '.mat-select-panel .mat-checkbox-inner-container'
+//let apptStatusCheckBox = '.mat-option-text'
+//let apptStatus = '.mat-select-multiple .mat-select-value-text'
+let sortByDropDown = '.list-optionsbox .view-sort-overflowspan'
+let sortByOptions = '.mat-menu-panel button'
+let sortOrderBtn = '.save-custom-view-icon-btn .mat-warn'
+//let enterFromDate = 'input[mem="fc-busn-dt-from"]'
+//let enterToDate = 'input[mem="fc-busn-dt-to"]'
+let openCalendar = 'button[aria-label="Open calendar"]'
+let previousMonth = 'button.mat-calendar-previous-button'
+let fromDateSelection = 'tr td .mat-calendar-body-cell-content'
+let toDateSelection = 'div.mat-calendar-body-today'
+let enterViewName = 'input[data-placeholder="View Name"]'
+let submitBtn = '.btn-submit'
 
+let selectView = '.mat-menu-panel .mat-menu-content'
+let deleteViewIcon = 'mat-icon[aria-label="delete"]'
+let deleteViewMsg = '.confirmmessage.warn-message'
+let viewSelection = '.mat-tooltip-trigger.overflowspan.white-space-pre'
+let viewName = ''
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
 export class AdvanceSearch {
@@ -49,11 +67,10 @@ export class AdvanceSearch {
         })
     }
 
-    displayCustomizeView() {
+    saveCustomizeView() {
         cy.get(openSearchBarMenu).click()
         cy.get(customizeViewBar).should('be.visible')
     }
-
     /**
      * Click on the customize view button for Advance Search in my appointments
      *
@@ -314,4 +331,129 @@ export class AdvanceSearch {
             .clear({ force: true })
             .type(Cypress.env('bookingNumber'))
     }
+    /**
+     * Type the GroupCode number stored in Cypress.env in customize view reference field in my appointments
+     *
+     * @example
+     *    AdvanceSearch.enterGroupcodeNumberInCustomizeView()
+     *
+     */
+
+    enterGroupcodeNumberInCustomizeView() {
+        cy.get(referenceInputTxb)
+            .clear({ force: true })
+            .type(Cypress.env('pickImportGroupcodeNumber'))
+    }
+    /**
+     * Select the Sort By in my appointments page
+     *
+     * @example
+     *    AdvanceSearch.selectSortBy()
+     *
+     */
+    selectSortBy() {
+        cy.get(sortByDropDown).click()
+        cy.get(sortByOptions).then((sortOptions) => {
+            cy.wrap(sortOptions).contains('Ticket#').click({ force: true })
+        })
+    }
+    /**
+     * Select the Sort Order in my appointments page
+     *
+     * @example
+     *    AdvanceSearch.selectOrder()
+     *
+     */
+    selectOrder() {
+        cy.get(sortOrderBtn).click()
+    }
+    /**
+     * Select the Date range in Customize view page
+     *
+     * @example
+     *    AdvanceSearch.selectDates()
+     *
+     */
+    selectDates() {
+        cy.get(openCalendar).first().click()
+        cy.get(previousMonth).dblclick()
+        cy.get(fromDateSelection).first().click()
+        cy.get('body').click()
+        cy.get(openCalendar).last().click()
+        cy.get(toDateSelection).click()
+    }
+    /**
+     * Save a custtom view in My Appointments page
+     *
+     * @example
+     *    AdvanceSearch.nameCustomizeView()
+     *
+     */
+    nameCustomizeView() {
+        let date = new Date()
+        const todayDate = date.getDate()
+        const month = date.getMonth()
+        const hour = date.getHours()
+        const minutes = date.getMinutes()
+
+        cy.get(enterViewName)
+            .clear()
+            .type('view_' + todayDate + (month + 1) + hour + minutes)
+        cy.get('body').click()
+        viewName = 'view_' + todayDate + (month + 1) + hour + minutes
+        Cypress.env('nameOfView', viewName)
+        // alert(viewName)
+        cy.get(submitBtn).click()
+    }
+    /**
+     * Select a custom view from MyAppointments page
+     *
+     * @example
+     *    AdvanceSearch.selectView()
+     *
+     */
+    selectView(view) {
+        cy.get(viewSelection).click()
+        cy.get(selectView).contains(view).click()
+        cy.wait(6000)
+    }
+
+    /**
+     * Delete a custom view in My Appointments page
+     *
+     * @example
+     *    AdvanceSearch.deleteCustomizeView()
+     *
+     */
+    deleteCustomizeView() {
+        cy.get(deleteViewIcon).click()
+        cy.get(deleteViewMsg).should(
+            'contain.text',
+            'Are you sure you want to remove the selected view?'
+        )
+        cy.get(submitBtn).click()
+    }
+    /**
+     * Select the Cancel CheckBox in customize view in my appointments
+     *
+     * @example
+     *    AdvanceSearch.selectCancelApptStatus()
+     *
+     */
+
+    //Temporaray solution
+    // selectCancelApptStatus() {
+    //     cy.get(apptStatus)
+    //         .click({ force: true })
+    //         .then(() => {
+    //             cy.get(apptStatusCheckBox).then((chkBox) => {
+    //                 cy.wrap(chkBox)
+    //                     .contains('CANCELED')
+    //                     .click({ force: true })
+    //                     .then(() => {
+    //                         cy.get('body').click()
+    //                     })
+    //             })
+    //         })
+    // }
 }

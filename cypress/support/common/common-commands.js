@@ -277,3 +277,54 @@ When(
         cy.wait(5000)
     }
 )
+When('The user sorts the appointment', () => {
+    advanceSearch.selectSortBy()
+})
+Then('The user sorts the appointment order', () => {
+    advanceSearch.selectOrder()
+})
+When('User Creates a customview', () => {
+    advanceSearch.openCustomizeView()
+    advanceSearch.selectDates()
+    advanceSearch.selectAllApptStatus()
+    advanceSearch.applyAdvanceSearch()
+    advanceSearch.saveCustomizeView()
+    advanceSearch.nameCustomizeView()
+})
+Then('User Delete the created customview', () => {
+    advanceSearch.selectView(Cypress.env('nameOfView'))
+    advanceSearch.openCustomizeView()
+    advanceSearch.deleteCustomizeView()
+})
+// /*temporary solution*/
+// Then('The user searches the cancelled visit {string}', (option) => {
+//     advanceSearch.openCustomizeView()
+//     cy.wait(5000)
+//     advanceSearch.selectCancelApptStatus()
+//     cy.wait(5000)
+//     if (option === 'CONTAINER') {
+//         // advanceSearch.selectContainerDropdown('Equal')
+//         advanceSearch.enterContainerNumberInCustomizeView()
+//         advanceSearch.applyAdvanceSearch()
+//         move.validateContainerNumber()
+//     } else if (option === 'TICKET') {
+//         advanceSearch.selectTicketDropdown('Equal')
+//         advanceSearch.enterTicketNumber()
+//         advanceSearch.submitAdvanceSearch()
+//         move.validateTicketNumber()
+//     } else if (option == 'TICKETS') {
+//         advanceSearch.selectTicketDropdown('Equal')
+//         advanceSearch.enterTicketNumber()
+//         advanceSearch.submitAdvanceSearch()
+//         move.validateTicketNumbers()
+//     } else if (option === 'BOOKING') {
+//         advanceSearch.enterReferenceNumberInCustomizeView()
+//         advanceSearch.applyAdvanceSearch()
+//         move.validateBookingNumber()
+//     } else if (option === 'CONTAINER RESCHEDULED') {
+//         advanceSearch.selectContainerDropdown('Equal')
+//         advanceSearch.enterContainerNumber()
+//         advanceSearch.submitAdvanceSearch()
+//         move.validateContainerNumber()
+//     }
+//})
