@@ -16,6 +16,9 @@ steps:
           versionSpec: '16.x'
       displayName: 'Install Node.js'
 
+      - script: peer dependency issue - npm config set legacy-peer-deps true
+      displayName: 'set peer deps'
+
     - script: npm install
       displayName: 'install'
 
