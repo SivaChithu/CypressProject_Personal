@@ -43,6 +43,10 @@ export class Login {
      */
 
     navigate() {
+cy.clearAllCookies()
+cy.getAllCookies().should('be.empty')
+cy.clearCookies()
+cy.getCookies().should('be.empty')
         cy.visit('/')       
     }
 
