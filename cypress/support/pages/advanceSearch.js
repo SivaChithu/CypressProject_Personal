@@ -33,8 +33,8 @@ let checkAllApptStatus = '.mat-select-panel .mat-checkbox-inner-container'
 let sortByDropDown = '.list-optionsbox .view-sort-overflowspan'
 let sortByOptions = '.mat-menu-panel button'
 let sortOrderBtn = '.save-custom-view-icon-btn .mat-warn'
-//let enterFromDate = 'input[mem="fc-busn-dt-from"]'
-//let enterToDate = 'input[mem="fc-busn-dt-to"]'
+let FromDate = 'input[mem="fc-busn-dt-from"]'
+let ToDate = 'input[mem="fc-busn-dt-to"]'
 let openCalendar = 'button[aria-label="Open calendar"]'
 let previousMonth = 'button.mat-calendar-previous-button'
 let fromDateSelection = 'tr td .mat-calendar-body-cell-content'
@@ -47,6 +47,24 @@ let deleteViewIcon = 'mat-icon[aria-label="delete"]'
 let deleteViewMsg = '.confirmmessage.warn-message'
 let viewSelection = '.mat-tooltip-trigger.overflowspan.white-space-pre'
 let viewName = ''
+let customizeViewComboBox = 'div.filterclass .mat-select-empty span'
+let chooseOption = '.mat-select-panel-wrap div .mat-option .mat-option-text'
+let searchResult = '.search-results .mat-table .mat-row'
+let terminalResult = 'td.mat-column-terminal div div span'
+let moveResult = '.search-results .mat-table .mat-row .move-type'
+let isoResult = '.search-results .mat-table .mat-row .iso'
+let cInResult = '.search-results .mat-table .mat-row .mat-column-checked_in'
+let fieldTruckPlate = 'div.filterclass input[data-placeholder="Truck Plate"]'
+let fieldLine = 'div.filterclass input[data-placeholder="Line"]'
+let tpResult = '.mat-row .table-card-data div span'
+let lineResult =
+    '.search-results .mat-table .mat-row .mat-column-shippling_line'
+let date = new Date()
+const todayDate = date.getDate()
+const month = date.getMonth() + 1
+const year = date.getFullYear()
+const hour = date.getHours()
+const minutes = date.getMinutes()
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
 export class AdvanceSearch {
@@ -390,12 +408,6 @@ export class AdvanceSearch {
      *
      */
     nameCustomizeView() {
-        let date = new Date()
-        const todayDate = date.getDate()
-        const month = date.getMonth()
-        const hour = date.getHours()
-        const minutes = date.getMinutes()
-
         cy.get(enterViewName)
             .clear()
             .type('view_' + todayDate + (month + 1) + hour + minutes)
@@ -432,6 +444,232 @@ export class AdvanceSearch {
             'Are you sure you want to remove the selected view?'
         )
         cy.get(submitBtn).click()
+    }
+    /**
+     * verify From,To dates in customize view page
+     *
+     * @example
+     *    AdvanceSearch.verifyDates()
+     *
+     */
+    verifyDates() {
+        let dd = (date.getDate() < 10 ? '0' : '') + date.getDate()
+        let MM = (date.getMonth() + 1 < 10 ? '0' : '') + (date.getMonth() + 1)
+
+        let currentDate = MM + '/' + dd + '/' + year
+        cy.get(FromDate).should('have.value', currentDate)
+        cy.get(ToDate).should('be.empty')
+        cy.wait(6000)
+    }
+    /**
+     * Selects a terminal from list in customize view page
+     *
+     * @example
+     *    AdvanceSearch.selectTerminal()
+     *
+     */
+    selectTerminal(TerminalName) {
+        cy.get(customizeViewComboBox).contains('Terminal').click()
+        cy.get(chooseOption).contains(TerminalName).click()
+        cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
+        cy.wait(6000)
+    }
+    /**
+     * verify terminal selection result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyTerminalResult()
+     *
+     */
+    verifyTerminalResult(TerminalName) {
+        cy.get(searchResult).then(() => {
+            cy.get(terminalResult).should('contain.text', TerminalName)
+        })
+    }
+    /**
+     * Selects a truckingcompnay from list in customize view page
+     *
+     * @example
+     *    AdvanceSearch.selectTruckingCompany(TruckingCompany) {
+()
+     *
+     */
+    selectTruckingCompany(TruckingCompany) {
+        cy.get(customizeViewComboBox).contains('Trucking Company').click()
+        cy.get(chooseOption)
+            .contains(TruckingCompany)
+            .click()
+            .then(() => {
+                cy.get('body').click()
+            })
+        cy.wait(6000)
+    }
+    /**
+     * verify trucking company selection result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyTruckingCompanyResult()
+     *
+     */
+    verifyTruckingCompanyResult() {
+        cy.get(searchResult).should('have.length.at.least', 1)
+    }
+    /**
+     * Selects a typeofmove from list in customize view page
+     *
+     * @example
+     *    AdvanceSearch.selectMoveType()
+     *
+     */
+    selectMoveType(MoveType) {
+        cy.get(customizeViewComboBox).contains('Move Type').click()
+        cy.get(chooseOption).contains(MoveType).click()
+        cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
+        cy.wait(6000)
+    }
+
+    /**
+     * verify typeofmove selection result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyMoveTypeResult()
+     *
+     */
+    verifyMoveTypeResult(TypeOfMove) {
+        cy.get(searchResult).then(() => {
+            cy.get(moveResult).contains(TypeOfMove)
+        })
+    }
+    /**
+     * Selects a ISO from list in customize view page
+     *
+     * @example
+     *    AdvanceSearch.selectISO()
+     *
+     */
+    selectISO(enterISO) {
+        cy.get(customizeViewComboBox).contains('ISO').click()
+        cy.get(chooseOption).contains(enterISO).click()
+        cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
+        cy.wait(6000)
+    }
+    /**
+     * verify ISO selection result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyISOResult()
+     *
+     */
+    verifyISOResult() {
+        cy.get(searchResult).then(() => {
+            cy.get(isoResult).should('contain.text', Cypress.env('iso'))
+        })
+    }
+    /**
+     * Selects a CheckedIn from list in customize view page
+     *
+     * @example
+     *    AdvanceSearch.selectCheckIn()
+     *
+     */
+    selectCheckIn(cInOption) {
+        cy.get(customizeViewComboBox).contains('Checked In').click()
+        cy.get(chooseOption).contains(cInOption).click()
+        cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
+        cy.wait(6000)
+    }
+    /**
+     * verify ISO selection result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyISOResult()
+     *
+     */
+    verifyCheckInResult(cInOption) {
+        cy.get(searchResult).then(() => {
+            cy.get(cInResult).should('contain.text', cInOption)
+        })
+    }
+    /**
+     * Selects a typeOfVisit from list in customize view page
+     *
+     * @example
+     *    AdvanceSearch.selectVisitType()
+     *
+     */
+    selectVisitType(visitType) {
+        cy.get(customizeViewComboBox).contains('Single/Dual').click()
+        cy.get(chooseOption).contains(visitType).click()
+        cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
+        cy.wait(6000)
+    }
+    /**
+     * verify Visit result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyVisitResult()
+     *
+     */
+    verifyVisitResult() {
+        cy.get(searchResult).then((visit) => {
+            if (visit.hasClass('.mat-column-move_type :nth-child(2)')) {
+                cy.get('.mat-column-move_type :nth-child(2)').should(
+                    'be.visible'
+                )
+                cy.log('selected move(s) is/are DUAL')
+            } else {
+                cy.wait(4000)
+                cy.log('selected move(s) is/are SINGLE')
+            }
+        })
+    }
+    /**
+     * Enter TruckPlate in customize view page
+     *
+     * @example
+     *    AdvanceSearch.enterTruckPlateDetails()
+     *
+     */
+    enterTruckPlateDetails(TrkPlt) {
+        cy.get(fieldTruckPlate).type(TrkPlt)
+        // cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
+        cy.wait(6000)
+    }
+    /**
+     * verify ISO selection result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyTruckplateResult()
+     *
+     */
+    verifyTruckplateResult(tp) {
+        cy.get(searchResult).then(() => {
+            cy.get(tpResult).should('contain.text', tp)
+        })
+    }
+    /**
+     * Enter Line in customize view page
+     *
+     * @example
+     *    AdvanceSearch.enterLineDetails()
+     *
+     */
+    enterLineDetails(line) {
+        cy.get(fieldLine).type(line)
+        // cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
+        cy.wait(6000)
+    }
+    /**
+     * verify ISO selection result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyLineResult()
+     *
+     */
+    verifyLineResult(line) {
+        cy.get(searchResult).then(() => {
+            cy.get(lineResult).should('contain.text', line)
+        })
     }
     /**
      * Select the Cancel CheckBox in customize view in my appointments
