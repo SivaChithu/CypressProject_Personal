@@ -64,6 +64,10 @@ When('The user searches the visit created by {string}', (option) => {
         advanceSearch.enterContainerNumber()
         advanceSearch.submitAdvanceSearch()
         move.validateContainerNumber()
+    } else if (option === 'GROUPCODE') {
+        advanceSearch.enterGroupcodeNumberInCustomizeView()
+        advanceSearch.applyAdvanceSearch()
+        move.validateGroupcodeNumber()
     }
 
     //move.storeTicketNumber()
@@ -243,10 +247,30 @@ Then('The user reload the page to wait for ASB Confirmation', () => {
 })
 
 Then('The Container number is displaying in the Container watchlist', () => {
-    watchlist.navigatePregateMovesToContainers()
-    watchlist.openAdvanceSrchInContainersWatchlist()
+    menu.displayMenu()
+    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
+    menu.selectMenuSubItemEmodalCommunityPortal('CONTAINERS')
+    watchlist.openAdvanceSrchInWatchlist()
     watchlist.srchContainerInWatchList()
     watchlist.verifyContainerInWatchlist()
+})
+
+Then('The Booking number is displaying in the Booking watchlist', () => {
+    menu.displayMenu()
+    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
+    menu.selectMenuSubItemEmodalCommunityPortal('BOOKINGS')
+    watchlist.openAdvanceSrchInWatchlist()
+    watchlist.srchBookingInWatchList()
+    watchlist.verifyBookingInWatchlist()
+})
+
+Then('The GroupCode number is displaying in the GroupCode watchlist', () => {
+    menu.displayMenu()
+    menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
+    menu.selectMenuSubItemEmodalCommunityPortal('GROUP CODES')
+    watchlist.openAdvanceSrchInWatchlist()
+    watchlist.srchGroupCodeInWatchList()
+    watchlist.verifyGroupCodeInWatchlist()
 })
 
 Then('the user log out from the Container watchlist', () => {

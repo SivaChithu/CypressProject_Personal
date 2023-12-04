@@ -10,7 +10,8 @@
     "terminal": "ETSOAK",
     "dropDrayContainerNumber": "",
     "pickDrayContainerNumber": "",
-    "pickImportContainerNumber": "",
+    "pickImportContainerNumber": "TRPK8231144",
+    "pickImportGroupcodeNumber": "HBAUETSOAKGC8",
     "container": "",
     "ticket": "",
     "line": "COSU",
@@ -18,10 +19,10 @@
     "iso": "22G1",
     "bookingNumber": "",
     "chassisNumber": "",
-    "dropExportBookingNumber": "",
+    "dropExportBookingNumber": "EXU13768",
     "pickBareBookingNumber": "",
     "dropBareChassisNumber": "",
-    "pickEmptyBookingNumber": "",
+    "pickEmptyBookingNumber": "EXU13770",
     "dropExportPickImportDual": {
         "referenceDrop": "",
         "containerPick": ""

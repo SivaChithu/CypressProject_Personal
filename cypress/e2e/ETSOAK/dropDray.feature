@@ -23,4 +23,5 @@ Scenario: Create a Drop Dray appointment
 	Then The user 'REBOOK' the visit by 'SLOT' in the same day
 	When The user searches the visit created by 'CONTAINER'
 	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
+	Then The Container number is displaying in the Container watchlist
 	#Then The user logged out the application

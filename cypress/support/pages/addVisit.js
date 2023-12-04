@@ -48,6 +48,7 @@ let weightTxb = 'input[title="Verified Gross Weight"]'
 let ticketMessageLb = 'h1 span[ng-bind-html]'
 let closeMessageBtn = 'div.modal-footer button[ng-click="close()"]'
 let multiVisitBtn = 'span[ng-click="redirect()"]'
+let groupcodeTxb = 'input[placeholder="Reference #"]'
 
 const dataPath = 'cypress/fixtures/dataCreated.json'
 
@@ -316,7 +317,27 @@ export class AddVisit extends CommonFunctions {
                     .should('have.value', Cypress.env('container'))
             })
     }
+    /**
+     * Type the group code in the textbox for Unit
+     *
+     * @example
+     *    addVisit.enterGroupcode('RNDM9874685')
+     *
+     */
 
+    enterGroupcode() {
+        cy.get(groupcodeTxb)
+            .as('groupcode')
+            .first()
+            .should('not.be.disabled')
+            .then(() => {
+                cy.get('@groupcode')
+                    .first()
+                    .clear()
+                    .type(Cypress.env('groupcode'))
+                    .should('have.value', Cypress.env('groupcode'))
+            })
+    }
     /**
      * Type the Last Container number for dual and twin moves
      *
@@ -805,8 +826,7 @@ export class AddVisit extends CommonFunctions {
         cy.get(weightTxb).last().clear().type(weight)
     }
 
-
-      /**
+    /**
      * Enter a chassis number to create drop bare chassis apppointment
      *
      * @example
