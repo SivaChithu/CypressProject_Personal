@@ -114,3 +114,25 @@ Given('The user creates a new Pick Load Twin Visit for GBCDF', () => {
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
+
+
+Given('The user creates a new Pick Import Visit for TRPOAK', () => {
+    let containerImport = Cypress.env('pickImport')
+    let container1 = containerImport.container
+    Cypress.env('container', container1)
+    addVisit.clickAddVisit()
+    addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    cy.wait(5000)
+    addVisit.selectTerminal(Cypress.env('terminal'))
+    cy.wait(5000)
+    addVisit.selectMovetype('Pick Import')
+    cy.wait(5000)
+    addVisit.enterContainer()
+    cy.wait(5000)
+    addVisit.enterTruckPlate(Cypress.env('plate'))
+    cy.wait(5000)
+    addVisit.selectSlotAppointment(1)
+    cy.wait(5000)
+    addVisit.validateSaveButtons()
+    addVisit.saveAndCloseVisit()
+})

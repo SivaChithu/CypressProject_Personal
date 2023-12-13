@@ -44,4 +44,5 @@ Given('The user creates a new Pick Empty Multi Visit for TRPOAK', () => {
     multiVisit.enterBookingNums('MP','TRPOAKMP')
     multiVisit.selectSubmit('MP')
     multiVisit.selectSaveAll()
+    multiVisit.verifyMassEditMessage()
 })

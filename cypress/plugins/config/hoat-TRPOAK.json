@@ -8,9 +8,10 @@
     "container": "",
     "ticket": "",
     "bookingNumber": "",
+    "dropExportBookingNumber": "EMODBOOK02",
     "dropEmpty": {
         "reference": "",
-        "container": ""
+        "container": "GFDS4585652"
     },
     "dropExport": {
         "reference": "",
@@ -18,7 +19,7 @@
     },
     "pickImport": {
         "reference": "",
-        "container": ""
+        "container": "EMOD2228888"
     },
     "pickEmpty": {
         "reference": "",

@@ -43,11 +43,11 @@ export class Login {
      */
 
     navigate() {
-cy.clearAllCookies()
-cy.getAllCookies().should('be.empty')
 cy.clearCookies()
 cy.getCookies().should('be.empty')
-        cy.visit('/')       
+cy.clearCookie('token').should('be.null')
+cy.getCookie('token').should('be.null')
+cy.visit('/')       
     }
 
     /**

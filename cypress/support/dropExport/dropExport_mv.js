@@ -50,4 +50,5 @@ Given('The user creates a new Drop Export Multi Visit for TRPOAK', () => {
     multiVisit.enterBookingNums('XD','TRPOAKXD')
     multiVisit.selectSubmit('XD')
     multiVisit.selectSaveAll()
+    multiVisit.verifyMassEditMessage()
 })

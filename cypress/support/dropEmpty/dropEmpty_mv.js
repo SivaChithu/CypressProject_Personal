@@ -2,6 +2,8 @@
 import { MultiVisit } from '../pages/multiVisit'
 import { Given } from '@badeball/cypress-cucumber-preprocessor'
 
+
+
 const multiVisit = new MultiVisit()
 
 //Drop Empty=MD
@@ -53,8 +55,22 @@ Given('The user creates a new Drop Empty Multi Visit for TRPOAK', () => {
     multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     multiVisit.selectTerminal(Cypress.env('terminal'))
     multiVisit.selectMove('DROP EMPTY')
-    multiVisit.enterRandomContainerNums('MD', 'TRPOAK')
+ //   multiVisit.enterRandomContainerNums('MD', 'TRPOAK')
+    multiVisit.enterContainerNums('MD','TRPOAKMD')
     multiVisit.selectSubmit('MD')
+ //   addVisit.enterISO()
+    multiVisit.enterPlateNumMassEditScreen('TSR81')
+    cy.wait(5000)
+    multiVisit.enterShippingLineMassEditN4()
+    cy.wait(5000)
+    multiVisit.enterIsoMassEditN4()
+    cy.wait(5000)
+    multiVisit.selectSizeTypeMassEditN4()
+    cy.wait(5000)
+    multiVisit.selectNewSlotAppointment()
+    multiVisit.selectNewSlotAppointment()
     multiVisit.selectSaveAll()
+    multiVisit.verifyMassEditMessage()
+
 
 })

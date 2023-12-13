@@ -2,7 +2,11 @@
 import { CommonFunctions } from '../common/common-functions'
 import { AddVisit } from '../pages/addVisit'
 
+
+let commonFunctions = new CommonFunctions()
 const addVisit = new AddVisit()
+
+
 let multiVisitBtn = 'span[class="mat-button-wrapper"]'
 let terminalTab =
     "select[ng-change='GetAddMovesDetails(AddMovesDialog.ActiveTerminal)']"
@@ -30,11 +34,15 @@ let maxItemsDd =
     'div.tab-pane.panel.active[ng-class^="{active : AddMovesDialog.ActiveTab ==="]  input[ng-model^="Maxitems"]'
 let submitGWBtn =
     'div.tab-pane.panel.active[ng-class^="{active : AddMovesDialog.ActiveTab ==="] button[ng-click^="uploadFile"]'
-
-let commonFunctions = new CommonFunctions()
-
+let massEditMessage = 'span.MsggenMsgIntsp1:nth-child(1)'
+let selectMassEditMessagePlusSign = '#MsggenMsgIntsp2'
+let massEditMessageActual = 'span.savedvisitcolor'
+//let sizeTypeDd = 'select[title="Equipment Size/Type"]'
 const txt_filepath = 'cypress/fixtures/'
 const json_data = 'cypress/fixtures/jsonData.json'
+let massEditPlatField = '> div:nth-child(5) > div:nth-child(1) > div:nth-child(2) > input'
+let newSlotAppointmentSelector = "select[title='Slot']"
+
 
 export class MultiVisit extends CommonFunctions {
     /**
@@ -284,7 +292,7 @@ enterBookingNums(typeOfMove, ref) {
             return
         })
     }
-    if(ref === 'TRPOAKIP'){
+    else if(ref === 'TRPOAKIP'){
         let containerConcatenate = ''
         cy.readFile(json_data).then((json) => {
             for (var j = 0; j < 2; j++) {
@@ -292,6 +300,20 @@ enterBookingNums(typeOfMove, ref) {
                     containerConcatenate + json.containerImportTRPOAK[j] + ','
                 cy.get(cntrNbrFld + typeOfMove + "']")
                     .type(json.containerImportTRPOAK[j])
+                    .type(',')
+            }
+            Cypress.env('container', containerConcatenate)
+            return
+        })
+    }
+    else if(ref === 'TRPOAKMD'){
+        let containerConcatenate = ''
+        cy.readFile(json_data).then((json) => {
+            for (var j = 0; j < 2; j++) {
+                containerConcatenate =
+                    containerConcatenate + json.containerEmptyTRPOAK[j] + ','
+                cy.get(cntrNbrFld + typeOfMove + "']")
+                    .type(json.containerEmptyTRPOAK[j])
                     .type(',')
             }
             Cypress.env('container', containerConcatenate)
@@ -386,7 +408,7 @@ enterBookingNums(typeOfMove, ref) {
      * Validate save message after creation of moves
      *
      * @example
-     *    addVisit.validatesaveMessage()
+     *    multiVisit.validatesaveMessage()
      *
      */
 
@@ -403,7 +425,7 @@ enterBookingNums(typeOfMove, ref) {
      * select Add moves
      *
      * @example
-     *    addVisit.selectAddMoves()
+     *    multiVisit.selectAddMoves()
      *
      */
 
@@ -414,10 +436,88 @@ enterBookingNums(typeOfMove, ref) {
      * Click on multi visit button in my appointments screen
      *
      * @example
-     *    addVisit.clickMultiVisit()
+     *    multiVisit.clickMultiVisit()
      *
      */
     clickMultiVisit(){
         cy.get(multiVisitBtn).contains('Multi Visit').click({force:true})
     }
-}
+
+
+   /**
+     * In Mass edit enter different plate for each move for N4 terminal
+     *
+     * @example
+     *    multiVisit.enterPlateN4()
+     *
+     */
+
+        enterPlateNumMassEditScreen(thing) {
+            let n = 2
+            for (var i = 0; i < n; i++) {
+                cy.get(`#view${i}${massEditPlatField}`).type(thing + i)
+            }
+            return
+        }
+   /**
+     * In Mass edit to verify the confirmation message text after created the appointments
+     *
+     * @example
+     *    multiVisit.verifyMassEditMessage()
+     *
+     */
+
+        verifyMassEditMessage() {
+            cy.wait(5000)
+            let n = 2
+            for (var i = 0; i < n; i++) {
+                cy.get(massEditMessage)
+                    .should('have.text', '1 Message(s)')
+                    .then(() => {
+                        cy.get(selectMassEditMessagePlusSign).click()
+                        cy.get(massEditMessageActual).should(
+                            'have.text',
+                            n +
+                                ' ' +
+                                'out of' +
+                                ' ' +
+                                n +
+                                ' ' +
+                                'Visit(s) created successfully.'
+                        )
+                    })
+            }
+        }
+
+        enterShippingLineMassEditN4(){
+            cy.readFile(json_data).then((json) => {
+                for (var j = 0; j < 2; j++) {
+            cy.get('input[title="Shipping Line"]').eq([j]).type(json.shippingLineMDTrpoak[j])
+        }})
+            }
+            enterIsoMassEditN4(){
+                cy.readFile(json_data).then((json) => {
+                    for (var j = 0; j < 2; j++) {
+                cy.get('input[title="ISO Container Type"]').eq([j]).type(json.isoMDTrpoak[j])
+            }})
+                }
+                selectSizeTypeMassEditN4(){
+                    cy.readFile(json_data).then((json) => {
+                        for (var j = 0; j < 2; j++) {
+                           
+                    cy.get('select[title="SzTpHt"]').eq([j]).select(json.sizeTypeMDTrpoak[j])
+                    cy.wait(5000)
+                }})
+                    }
+                    selectNewSlotAppointment(){
+                        cy.readFile(json_data).then(() => {
+                            for (var j = 0; j < 2; j++) {
+                               
+                                cy.get(newSlotAppointmentSelector).eq([j]).should('be.visible').select(1)
+                        cy.wait(5000)
+                    }})
+                        }
+
+        }
+    
+    

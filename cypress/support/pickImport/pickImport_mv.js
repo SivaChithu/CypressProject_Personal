@@ -45,4 +45,5 @@ Given('The user creates a new Pick Import Multi Visit for TRPOAK', () => {
     multiVisit.enterContainerNums('IP','TRPOAKIP')
     multiVisit.selectSubmit('IP')
     multiVisit.selectSaveAll()
+    multiVisit.verifyMassEditMessage()
 })

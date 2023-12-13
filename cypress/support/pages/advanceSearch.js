@@ -307,6 +307,7 @@ export class AdvanceSearch {
      */
 
     selectApptStatusCustomizeView(value) {
+        if (value === 'ALL'){
         cy.get(clickApptStatus)
             .click({ force: true })
             .then(() => {
@@ -316,6 +317,11 @@ export class AdvanceSearch {
                     .click({ force: true })
             })
     }
+/*     else if (value === 'CONFIRMED'){
+        cy.get('').
+
+    } */
+}
 
     /**
      * Check All in Appt Status in customize view
