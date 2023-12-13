@@ -129,7 +129,7 @@ Given('The user creates a new Drop Empty Visit for TRPOAK', () => {
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
-Given('The user creates a new Drop Empty Visit for ETSOAK', () => {
+Given('The user creates a new Drop Empty Visit for PA', () => {
     let container = addVisit.randomContainer()
     Cypress.env('container', container)
     addVisit.clickAddVisit()
