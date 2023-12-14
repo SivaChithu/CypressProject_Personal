@@ -37,7 +37,7 @@ steps:
     - script: npm run report:execute-cucumber-formattter
       displayName: 'Execute cucumber formatter'
 
-    - script: npm run cy:run$(instance)-ETSOAK -- --browser firefox --spec "cypress/e2e/ETSOAK_$(apptType)/$(moveType).feature"
+    - script: npm run cy:run$(instance)-$(terminal) -- --browser firefox --spec "cypress/e2e/$(terminal)_$(apptType)/$(moveType).feature"
       displayName: 'Test Execution'
       continueOnError: true
 
