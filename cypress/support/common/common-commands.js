@@ -431,20 +431,24 @@ Then('User Searches data by entering a Line', () => {
 //     }
 //})
 
-When (('The user searches the visit created by {string} in customize view for trpoak'), (option) =>{
-    advanceSearch.openCustomizeView()
-    cy.wait(5000)
-
-    if (option === 'CONTAINER') {
-        // advanceSearch.selectContainerDropdown('Equal')
+When(
+    'The user searches the visit created by {string} in customize view for trpoak',
+    (option) => {
+        advanceSearch.openCustomizeView()
         cy.wait(5000)
-        advanceSearch.selectApptStatusCustomizeView('CONFIRMED')
-        advanceSearch.enterContainerNumberInCustomizeView()
-        advanceSearch.applyAdvanceSearch()
-        move.validateContainerNumber()
-    } else if (option === 'TICKET') {
-        advanceSearch.selectTicketDropdown('Equal')
-        advanceSearch.enterTicketNumber()
-        advanceSearch.submitAdvanceSearch()
-        move.validateTicketNumber()
-}})
+
+        if (option === 'CONTAINER') {
+            // advanceSearch.selectContainerDropdown('Equal')
+            cy.wait(5000)
+            advanceSearch.selectApptStatusCustomizeView('CONFIRMED')
+            advanceSearch.enterContainerNumberInCustomizeView()
+            advanceSearch.applyAdvanceSearch()
+            move.validateContainerNumber()
+        } else if (option === 'TICKET') {
+            advanceSearch.selectTicketDropdown('Equal')
+            advanceSearch.enterTicketNumber()
+            advanceSearch.submitAdvanceSearch()
+            move.validateTicketNumber()
+        }
+    }
+)

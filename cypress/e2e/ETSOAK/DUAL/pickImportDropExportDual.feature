@@ -2,7 +2,7 @@ Feature: Create a Dual Drop Export and Pick Import Appointment
 	As a trucker user already logged in the application
 	I want to create a Dual Appointment for Drop Load and Pick Load
 
-@moves
+@MyAppointments
 Scenario: Create a Dual Drop Export and Pick Import Appointment
     Given The user creates a new Drop Export and Pick Import Dual Visit for ETSOAK
     When The user searches the visit created by 'CONTAINER'

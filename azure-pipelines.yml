@@ -37,8 +37,8 @@ steps:
     - script: npm run report:execute-cucumber-formattter
       displayName: 'Execute cucumber formatter'
 
-    - script: npm run cy:run$(instance)-$(terminal) -- --browser firefox --spec "cypress/e2e/$(terminal)_$(apptType)/$(moveType).feature"
-      displayName: 'Test Execution'
+    - script: npm run cy:run$(instance)-$(terminal) -- --browser firefox --spec "cypress/e2e/$(terminal)/$(apptType)/$(moveType).feature"
+      displayName: 'Test Execution_single moves'
       continueOnError: true
 
     - script: npm run combine:reportsJunit
