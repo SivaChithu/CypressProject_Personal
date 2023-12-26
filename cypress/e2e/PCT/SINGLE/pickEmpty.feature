@@ -6,20 +6,24 @@ Feature: Create a Pick Empty transanction
 
 @MyAppointments
 Scenario: Create a Pick Empty appointment
+#Pick Empty PREGATE CREATE
     Given The user creates a new Pick Empty Visit for PCT
-	When The user searches the visit created by 'BOOKING'
+	When The user searches 'BOOKING'
 	And the user reload the page to wait TOS Confirmation
 	Then The Appointment is displayed with 'CONFIRMED' status
+#RESCHEDULE THE PREGATE FOR THE SAME DAY
 	Then The user 'EDIT' the visit by 'DATE' in the same day
-	When The user searches the visit created by 'BOOKING'
+	When The user searches 'BOOKING' 
 	And the user reload the page to wait TOS Confirmation
 	Then The Appointment is displayed with 'CONFIRMED' status
+#RESCHEDULE THE PREGATE FOR THE FUTURE DATE
 	Then The user reschedule the visit by 'DATE' in different day
-	When The user searches the visit created by 'BOOKING'
-	Then The user sorts the appointment order
-	When The user sorts the appointment
+	Then The user filters by Move Status 'All' in advance search
+	When The user searches 'BOOKING'
+	#Then The user sorts the appointment order
+	#When The user sorts the appointment
 	And the user reload the page to wait TOS Confirmation
-	Then The user sorts the appointment order
+	#Then The user sorts the appointment order
     Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
 #CANCEL THE PREGATE 
     When The user reload the page with defaultview
@@ -27,9 +31,10 @@ Scenario: Create a Pick Empty appointment
 	Then The Appointment is displayed with 'CONFIRMED' status
  	Then The user cancels the appointment
 	Then The Appointment is displayed with 'CANCELED' status
-#REBOOK THE PREGATE FOR THE FUTURE DATE
+#REBOOK THE PREGATE
  	Then The user 'REBOOK' the visit by 'DATE' in the same day
-	When The user searches the visit created by 'BOOKING'
+	Then The user filters by Move Status 'All' in advance search
+	When The user searches 'BOOKING'
 	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
 	Then The Booking number is displaying in the Booking watchlist
 

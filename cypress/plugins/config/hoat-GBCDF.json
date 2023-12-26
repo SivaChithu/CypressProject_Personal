@@ -8,20 +8,20 @@
     "ticket": "",
     "bookingNumber": "",
     "dropEmpty": {
-        "reference": "",
-        "container": ""
+        "reference": "HJKDV46125",
+        "container": "NHHS5859685"
     },
     "dropLoad": {
-        "reference": "",
-        "container": ""
+        "reference": "FGH954",
+        "container": "BNCC8484574"
     },
     "pickLoad": {
-        "reference": "",
-        "container": ""
+        "reference": "GYUH8465",
+        "container": "NUUJ8585965"
     },
     "pickEmpty": {
-        "reference": "",
-        "container": ""
+        "reference": "TYFGH895",
+        "container": "JTTF8484578"
     },
     "pickEmptyTwin": {
         "reference1": "",
@@ -73,7 +73,7 @@
     },
     "dropEmptyMultiVisit": {
         "references": [""],
-        "containers": [""]
+        "containers": ["DWFS644", "HUSS545", "JNHDG546"]
     },
     "sizeType": "20DV",
     "sealNumber": "TNDH6954",

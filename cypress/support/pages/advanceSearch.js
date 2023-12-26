@@ -9,6 +9,7 @@ let openSearchBarMenu =
 let quickSearchIcon = 'input[placeholder="Search"]'
 let dropdownFilters = 'select.filterinputStyle'
 let containerInputTxb = '#mat-input-6'
+//let containerInputTxb1= '#mat-input-14'
 let referenceInputTxb = '#mat-input-7'
 //let RefreshBtn = 'button.mat-tooltip-trigger:nth-child(1) > span:nth-child(1) > mat-icon:nth-child(1)'
 let filterInputTxb =
@@ -25,9 +26,9 @@ let moveStatusSelection =
     'div.checkboxLayer.show div.checkBoxContainer div.multiSelectItem input + span'
 let customizeViewBar =
     '#my-appointments > mat-card-content > div.d-flex.ng-star-inserted > div.custom-view2.list-optionsbox > div'
-let clickApptStatus = '#mat-select-value-9 > span:nth-child(1) > span'
-let apptStatusSelection = '#mat-select-102-panel'
-let checkAllApptStatus = '.mat-select-panel .mat-checkbox-inner-container'
+let clickApptStatus = 'div.ng-star-inserted:nth-child(6)'
+//let apptStatusSelection = '#mat-select-102-panel'
+//let checkAllApptStatus = '.mat-select-panel .mat-checkbox-inner-container'
 //let apptStatusCheckBox = '.mat-option-text'
 //let apptStatus = '.mat-select-multiple .mat-select-value-text'
 let sortByDropDown = '.list-optionsbox .view-sort-overflowspan'
@@ -81,7 +82,7 @@ export class AdvanceSearch {
         cy.get(viewsDropDown).click()
         cy.get(listOfViews).then((viewName) => {
             cy.wrap(viewName).contains(view).click()
-            cy.wait(5000)
+          //  cy.wait(5000)
         })
     }
 
@@ -285,6 +286,7 @@ export class AdvanceSearch {
      */
 
     submitQuickSearch(option) {
+        cy.get(quickSearchIcon).clear()
         cy.get(quickSearchIcon).type(option)
     }
     /**
@@ -306,21 +308,22 @@ export class AdvanceSearch {
      *
      */
 
-    selectApptStatusCustomizeView(value) {
-        if (value === 'ALL'){
-        cy.get(clickApptStatus)
-            .click({ force: true })
-            .then(() => {
-                cy.get(apptStatusSelection)
-                    .next()
-                    .contains(value)
-                    .click({ force: true })
-            })
-    }
-/*     else if (value === 'CONFIRMED'){
-        cy.get('').
-
-    } */
+    selectApptStatusCustomizeView(option) {
+       if(option ==='All') {cy.get(clickApptStatus).click()
+        cy.get('#mat-select-8-panel span').contains('All').click()
+        cy.get('body').click()
+    
+}
+    else if (option === 'CONFIRMED'){
+      //  cy.wait(3000)
+        cy.get(clickApptStatus).click()
+        cy.get('#mat-select-8-panel span').contains('All').dblclick()
+        cy.get('#mat-select-8-panel span').contains('CONFIRMED').click({ force: true })
+        cy.get('#mat-option-84 > mat-pseudo-checkbox' || '#mat-option-27 > mat-pseudo-checkbox').click({ force: true })
+        cy.get('body').click()
+        
+    
+}
 }
 
     /**
@@ -329,7 +332,7 @@ export class AdvanceSearch {
      * @example
      *    AdvanceSearch.selectAllApptStatus()
      *
-     */
+     
     selectAllApptStatus() {
         cy.get(clickApptStatus)
             .click({ force: true })
@@ -340,7 +343,7 @@ export class AdvanceSearch {
                         cy.get('body').click()
                     })
             })
-    }
+    }*/
 
     /**
      * Type the Booking number stored in Cypress.env in customize view reference field in my appointments
@@ -433,7 +436,7 @@ export class AdvanceSearch {
     selectView(view) {
         cy.get(viewSelection).click()
         cy.get(selectView).contains(view).click()
-        cy.wait(6000)
+      //  cy.wait(6000)
     }
 
     /**
@@ -465,7 +468,7 @@ export class AdvanceSearch {
         let currentDate = MM + '/' + dd + '/' + year
         cy.get(FromDate).should('have.value', currentDate)
         cy.get(ToDate).should('be.empty')
-        cy.wait(6000)
+      //  cy.wait(6000)
     }
     /**
      * Selects a terminal from list in customize view page
@@ -478,7 +481,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('Terminal').click()
         cy.get(chooseOption).contains(TerminalName).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-        cy.wait(6000)
+     //   cy.wait(6000)
     }
     /**
      * verify terminal selection result from serach
@@ -508,7 +511,7 @@ export class AdvanceSearch {
             .then(() => {
                 cy.get('body').click()
             })
-        cy.wait(6000)
+      //  cy.wait(6000)
     }
     /**
      * verify trucking company selection result from serach
@@ -531,7 +534,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('Move Type').click()
         cy.get(chooseOption).contains(MoveType).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-        cy.wait(6000)
+      //  cy.wait(6000)
     }
 
     /**
@@ -557,7 +560,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('ISO').click()
         cy.get(chooseOption).contains(enterISO).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-        cy.wait(6000)
+      //  cy.wait(6000)
     }
     /**
      * verify ISO selection result from serach
@@ -582,7 +585,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('Checked In').click()
         cy.get(chooseOption).contains(cInOption).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-        cy.wait(6000)
+      //  cy.wait(6000)
     }
     /**
      * verify ISO selection result from serach
@@ -607,7 +610,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('Single/Dual').click()
         cy.get(chooseOption).contains(visitType).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-        cy.wait(6000)
+      //  cy.wait(6000)
     }
     /**
      * verify Visit result from serach
@@ -624,7 +627,7 @@ export class AdvanceSearch {
                 )
                 cy.log('selected move(s) is/are DUAL')
             } else {
-                cy.wait(4000)
+          //      cy.wait(4000)
                 cy.log('selected move(s) is/are SINGLE')
             }
         })
@@ -639,7 +642,7 @@ export class AdvanceSearch {
     enterTruckPlateDetails(TrkPlt) {
         cy.get(fieldTruckPlate).type(TrkPlt)
         // cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-        cy.wait(6000)
+       // cy.wait(6000)
     }
     /**
      * verify ISO selection result from serach
@@ -663,7 +666,7 @@ export class AdvanceSearch {
     enterLineDetails(line) {
         cy.get(fieldLine).type(line)
         // cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-        cy.wait(6000)
+      //  cy.wait(6000)
     }
     /**
      * verify ISO selection result from serach

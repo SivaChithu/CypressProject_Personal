@@ -7,22 +7,29 @@ Feature: Create a Pick Bare transanction
 @MyAppointments
 Scenario: Create a Pick Bare appointment
     Given The user creates a new Pick Bare Visit for ETSOAK
-    When The user searches the visit created by 'BOOKING'
+	Then The user filters by Move Status 'CONFIRMED' in advance search
+	When The user searches 'BOOKING'
 	Then The Appointment is displayed with 'CONFIRMED' status
 	Then The user 'EDIT' the visit by 'SLOT' in the same day
-	When The user searches the visit created by 'BOOKING'
+#RESCHEDULE THE PREGATE FOR THE SAME DAY	
+	Then The user filters by Move Status 'CONFIRMED' in advance search
+	When The user searches 'BOOKING'
 	Then The Appointment is displayed with 'CONFIRMED' status
+#RESCHEDULE THE PREGATE FOR THE FUTURE DATE	
 	Then The user reschedule the visit by 'SLOT' in different day
-	When The user searches the visit created by 'BOOKING'
+	Then The user filters by Move Status 'All' in advance search
+	When The user searches 'BOOKING'
 	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
 	When The user reload the page with defaultview
 	When The user searches 'BOOKING' 
 	Then The Appointment is displayed with 'CONFIRMED' status
-	When The user cancels the appointment
-	Then The user searches the cancelled visit 'BOOKING'
+#CANCEL THE PREGATE 
+	Then The user cancels the appointment
 	Then The Appointment is displayed with 'CANCELED' status
+#REBOOK THE PREGATE
 	Then The user 'REBOOK' the visit by 'SLOT' in the same day
-	When The user searches the visit created by 'BOOKING'
-    Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
-	Then The Container number is displaying in the Booking watchlist
+	Then The user filters by Move Status 'All' in advance search
+	When The user searches 'BOOKING'
+	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
+	Then The Booking number is displaying in the Booking watchlist
 #	Then The user logged out the application

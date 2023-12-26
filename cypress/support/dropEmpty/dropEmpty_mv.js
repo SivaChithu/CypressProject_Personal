@@ -32,6 +32,7 @@ Given('The user creates a new Drop Empty Multi Visit for ETSOAK', () => {
 })
 
 Given('The user creates a new Drop Empty Multi Visit in GBCDF', () => {
+    multiVisit.clickMultiVisit()
     multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     multiVisit.selectTerminal(Cypress.env('terminal'))
     multiVisit.selectMove('DROP EMPTY')

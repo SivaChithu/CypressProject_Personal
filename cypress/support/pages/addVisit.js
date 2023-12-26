@@ -45,8 +45,8 @@ let chassisUnit = 'input[placeholder="Unit #"]:enabled'
 let chassisType = 'input[title="Chassis Type"]'
 let sizeTypeDd = 'select[title="Equipment Size/Type"]'
 let weightTxb = 'input[title="Verified Gross Weight"]'
-let ticketMessageLb = 'h1 span[ng-bind-html]'
-let closeMessageBtn = 'div.modal-footer button[ng-click="close()"]'
+let ticketMessageLb = 'h1[style="color: #6a7687;font-weight: 700;font-size: 17px;text-transform:none;"]'
+let closeMessageBtn = 'button.btn-secondary:nth-child(1)'
 let multiVisitBtn = 'span[ng-click="redirect()"]'
 let groupcodeTxb = 'input[placeholder="Reference #"]'
 
@@ -355,7 +355,7 @@ export class AddVisit extends CommonFunctions {
                 cy.get('@container')
                     .last()
                     .clear({ force: true })
-                    .type(containerNumber, { force: true })
+                    .type(containerNumber, { delay:1000 })
             })
             .then(() => {
                 this.enterTruckPlate()
@@ -493,7 +493,7 @@ export class AddVisit extends CommonFunctions {
             .as('chassis')
             .should('be.enabled')
             .then(() => {
-                cy.wait(2000)
+              //  cy.wait(2000)
                 cy.get('@chassis')
                     .select('string:O')
                     .should('have.value', 'string:O')
@@ -530,7 +530,7 @@ export class AddVisit extends CommonFunctions {
     enterTruckPlate() {
         cy.get(plateTxb)
             .clear({ force: true })
-            .type(Cypress.env('plate'), { force: true })
+            .type(Cypress.env('plate'), {delay: 1000})
     }
 
     /**
@@ -624,7 +624,7 @@ export class AddVisit extends CommonFunctions {
         cy.get(referenceTxt)
             .as('reference')
             .last()
-            .type(referenceNumber, { force: true })
+            .type(referenceNumber, { delay:1000 })
             .should('have.value', referenceNumber)
             .then(() => {
                 this.enterTruckPlate()
@@ -797,7 +797,7 @@ export class AddVisit extends CommonFunctions {
      */
 
     storeTicketFromPopUpGW() {
-        cy.get(ticketMessageLb)
+         cy.get(ticketMessageLb)
             .then((element) => {
                 let label = element.text().trim()
                 let ticketNumber = label.split(' ')[1]
@@ -810,7 +810,8 @@ export class AddVisit extends CommonFunctions {
                 cy.get(closeMessageBtn).click({
                     force: true,
                 })
-            })
+            }) 
+
     }
 
     /**

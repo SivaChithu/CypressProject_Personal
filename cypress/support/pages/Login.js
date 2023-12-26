@@ -47,7 +47,7 @@ cy.clearCookies()
 cy.getCookies().should('be.empty')
 cy.clearCookie('token').should('be.null')
 cy.getCookie('token').should('be.null')
-cy.visit('/')       
+cy.visit(Cypress.env('baseUrl'))       
     }
 
     /**

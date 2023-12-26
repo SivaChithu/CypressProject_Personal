@@ -12,7 +12,7 @@ module.exports = defineConfig({
         reportPageTitle: 'Pregate Test Suite',
         configFile: 'reporter-config.json',
     },
-    chromeWebSecurity: true,
+    chromeWebSecurity: false,
     pageLoadTimeout: 150000,
     defaultCommandTimeout: 90000,
     viewportHeight: 1000,

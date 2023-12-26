@@ -8,4 +8,4 @@ Scenario: Create a Twin Drop Load Appointment
 	Then The Ticket number is stored from the Pop-up
 	When The user searches the visit created by 'TICKET'
 	Then The Appointments are displayed with 'CONFIRMED' and 'CONFIRMED' status
-    Then The user logged out the application
+  #  Then The user logged out the application

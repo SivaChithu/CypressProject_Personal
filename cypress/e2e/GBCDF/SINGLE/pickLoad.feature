@@ -8,22 +8,35 @@ Feature: Complete a Pick Load transanction
 Scenario: Complete a Load appointment
     Given The user creates a new Pick Load Visit for GBCDF
     Then The Ticket number is stored from the Pop-up
-	When The user searches the visit created by 'TICKET'
-	Then The Appointment is displayed with 'CONFIRMED' status
-	Then The user 'EDIT' the visit by 'SLOT' in the same day
+	When The user searches 'CONTAINER'
+	And the user reload the page to wait TOS Confirmation
+    Then The Appointment is displayed with 'CONFIRMED' status
+#RESCHEDULE THE PREGATE FOR THE SAME DAY
+ 	Then The user 'EDIT' the visit by 'SLOT' in the same day
 	Then The Ticket number is stored from the Pop-up
-	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' status
-	Then The user filters by Move Status 'CONFIRMED' in advance search
-	Then The user reschedule the visit by 'SLOT' in different day
+	When The user searches 'CONTAINER'
+	And the user reload the page to wait TOS Confirmation
+    Then The Appointment is displayed with 'CONFIRMED' status
+#RESCHEDULE THE PREGATE FOR THE FUTURE DATE
+ 	Then The user reschedule the visit by 'SLOT' in different day
 	Then The Ticket number is stored from the Pop-up
-	Then The user performs a new search to the last visit by 'TICKET'
-	Then The Appointment is displayed with 'CONFIRMED' status
-	Then The user cancels the appointment
-	Then The user filters by Move Status 'CANCELED' in advance search
+	Then The user filters by Move Status 'All' in advance search
+	When The user searches 'CONTAINER'
+	#And the user reload the page to wait TOS Confirmation
+ 	Then The Appointments are displayed with 'RESCHEDULED' and 'CONFIRMED' status
+#CANCEL THE PREGATE 
+    When The user reload the page with defaultview
+    When The user searches 'CONTAINER' 
+    Then The Appointment is displayed with 'CONFIRMED' status
+ 	Then The user cancels the appointment
+	And the user reload the page to wait TOS Confirmation
 	Then The Appointment is displayed with 'CANCELED' status
-	Then The user 'REBOOKGW' the visit by 'SLOT' in the same day
+#REBOOK THE PREGATE 
+ 	Then The user 'REBOOKGW' the visit by 'SLOT' in the same day
 	Then The Ticket number is stored from the Pop-up
-	Then The user performs a new search to the last visit by 'TICKET'
-	Then The user filters by Move Status 'CONFIRMED' in advance search
-	Then The Appointment is displayed with 'CONFIRMED' status
-    Then The user logged out the application
+	Then The user filters by Move Status 'All' in advance search
+	When The user searches 'CONTAINER'
+	And the user reload the page to wait TOS Confirmation
+	Then The Appointments are displayed with 'CONFIRMED' and 'RESCHEDULED' and 'REBOOKED' status
+	Then The Container number is displaying in the Container watchlist
+	#Then The user logged out the application

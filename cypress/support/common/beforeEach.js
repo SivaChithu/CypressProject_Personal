@@ -28,16 +28,16 @@ Before({ tags: '@gwmove' }, () => {
     login.loginGW('User Profile')
     menugw.displayMenu()
     menugw.selectMenuItem('APPOINTMENTS')
-    menugw.selectMenuSubItemAppointments('MOVES VIEW')
-    move.validatePage('MOVES VIEW')
+    menugw.selectMenuSubItemAppointments('MY APPOINTMENTS')
+    move.validatePage('My Appointments')
 })
 
 Before({ tags: '@gwmulti' }, () => {
     login.loginGW('User Profile')
     menugw.displayMenu()
     menugw.selectMenuItem('APPOINTMENTS')
-    menugw.selectMenuSubItemAppointments('ADD APPOINTMENT')
-    move.validatePage('VISITS VIEW')
+    menugw.selectMenuSubItemAppointments('MY APPOINTMENTS')
+    move.validatePage('My Appointments')
 })
 
 Before({ tags: '@addappt' }, () => {

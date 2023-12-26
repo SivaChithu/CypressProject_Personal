@@ -2,7 +2,7 @@
 
 /* eslint-disable cypress/no-unnecessary-waiting */
 
-let titleLb = 'h1.TMIntHeader2 span'
+let titleLb = 'div[class="headertitle ng-star-inserted"]'
 let searchDropdownLb = 'div.grid-headerNew #labelsearch'
 let quickSearchTxb = '#txtfilterSearch'
 let quickSearchBtn = 'button#divSearchButtons'
