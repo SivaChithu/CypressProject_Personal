@@ -2,6 +2,7 @@ let usernameSelector = '#Username'
 let passwordSelector = '#Password'
 let loginButtonSelector = '#btnLogin'
 let titleDefaultPageTxb = '.headertitle.ng-star-inserted'
+let titleDefaultPageTxbeModalTerm = '.app-title.ng-tns-c51-0.ng-star-inserted'
 let logingwBtn = 'a + a.a_login'
 let modulegwLb = '#moduleTitle'
 
@@ -41,9 +42,11 @@ export class Login {
      * @example
      *    Login.navigate()
      */
-
-    navigate() {
+navigate() {
 cy.clearCookies()
+cy.clearAllCookies()
+cy.clearAllLocalStorage()
+//cy.clearAllSessionStorage
 cy.getCookies().should('be.empty')
 cy.clearCookie('token').should('be.null')
 cy.getCookie('token').should('be.null')
@@ -102,6 +105,15 @@ cy.visit(Cypress.env('baseUrl'))
         return this
     }
 
+    loginButtoneModalTerminal(headerText) {
+        cy.get(loginButtonSelector)
+            .click({})
+            .then(() => {
+                cy.get(titleDefaultPageTxbeModalTerm).should('have.text', headerText)
+            })
+        return this
+    }
+
     /**
      * Waits for the page to load after submiting the login
      *
@@ -116,5 +128,11 @@ cy.visit(Cypress.env('baseUrl'))
                 cy.get(modulegwLb).should('have.text', headerText)
             })
         return this
+    }
+    logineModalTerminal(headerText) {
+        this.navigate()
+        this.username(Cypress.env('terminalUsername'))
+        this.password(Cypress.env('terminalUserPassword'))
+        this.loginButtoneModalTerminal(headerText)
     }
 }

@@ -6,7 +6,7 @@ const preprocessor = require('@badeball/cypress-cucumber-preprocessor')
 const browserify = require('@badeball/cypress-cucumber-preprocessor/browserify')
 
 module.exports = defineConfig({
-    video: false,
+    video: true,
     reporter: 'cypress-multi-reporters',
     reporterOptions: {
         reportPageTitle: 'Pregate Test Suite',

@@ -79,6 +79,14 @@ export class Menugw {
         }
         value = values[subItemName]()
 
-        cy.get(subMenuAppointmentsDd).eq(value).click({ force: true })
+      //  cy.get(subMenuAppointmentsDd).eq(value).click({ force: true })
+        cy.get(subMenuAppointmentsDd)
+        .as('menu')
+        .eq(value)
+        .then((obj) => {
+            if (obj.has('[aria-expanded="false"]')) {
+                cy.get('@menu').eq(value).click({ force: true })
+            }
+        })
     }
 }

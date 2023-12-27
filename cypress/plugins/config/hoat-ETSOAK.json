@@ -3,6 +3,8 @@
     "loginUrl": "http://pe1id.uatemodal.com/connect/token",
     "username": "legacyram",
     "password": "pregateQA12#$",
+    "terminalUsername": "Gene57438",
+    "terminalUserPassword": "advent12",
     "token": "",
     "availableStatus": "http://10.20.40.106:80/Imports/Post315Message",
     "booking": "http://10.20.40.106:80/Imports/Post301Message",
@@ -39,5 +41,7 @@
     "bookingsztyp-iso": "40GS",
     "bookingsztyp-cd": "40GS",
     "snapshotOnly": true,
-    "nameOfView": ""
+    "nameOfView": "",
+    "enterYardTemplateNameeModal":"new temp",
+    "enterYardTemplateDescriptioneModal":"I said I am a Yard Template1"
 }

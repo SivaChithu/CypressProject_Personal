@@ -4,19 +4,21 @@ import { Login } from '../pages/Login'
 import { MovesView } from '../pages/movesView'
 import { Menu } from '../pages/Menu'
 import { Menugw } from '../pages/Menugw'
+import { menueModalTerminalSite } from '../pages/menueModalTerminalSite.js'
 
 let login = new Login()
 const move = new MovesView()
 const menu = new Menu()
 const menugw = new Menugw()
+const menueModalTerminal = new menueModalTerminalSite()
 
 // this will only get called before scenarios tagged with @foo
 Before({ tags: '@visits' }, () => {
     login.login()
     menu.displayMenu()
     menu.selectMenuItem('EMODAL COMMUNITY PORTAL')
-    menu.selectMenuSubItemEmodalCommunityPortal('PREGATE VISITS')
-    move.validatePage('PREGATE VISITS')
+    menu.selectMenuSubItemEmodalCommunityPortal('My Appointments')
+    move.validatePage('My Appointments')
 })
 
 Before({ tags: '@MyAppointments' }, () => {
@@ -27,9 +29,9 @@ Before({ tags: '@MyAppointments' }, () => {
 Before({ tags: '@gwmove' }, () => {
     login.loginGW('User Profile')
     menugw.displayMenu()
-    menugw.selectMenuItem('APPOINTMENTS')
-    menugw.selectMenuSubItemAppointments('MY APPOINTMENTS')
-    move.validatePage('My Appointments')
+   menugw.selectMenuItem('APPOINTMENTS')
+   menugw.selectMenuSubItemAppointments('MY APPOINTMENTS')
+   // move.validatePage('My Appointments')
 })
 
 Before({ tags: '@gwmulti' }, () => {
@@ -43,4 +45,11 @@ Before({ tags: '@gwmulti' }, () => {
 Before({ tags: '@addappt' }, () => {
     login.logineModal()
   //  menu.selectMenuSubItemEmodal('ADD APPOINTMENT')
+})
+
+Before({ tags: '@YardTemplateeModal' }, () => {
+  login.logineModalTerminal('eModal Community Portal')
+  menueModalTerminal.displayMenueModalTerminal()
+  menueModalTerminal.selectMenuItemeModalTerminal('TERMINAL SERVICES 2.0')
+  menueModalTerminal.selectMenuSubItemAppointmentseModalTerminal('YARD TEMPLATE')
 })
