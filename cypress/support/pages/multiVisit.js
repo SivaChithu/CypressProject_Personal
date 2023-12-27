@@ -172,7 +172,72 @@ enterBookingNums(typeOfMove, ref) {
             Cypress.env('bookingNumber', bookingNumbers)
             return
         })
-    }}
+    }
+
+    else if(ref === 'GBCDFED'){
+        let bookingNumbers = ''
+        cy.readFile(json_data).then((json) => {
+           
+            for (var j = 0; j < 2; j++) {
+               
+                bookingNumbers =bookingNumbers + json.referenceDropEmptyGBCDF[j] + ','
+                cy.get(refNbrFld + typeOfMove + "']")
+                    .type(json.referenceDropEmptyGBCDF[j])
+                    .type(',')
+            }
+            Cypress.env('bookingNumber', bookingNumbers)
+            return
+        })
+    }
+    else if(ref === 'GBCDFEP'){
+        let bookingNumbers = ''
+        cy.readFile(json_data).then((json) => {
+           
+            for (var j = 0; j < 2; j++) {
+               
+                bookingNumbers =bookingNumbers + json.referencePickEmptyGBCDF[j] + ','
+                cy.get(refNbrFld + typeOfMove + "']")
+                    .type(json.referencePickEmptyGBCDF[j])
+                    .type(',')
+            }
+            Cypress.env('bookingNumber', bookingNumbers)
+            return
+        })
+    }
+
+    else if(ref === 'GBCDFOD'){
+        let bookingNumbers = ''
+        cy.readFile(json_data).then((json) => {
+           
+            for (var j = 0; j < 2; j++) {
+               
+                bookingNumbers =bookingNumbers + json.referenceDropLoadGBCDF[j] + ','
+                cy.get(refNbrFld + typeOfMove + "']")
+                    .type(json.referenceDropLoadGBCDF[j])
+                    .type(',')
+            }
+            Cypress.env('bookingNumber', bookingNumbers)
+            return
+        })
+    }
+
+    else if(ref === 'GBCDFOP'){
+        let bookingNumbers = ''
+        cy.readFile(json_data).then((json) => {
+           
+            for (var j = 0; j < 2; j++) {
+               
+                bookingNumbers =bookingNumbers + json.referencePickLoadGBCDF[j] + ','
+                cy.get(refNbrFld + typeOfMove + "']")
+                    .type(json.referencePickLoadGBCDF[j])
+                    .type(',')
+            }
+            Cypress.env('bookingNumber', bookingNumbers)
+            return
+        })
+    }
+
+}
 
     /**
      * Enter more than 1 random container numbers in multi visit screen
@@ -319,7 +384,23 @@ enterBookingNums(typeOfMove, ref) {
             Cypress.env('container', containerConcatenate)
             return
         })
-    }}
+    }
+    else if(ref === 'GBCDFOP'){
+        let containerConcatenate = ''
+        cy.readFile(json_data).then((json) => {
+            for (var j = 0; j < 2; j++) {
+                containerConcatenate =
+                    containerConcatenate + json.containerPickLoadGBCDF[j] + ','
+                cy.get(cntrNbrFld + typeOfMove + "']")
+                    .type(json.containerPickLoadGBCDF[j])
+                    .type(',')
+            }
+            Cypress.env('container', containerConcatenate)
+            return
+        })
+    }
+
+}
 
     /**
      * Select File
@@ -495,13 +576,17 @@ enterBookingNums(typeOfMove, ref) {
             cy.get('input[title="Shipping Line"]').eq([j]).type(json.shippingLineMDTrpoak[j])
         }})
             }
+
+
             enterIsoMassEditN4(){
                 cy.readFile(json_data).then((json) => {
                     for (var j = 0; j < 2; j++) {
                 cy.get('input[title="ISO Container Type"]').eq([j]).type(json.isoMDTrpoak[j])
             }})
                 }
-                selectSizeTypeMassEditN4(){
+
+
+            selectSizeTypeMassEditN4(){
                     cy.readFile(json_data).then((json) => {
                         for (var j = 0; j < 2; j++) {
                            
@@ -509,15 +594,93 @@ enterBookingNums(typeOfMove, ref) {
                     cy.wait(5000)
                 }})
                     }
-                    selectNewSlotAppointment(){
+
+
+            selectNewSlotAppointment(){
                         cy.readFile(json_data).then(() => {
                             for (var j = 0; j < 2; j++) {
                                
-                                cy.get(newSlotAppointmentSelector).eq([j]).should('be.visible').select(1)
-                        cy.wait(5000)
+                                cy.get(newSlotAppointmentSelector).eq([j]).should('be.visible').select(2)
+                        cy.wait(10000)
                     }})
                         }
 
+               /**
+     * In Mass edit enter different container for each move for GBCDF terminal
+     *
+     * @example
+     *    multiVisit.enterPlateN4()
+     *
+     */
+
+        enterContainerNumMassEditScreenGW(thing) {
+
+            if(thing==='GBCDFED'){
+            cy.readFile(json_data).then((json) => {
+                for (var j = 0; j < 2; j++) {
+            cy.get('input[placeholder="Unit #"]').eq([0]).type(json.containerDropEmptyGBCDF[1])
+            cy.wait(5000)
+            cy.get('input[placeholder="Unit #"]').eq([1]).type(json.containerDropEmptyGBCDF[0])
+        }})
+            return
+        }
+
+      else if(thing==='GBCDFEP'){
+            cy.readFile(json_data).then((json) => {
+                for (var j = 0; j < 2; j++) {
+            cy.get('input[placeholder="Unit #"]').eq(0).type(json.containerDropEmptyGBCDF[1])
+            cy.wait(5000)
+            cy.get('input[placeholder="Unit #"]').eq(1).type(json.containerDropEmptyGBCDF[0])
+          
+        }})
+            return
+        }
+
+        else if(thing==='GBCDFOD'){
+            cy.readFile(json_data).then((json) => {
+                for (var j = 0; j < 1; j++) {
+            cy.get('input[placeholder="Unit #"]').eq(0).type(json.containerDropLoadGBCDF[1])
+            cy.wait(5000)
+            cy.get('input[placeholder="Unit #"]').eq(1).type(json.containerDropLoadGBCDF[0])
+          
+        }})
+            return
+        }
+        else if(thing==='GBCDFOP'){
+            cy.readFile(json_data).then((json) => {
+                for (var j = 0; j < 1; j++) {
+                    cy.get('input[placeholder="Unit #"]').eq(0).type(json.containerPickLoadGBCDF[1])
+                    cy.wait(5000)
+                    cy.get('input[placeholder="Unit #"]').eq(1).type(json.containerPickLoadGBCDF[0])
+          
+        }})
+            return
         }
     
+    
+    }
+
+    selectSizeTypeMassEditGW(){
+        cy.readFile(json_data).then((json) => {
+            for (var j = 0; j < 2; j++) {
+               
+        cy.get('select[title="Equipment Size/Type"]').eq([j]).select(json.sizeType_GBCDF[j])
+        cy.wait(5000)
+    }})
+        }
+
+        enterBookingNumMassEditScreenGW() {
+           
+                cy.readFile(json_data).then((json) => {
+                    for (var j = 0; j < 1; j++) {
+                        cy.get("input[placeholder='Reference #']").eq(1).type(json.referencePickLoadGBCDF[0])
+                        cy.get('body').click()
+                        cy.wait(7000)
+                        cy.get("input[placeholder='Reference #']").eq(0).type(json.referencePickLoadGBCDF[1])
+                        cy.get('body').click()
+            }})
+                return
+            
+}
+}
     

@@ -72,8 +72,20 @@
         "containerPick2": ""
     },
     "dropEmptyMultiVisit": {
+        "references": ["HGSGH541", "UHJH45465"],
+        "containers": ["GSTS7485585", "MCKD6565696"]
+    },
+    "pickEmptyMultiVisit": {
         "references": [""],
         "containers": ["DWFS644", "HUSS545", "JNHDG546"]
+    },
+    "dropExportMultiVisit": {
+        "references": [""],
+        "containers": ["DWFS644", "HUSS545", "JNHDG546"]
+    },
+    "pickLoadMultiVisit": {
+        "references": [""],
+        "containers": ["DWFS644", "HUSS545"]
     },
     "sizeType": "20DV",
     "sealNumber": "TNDH6954",

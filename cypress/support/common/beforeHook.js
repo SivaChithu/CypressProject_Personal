@@ -1,9 +1,9 @@
 /* eslint-disable cypress/no-unnecessary-waiting */
 import { Before } from '@badeball/cypress-cucumber-preprocessor'
-import { Login } from '../pages/Login'
-import { MovesView } from '../pages/movesView'
-import { Menu } from '../pages/Menu'
-import { Menugw } from '../pages/Menugw'
+import { Login } from '../pages/Login.js'
+import { MovesView } from '../pages/movesView.js'
+import { Menu } from '../pages/Menu.js'
+import { Menugw } from '../pages/Menugw.js'
 import { menueModalTerminalSite } from '../pages/menueModalTerminalSite.js'
 
 let login = new Login()
@@ -31,7 +31,7 @@ Before({ tags: '@gwmove' }, () => {
     menugw.displayMenu()
    menugw.selectMenuItem('APPOINTMENTS')
    menugw.selectMenuSubItemAppointments('MY APPOINTMENTS')
-   // move.validatePage('My Appointments')
+   move.validatePage('My Appointments')
 })
 
 Before({ tags: '@gwmulti' }, () => {

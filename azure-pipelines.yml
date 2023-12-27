@@ -37,7 +37,7 @@ steps:
     - script: npm run report:execute-cucumber-formattter
       displayName: 'Execute cucumber formatter'
 
-    - script: npm run cy:run$(instance)-$(terminal) -- --browser firefox --spec "cypress/e2e/$(terminal)/$(apptType)/$(moveType).feature"
+    - script: npm run cy:run$(instance)-$(terminal) -- --browser electron --spec "cypress/e2e/$(terminal)/$(apptType)/$(moveType).feature"
       displayName: 'Test Execution_single moves'
       continueOnError: true
 

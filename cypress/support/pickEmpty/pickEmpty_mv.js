@@ -1,6 +1,6 @@
 import { MultiVisit } from '../pages/multiVisit'
 import { Given } from '@badeball/cypress-cucumber-preprocessor'
-
+/* eslint-disable cypress/no-unnecessary-waiting */
 const multiVisit = new MultiVisit()
 
 //Pick Empty=MP
@@ -45,4 +45,19 @@ Given('The user creates a new Pick Empty Multi Visit for TRPOAK', () => {
     multiVisit.selectSubmit('MP')
     multiVisit.selectSaveAll()
     multiVisit.verifyMassEditMessage()
+})
+
+Given('The user creates a new Pick Empty Multi Visit in GBCDF', () => {
+    multiVisit.clickMultiVisit()
+    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    multiVisit.selectTerminal(Cypress.env('terminal'))
+    multiVisit.selectMove('PICK EMPTY')
+    multiVisit.enterBookingNums('EP','GBCDFEP')
+    multiVisit.submitForm()
+    multiVisit.selectSizeTypeMassEditGW()
+  //  multiVisit.enterContainerNumMassEditScreenGW('GBCDFEP')
+   cy.wait(7000)
+    multiVisit.selectNewSlotAppointment()
+    cy.wait(3000)
+    multiVisit.selectSaveAll()
 })

@@ -11,6 +11,26 @@
     "referenceExportTRPOAK": ["TEST010102", "BOOK4550946"],
     "referenceEmptyTRPOAK": ["TEST010102", "BOOK4550946"],
     "containerEmptyTRPOAK": ["EMOD5554444", "EMOD5556666"],
+
+    "containerImportGBCDF": ["LEPI0900377", "REND6995474"],
+    "referenceExportGBCDF": ["TEST010102", "BOOK4550946"],
+    "referenceEmptyGBCDF": ["TEST010102", "BOOK4550946"],
+
+    "referenceDropEmptyGBCDF": ["CVKKCN546", "JJSJHC552"],
+    "containerDropEmptyGBCDF": ["CVKKCN546", "BCGD5968585"],
+
+    "referencePickEmptyGBCDF": ["RREM1221", "TYFGH895"],
+    "containerPickEmptyGBCDF": ["CVKKCN546", "BCGD5968585"],
+    "sizeTypeEP_GBCDF" :["20DV","20DV"],
+
+    "referenceDropLoadGBCDF": ["SGFDF846", "RFE8465"],
+    "containerDropLoadGBCDF": ["BCGD4747585", "HHYY8484574"],
+    "sizeTypeOD_GBCDF" :["20DV","20DV"],
+
+    "referencePickLoadGBCDF": ["SDSD7845", "FDVSD44"],
+    "containerPickLoadGBCDF": ["HSGS4858585", "NNHH8585655"],
+    "sizeType_GBCDF" :["20DV","20DV"],
+
     "shippingLineMDTrpoak" :["COSU","COSU"],
     "isoMDTrpoak" :["20CH","20CH"],
     "sizeTypeMDTrpoak" :["20CH","20CH"]

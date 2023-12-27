@@ -1,6 +1,6 @@
 import { MultiVisit } from '../pages/multiVisit'
 import { Given } from '@badeball/cypress-cucumber-preprocessor'
-
+/* eslint-disable cypress/no-unnecessary-waiting */
 const multiVisit = new MultiVisit()
 
 //Drop Export=XD
@@ -51,4 +51,19 @@ Given('The user creates a new Drop Export Multi Visit for TRPOAK', () => {
     multiVisit.selectSubmit('XD')
     multiVisit.selectSaveAll()
     multiVisit.verifyMassEditMessage()
+})
+
+Given('The user creates a new Drop Load Multi Visit in GBCDF', () => {
+    multiVisit.clickMultiVisit()
+    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    multiVisit.selectTerminal(Cypress.env('terminal'))
+    multiVisit.selectMove('DROP FULL')
+    multiVisit.enterBookingNums('OD','GBCDFOD')
+    multiVisit.submitForm()
+    multiVisit.enterContainerNumMassEditScreenGW('GBCDFOD')
+  cy.wait(5000)
+    multiVisit.selectSizeTypeMassEditGW()
+    multiVisit.selectNewSlotAppointment()
+    cy.wait(3000)
+    multiVisit.selectSaveAll()
 })

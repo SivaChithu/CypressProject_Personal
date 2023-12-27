@@ -31,15 +31,6 @@ Given('The user creates a new Drop Empty Multi Visit for ETSOAK', () => {
 
 })
 
-Given('The user creates a new Drop Empty Multi Visit in GBCDF', () => {
-    multiVisit.clickMultiVisit()
-    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
-    multiVisit.selectTerminal(Cypress.env('terminal'))
-    multiVisit.selectMove('DROP EMPTY')
-    multiVisit.enterTestData('dropEmptyMultiVisit', 'references')
-    multiVisit.selectMaxNumberItems('dropEmptyMultiVisit')
-    multiVisit.submitForm()
-})
 Given('The user creates a new Drop Empty Multi Visit for PCT', () => {
     multiVisit.clickMultiVisit()
     multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
@@ -73,5 +64,19 @@ Given('The user creates a new Drop Empty Multi Visit for TRPOAK', () => {
     multiVisit.selectSaveAll()
     multiVisit.verifyMassEditMessage()
 
+})
 
+
+Given('The user creates a new Drop Empty Multi Visit in GBCDF', () => {
+    multiVisit.clickMultiVisit()
+    multiVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
+    multiVisit.selectTerminal(Cypress.env('terminal'))
+    multiVisit.selectMove('DROP EMPTY')
+    multiVisit.enterBookingNums('ED','GBCDFED')
+    multiVisit.submitForm()
+  //  multiVisit.enterContainerNumMassEditScreenGW('GBCDFED')
+  cy.wait(7000)
+    multiVisit.selectNewSlotAppointment()
+    cy.wait(3000)
+    multiVisit.selectSaveAll()
 })
