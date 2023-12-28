@@ -8,20 +8,20 @@
     "ticket": "",
     "bookingNumber": "",
     "dropEmpty": {
-        "reference": "HJKDV46125",
-        "container": "NHHS5859685"
+        "reference": "GDBF741",
+        "container": "TESG8585965"
     },
     "dropLoad": {
-        "reference": "FGH954",
-        "container": "BNCC8484574"
+        "reference": "GHKJH741",
+        "container": "GGDD8484575"
     },
     "pickLoad": {
-        "reference": "GYUH8465",
-        "container": "NUUJ8585965"
+        "reference": "GBDFE785",
+        "container": "NNKI5859685"
     },
     "pickEmpty": {
-        "reference": "TYFGH895",
-        "container": "JTTF8484578"
+        "reference": "GFSD741",
+        "container": "HBCB8498586"
     },
     "pickEmptyTwin": {
         "reference1": "",

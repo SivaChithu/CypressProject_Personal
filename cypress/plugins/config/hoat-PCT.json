@@ -10,18 +10,18 @@
     "bookingNumber": "",
     "dropEmpty": {
         "reference": "",
-        "container": ""
+        "container": "BHYY5858596"
     },
     "dropExport": {
-        "reference": "",
-        "container": ""
+        "reference": "EXU13577",
+        "container": "TEST4758856"
     },
     "pickImport": {
         "reference": "",
-        "container": ""
+        "container": "NZUR3545522"
     },
     "pickEmpty": {
-        "reference": "",
+        "reference": "EXU13576",
         "container": ""
     },
     "pickEmptyTwin": {
