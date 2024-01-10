@@ -7,5 +7,5 @@ Scenario: Create a Twin Pick Empty Appointment
     Given The user creates a new Pick Empty Twin Visit for GBCDF
     Then The Ticket number is stored from the Pop-up
 	When The user searches the visit created by 'TICKETS'
-	Then The Appointments are displayed with 'CONFIRMED' and 'CONFIRMED' status
- #   Then The user logged out the application
+	Then The DualAppointments are displayed with 'CONFIRMED' and 'CONFIRMED' status
+    Then The user logged out the application

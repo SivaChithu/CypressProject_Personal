@@ -76,17 +76,20 @@ export class Menugw {
             'ADVANCE APPOINTMENT REQUEST': function () {
                 return (value = 4)
             },
+            'USER PROFILE': function () {
+                return (value = 5)
+            },
         }
         value = values[subItemName]()
 
-      //  cy.get(subMenuAppointmentsDd).eq(value).click({ force: true })
+        //  cy.get(subMenuAppointmentsDd).eq(value).click({ force: true })
         cy.get(subMenuAppointmentsDd)
-        .as('menu')
-        .eq(value)
-        .then((obj) => {
-            if (obj.has('[aria-expanded="false"]')) {
-                cy.get('@menu').eq(value).click({ force: true })
-            }
-        })
+            .as('menu')
+            .eq(value)
+            .then((obj) => {
+                if (obj.has('[aria-expanded="false"]')) {
+                    cy.get('@menu').eq(value).click({ force: true })
+                }
+            })
     }
 }

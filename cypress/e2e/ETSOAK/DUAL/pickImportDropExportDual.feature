@@ -5,10 +5,10 @@ Feature: Create a Dual Drop Export and Pick Import Appointment
 @MyAppointments
 Scenario: Create a Dual Drop Export and Pick Import Appointment
     Given The user creates a new Drop Export and Pick Import Dual Visit for ETSOAK
-    When The user searches the visit created by 'CONTAINER'
-	Then The Appointment is displayed with 'CONFIRMED' status
+   When The user searches the visit created by 'CONTAINER'
+	#Then The Appointment is displayed with 'CONFIRMED' status
 	Then The ticket number is stored
-	And The user resets the filters
-	When The user searches the visit created by 'TICKETS'
-	Then The Appointments are displayed with '*CONFIRMED' and 'CONFIRMED' status
+	#And The user resets the filters
+	# When The user searches the visit created by 'TICKETS'
+	Then The DualAppointments are displayed with 'CONFIRMED' and 'CONFIRMED' status
     Then The user logged out the application

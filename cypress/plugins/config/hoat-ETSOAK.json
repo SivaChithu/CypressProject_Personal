@@ -12,8 +12,8 @@
     "terminal": "ETSOAK",
     "dropDrayContainerNumber": "MMHH0962222",
     "pickDrayContainerNumber": "JJJJ8475623",
-    "pickImportContainerNumber": "GHCQ6674967",
-    "pickImportGroupcodeNumber": "WTGRPCD0101",
+    "pickImportContainerNumber": "EACD8489791",
+    "pickImportGroupcodeNumber": "GRP220525",
     "container": "",
     "ticket": "",
     "line": "COSU",
@@ -26,8 +26,8 @@
     "dropBareChassisNumber": "AAKOFBT",
     "pickEmptyBookingNumber": "TEST230703",
     "dropExportPickImportDual": {
-        "referenceDrop": "MLJK903544",
-        "containerPick": "KVUW5419313"
+        "referenceDrop": "CLAIMMULTI001",
+        "containerPick": "SOMA1221254"
     },
     "Location": "Warehouse 1",
     "sealNumber": "S1",
@@ -42,6 +42,6 @@
     "bookingsztyp-cd": "40GS",
     "snapshotOnly": true,
     "nameOfView": "",
-    "enterYardTemplateNameeModal":"new temp",
-    "enterYardTemplateDescriptioneModal":"I said I am a Yard Template1"
+    "enterYardTemplateNameeModal": "new temp",
+    "enterYardTemplateDescriptioneModal": "I said I am a Yard Template1"
 }

@@ -13,40 +13,24 @@
         "container": "BHYY5858596"
     },
     "dropExport": {
-        "reference": "EXU13577",
+        "reference": "MLRM185177",
         "container": "TEST4758856"
     },
     "pickImport": {
         "reference": "",
-        "container": "NZUR3545522"
+        "container": "WCGN5417859"
     },
     "pickEmpty": {
-        "reference": "EXU13576",
+        "reference": "MLRM185176",
         "container": ""
     },
-    "pickEmptyTwin": {
-        "reference1": "",
-        "container1": "",
-        "reference2": "",
-        "container2": ""
-    },
     "pickImportTwin": {
-        "reference1": "",
-        "container1": "",
-        "reference2": "",
-        "container2": ""
+        "container1": "PCTT0102000",
+        "container2": "PCTT0201000"
     },
-    "dropEmptyTwin": {
-        "reference1": "",
-        "container1": "",
-        "reference2": "",
-        "container2": ""
-    },
-    "dropExportTwin": {
-        "reference1": "",
-        "container1": "",
-        "reference2": "",
-        "container2": ""
+    "dropExportPickImportDual": {
+        "referenceDrop": "MLRM185174",
+        "containerPick": "JPDT4573287"
     },
     "sizeType": "20DV",
     "sealNumber": "TNDH6954",

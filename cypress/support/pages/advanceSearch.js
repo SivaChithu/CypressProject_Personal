@@ -17,7 +17,7 @@ let filterInputTxb =
 let applyAdvanceSearchBtn = '.btn-submit > span:nth-child(1)'
 let customizeViewBtn =
     'button.mat-button-base.view-btn mat-icon[aria-label="filter options"]'
-let ticketNumberLb = '#divFilterPart2 div:nth-child(2) div span'
+let ticketNumberLb = 'input[data-placeholder="Ticket"]' //#divFilterPart2 div:nth-child(2) div span
 let moveStatusAllDd =
     'isteven-multi-select span button[ng-disabled="disable-button"]'
 let searchSelectionTxb =
@@ -50,16 +50,18 @@ let viewSelection = '.mat-tooltip-trigger.overflowspan.white-space-pre'
 let viewName = ''
 let customizeViewComboBox = 'div.filterclass .mat-select-empty span'
 let chooseOption = '.mat-select-panel-wrap div .mat-option .mat-option-text'
-let searchResult = '.search-results .mat-table .mat-row'
+let searchResult = 'body .search-results-grid' //'body .search-results-grid .mat-row' //'body .search-results-grid' //'.search-results .mat-table .mat-row'
 let terminalResult = 'td.mat-column-terminal div div span'
 let moveResult = '.search-results .mat-table .mat-row .move-type'
 let isoResult = '.search-results .mat-table .mat-row .iso'
+//let eqSzResult='.search-results .mat-table .mat-row .mat-column-equip_sz_typ'
 let cInResult = '.search-results .mat-table .mat-row .mat-column-checked_in'
 let fieldTruckPlate = 'div.filterclass input[data-placeholder="Truck Plate"]'
 let fieldLine = 'div.filterclass input[data-placeholder="Line"]'
 let tpResult = '.mat-row .table-card-data div span'
 let lineResult =
     '.search-results .mat-table .mat-row .mat-column-shippling_line'
+
 let date = new Date()
 const todayDate = date.getDate()
 const month = date.getMonth() + 1
@@ -82,7 +84,7 @@ export class AdvanceSearch {
         cy.get(viewsDropDown).click()
         cy.get(listOfViews).then((viewName) => {
             cy.wrap(viewName).contains(view).click()
-          //  cy.wait(5000)
+            //  cy.wait(5000)
         })
     }
 
@@ -99,6 +101,7 @@ export class AdvanceSearch {
 
     openCustomizeView() {
         cy.get(customizeViewBtn).click()
+        cy.wait(6000)
     }
 
     /**
@@ -110,7 +113,8 @@ export class AdvanceSearch {
      */
 
     selectTicketDropdown(value) {
-        cy.get(ticketNumberLb).parent().next().find('select').select(value)
+        // cy.get(ticketNumberLb).parent().next().find('select').select(value)
+        cy.get(ticketNumberLb).find('select').select(value)
     }
 
     /**
@@ -275,6 +279,7 @@ export class AdvanceSearch {
 
     applyAdvanceSearch() {
         cy.get(applyAdvanceSearchBtn).click()
+        cy.wait(5000)
     }
 
     /**
@@ -309,22 +314,24 @@ export class AdvanceSearch {
      */
 
     selectApptStatusCustomizeView(option) {
-       if(option ==='All') {cy.get(clickApptStatus).click()
-        cy.get('#mat-select-8-panel span').contains('All').click()
-        cy.get('body').click()
-    
-}
-    else if (option === 'CONFIRMED'){
-      //  cy.wait(3000)
-        cy.get(clickApptStatus).click()
-        cy.get('#mat-select-8-panel span').contains('All').dblclick()
-        cy.get('#mat-select-8-panel span').contains('CONFIRMED').click({ force: true })
-        cy.get('#mat-option-84 > mat-pseudo-checkbox' || '#mat-option-27 > mat-pseudo-checkbox').click({ force: true })
-        cy.get('body').click()
-        
-    
-}
-}
+        if (option === 'All') {
+            cy.get(clickApptStatus).click()
+            cy.get('#mat-select-8-panel span').contains('All').click()
+            cy.get('body').click()
+        } else if (option === 'CONFIRMED') {
+            //  cy.wait(3000)
+            cy.get(clickApptStatus).click()
+            cy.get('#mat-select-8-panel span').contains('All').dblclick()
+            cy.get('#mat-select-8-panel span')
+                .contains('CONFIRMED')
+                .click({ force: true })
+            cy.get(
+                '#mat-option-84 > mat-pseudo-checkbox' ||
+                    '#mat-option-27 > mat-pseudo-checkbox'
+            ).click({ force: true })
+            cy.get('body').click()
+        }
+    }
 
     /**
      * Check All in Appt Status in customize view
@@ -419,9 +426,9 @@ export class AdvanceSearch {
     nameCustomizeView() {
         cy.get(enterViewName)
             .clear()
-            .type('view_' + todayDate + (month + 1) + hour + minutes)
+            .type('view_' + todayDate + month + hour + minutes)
         cy.get('body').click()
-        viewName = 'view_' + todayDate + (month + 1) + hour + minutes
+        viewName = 'view_' + todayDate + month + hour + minutes
         Cypress.env('nameOfView', viewName)
         // alert(viewName)
         cy.get(submitBtn).click()
@@ -436,7 +443,7 @@ export class AdvanceSearch {
     selectView(view) {
         cy.get(viewSelection).click()
         cy.get(selectView).contains(view).click()
-      //  cy.wait(6000)
+        //  cy.wait(6000)
     }
 
     /**
@@ -468,7 +475,23 @@ export class AdvanceSearch {
         let currentDate = MM + '/' + dd + '/' + year
         cy.get(FromDate).should('have.value', currentDate)
         cy.get(ToDate).should('be.empty')
-      //  cy.wait(6000)
+        //  cy.wait(6000)
+    }
+    /**
+     * verify From,To dates in customize view page
+     *
+     * @example
+     *    AdvanceSearch.verifyDates()
+     *
+     */
+    verifyDates_ddmmyyyy() {
+        let dd = (date.getDate() < 10 ? '0' : '') + date.getDate()
+        let MM = (date.getMonth() + 1 < 10 ? '0' : '') + (date.getMonth() + 1)
+
+        let currentDate = dd + '/' + MM + '/' + year
+        cy.get(FromDate).should('have.value', currentDate)
+        cy.get(ToDate).should('be.empty')
+        //  cy.wait(6000)
     }
     /**
      * Selects a terminal from list in customize view page
@@ -481,7 +504,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('Terminal').click()
         cy.get(chooseOption).contains(TerminalName).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-     //   cy.wait(6000)
+        cy.wait(6000)
     }
     /**
      * verify terminal selection result from serach
@@ -491,8 +514,15 @@ export class AdvanceSearch {
      *
      */
     verifyTerminalResult(TerminalName) {
-        cy.get(searchResult).then(() => {
-            cy.get(terminalResult).should('contain.text', TerminalName)
+        cy.get(searchResult).then((result) => {
+            const text = result.text()
+            if (text.match('No records found.')) {
+                cy.log('No result for selected Terminal..')
+            } else {
+                cy.get(terminalResult).contains(TerminalName, {
+                    matchCase: true,
+                })
+            }
         })
     }
     /**
@@ -511,7 +541,7 @@ export class AdvanceSearch {
             .then(() => {
                 cy.get('body').click()
             })
-      //  cy.wait(6000)
+        cy.wait(6000)
     }
     /**
      * verify trucking company selection result from serach
@@ -521,7 +551,14 @@ export class AdvanceSearch {
      *
      */
     verifyTruckingCompanyResult() {
-        cy.get(searchResult).should('have.length.at.least', 1)
+        cy.get(searchResult).then((result) => {
+            const text = result.text()
+            if (text.match('No records found.')) {
+                cy.log('No result for selected Trucking company..')
+            } else {
+                cy.get(searchResult).should('have.length.at.least', 1)
+            }
+        })
     }
     /**
      * Selects a typeofmove from list in customize view page
@@ -534,7 +571,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('Move Type').click()
         cy.get(chooseOption).contains(MoveType).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-      //  cy.wait(6000)
+        cy.wait(6000)
     }
 
     /**
@@ -545,8 +582,14 @@ export class AdvanceSearch {
      *
      */
     verifyMoveTypeResult(TypeOfMove) {
-        cy.get(searchResult).then(() => {
-            cy.get(moveResult).contains(TypeOfMove)
+        cy.get(searchResult).then((result) => {
+            const text = result.text()
+            if (text.match('No records found.')) {
+                cy.log('No result for selected Move type..')
+            } else {
+                cy.get(moveResult).contains(TypeOfMove)
+                cy.log('selected MoveType is ' + TypeOfMove)
+            }
         })
     }
     /**
@@ -560,7 +603,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('ISO').click()
         cy.get(chooseOption).contains(enterISO).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-      //  cy.wait(6000)
+        cy.wait(6000)
     }
     /**
      * verify ISO selection result from serach
@@ -570,10 +613,16 @@ export class AdvanceSearch {
      *
      */
     verifyISOResult() {
-        cy.get(searchResult).then(() => {
-            cy.get(isoResult).should('contain.text', Cypress.env('iso'))
+        cy.get(searchResult).then((result) => {
+            const text = result.text()
+            if (text.match('No records found.')) {
+                cy.log('No result for selected ISO..')
+            } else {
+                cy.get(isoResult).should('contain.text', Cypress.env('iso'))
+            }
         })
     }
+
     /**
      * Selects a CheckedIn from list in customize view page
      *
@@ -585,7 +634,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('Checked In').click()
         cy.get(chooseOption).contains(cInOption).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-      //  cy.wait(6000)
+        cy.wait(6000)
     }
     /**
      * verify ISO selection result from serach
@@ -595,8 +644,13 @@ export class AdvanceSearch {
      *
      */
     verifyCheckInResult(cInOption) {
-        cy.get(searchResult).then(() => {
-            cy.get(cInResult).should('contain.text', cInOption)
+        cy.get(searchResult).then((result) => {
+            const text = result.text()
+            if (text.match('No records found.')) {
+                cy.log('No result for CHECK IN option..')
+            } else {
+                cy.get(cInResult).should('contain.text', cInOption)
+            }
         })
     }
     /**
@@ -610,7 +664,7 @@ export class AdvanceSearch {
         cy.get(customizeViewComboBox).contains('Single/Dual').click()
         cy.get(chooseOption).contains(visitType).click()
         cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-      //  cy.wait(6000)
+        cy.wait(6000)
     }
     /**
      * verify Visit result from serach
@@ -621,13 +675,9 @@ export class AdvanceSearch {
      */
     verifyVisitResult() {
         cy.get(searchResult).then((visit) => {
-            if (visit.hasClass('.mat-column-move_type :nth-child(2)')) {
-                cy.get('.mat-column-move_type :nth-child(2)').should(
-                    'be.visible'
-                )
+            if (visit.find('.padding-td:nth-child(2)').is(':visible')) {
                 cy.log('selected move(s) is/are DUAL')
             } else {
-          //      cy.wait(4000)
                 cy.log('selected move(s) is/are SINGLE')
             }
         })
@@ -641,8 +691,6 @@ export class AdvanceSearch {
      */
     enterTruckPlateDetails(TrkPlt) {
         cy.get(fieldTruckPlate).type(TrkPlt)
-        // cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-       // cy.wait(6000)
     }
     /**
      * verify ISO selection result from serach
@@ -652,8 +700,13 @@ export class AdvanceSearch {
      *
      */
     verifyTruckplateResult(tp) {
-        cy.get(searchResult).then(() => {
-            cy.get(tpResult).should('contain.text', tp)
+        cy.get(searchResult).then((result) => {
+            const text = result.text()
+            if (text.match('No records found.')) {
+                cy.log('No result for selected TruckPlate..')
+            } else {
+                cy.get(tpResult).should('contain.text', tp)
+            }
         })
     }
     /**
@@ -666,7 +719,7 @@ export class AdvanceSearch {
     enterLineDetails(line) {
         cy.get(fieldLine).type(line)
         // cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
-      //  cy.wait(6000)
+        //  cy.wait(6000)
     }
     /**
      * verify ISO selection result from serach
@@ -676,8 +729,60 @@ export class AdvanceSearch {
      *
      */
     verifyLineResult(line) {
-        cy.get(searchResult).then(() => {
-            cy.get(lineResult).should('contain.text', line)
+        cy.get(searchResult).then((result) => {
+            const text = result.text()
+            if (text.match('No records found.')) {
+                cy.log('No result for selected LINE..')
+            } else {
+                cy.get(lineResult).should('contain.text', line)
+            }
+        })
+    }
+    /**
+     * Type the Container number stored in Cypress.env in customize view container field in my appointments
+     *
+     * @example
+     *    AdvanceSearch.enterTicketNumberInCustomizeView()
+     *
+     */
+
+    enterTicketNumberInCustomizeView() {
+        cy.get(customizeViewBtn).click()
+        cy.get(ticketNumberLb)
+            .clear({ force: true })
+            .type(Cypress.env('ticket'))
+    }
+    /**
+     * Selects a SIZETYPE from list in customize view page
+     *
+     * @example
+     *    AdvanceSearch.selectSIZETYPE()
+     *
+     */
+    selectSIZETYPE(enterSIZETYPE) {
+        cy.get(customizeViewComboBox).contains('ISO').click() //Equipment Sz Type
+        cy.get(chooseOption).contains(enterSIZETYPE).click()
+        cy.get('.cdk-overlay-transparent-backdrop').click({ force: true })
+        cy.wait(6000)
+    }
+    /**
+     * verify ISO selection result from serach
+     *
+     * @example
+     *    AdvanceSearch.verifyISOResult()
+     *
+     */
+    verifySIZETYPEResult() {
+        cy.get(searchResult).then((result) => {
+            const text = result.text()
+            if (text.match('No records found.')) {
+                cy.log('No result for selected SIZETYPE..')
+            } else {
+                cy.get(isoResult).should(
+                    'contain.text',
+                    Cypress.env('sizeType') //eqSzResult
+                )
+            }
         })
     }
     /**

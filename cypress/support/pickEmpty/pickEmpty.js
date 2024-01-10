@@ -8,14 +8,14 @@ Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
     let bookingNumber = Cypress.env('pickEmptyBookingNumber')
     Cypress.env('bookingNumber', bookingNumber)
     addVisit.clickAddVisit()
- //   cy.wait(3000)
+    //   cy.wait(3000)
     addVisit.selectTruckingCompany(Cypress.env('truckingCompany'))
     addVisit.selectTerminal(Cypress.env('terminal'))
- //   cy.wait(3000)
+    //   cy.wait(3000)
     addVisit.selectMovetype('Pick Empty')
- //   cy.wait(3000)
+    //   cy.wait(3000)
     addVisit.enterReference()
- //   cy.wait(3000)
+    //   cy.wait(3000)
     addVisit.DatePickerCurrentDay()
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
@@ -83,11 +83,13 @@ Given('The user creates a new Pick Empty Twin Visit for GBCDF', () => {
     cy.wait(5000)
     addVisit.enterContainerGW(container2)
     cy.wait(5000)
+    addVisit.enterTruckPlate()
+    addVisit.selectSlotAppointment(1)
+    cy.wait(8000)
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
 
-/* 
 Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
     let bookingNumber = Cypress.env('pickEmptyBookingNumber')
     Cypress.env('bookingNumber', bookingNumber)
@@ -104,4 +106,3 @@ Given('The user creates a new Pick Empty Visit for ETSOAK', () => {
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
- */

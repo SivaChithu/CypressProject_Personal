@@ -2,7 +2,7 @@
 import { Login } from '../pages/Login'
 import { Menu } from '../pages/Menu'
 import { CommonFunctions } from '../common/common-functions'
-import { Given, When, Then} from '@badeball/cypress-cucumber-preprocessor'
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
 import { AdvanceSearch } from '../pages/advanceSearch'
 import { MovesView } from '../pages/movesView'
 import { Action } from '../pages/action'
@@ -34,23 +34,25 @@ Given('that the user logged in the application', () => {
 })
 
 When('The user searches the visit created by {string}', (option) => {
-      if (option === 'CONTAINER') {
+    if (option === 'CONTAINER') {
         // advanceSearch.selectContainerDropdown('Equal')
         advanceSearch.openCustomizeView()
-      //  advanceSearch.selectApptStatusCustomizeView('CONFIRMED')
+        //  advanceSearch.selectApptStatusCustomizeView('CONFIRMED')
         advanceSearch.enterContainerNumberInCustomizeView()
         advanceSearch.applyAdvanceSearch()
         move.validateContainerNumber()
     } else if (option === 'TICKET') {
-        advanceSearch.selectTicketDropdown('Equal')
-        advanceSearch.enterTicketNumber()
-        advanceSearch.submitAdvanceSearch()
+        advanceSearch.enterTicketNumberInCustomizeView()
+        //advanceSearch.selectTicketDropdown('Equal')
+        // advanceSearch.enterTicketNumber()
+        advanceSearch.applyAdvanceSearch()
         move.validateTicketNumber()
     } else if (option == 'TICKETS') {
-        advanceSearch.selectTicketDropdown('Equal')
-        advanceSearch.enterTicketNumber()
-        advanceSearch.submitAdvanceSearch()
-        move.validateTicketNumbers()
+        advanceSearch.enterTicketNumberInCustomizeView()
+        //advanceSearch.selectTicketDropdown('Equal')
+        //advanceSearch.enterTicketNumber()
+        advanceSearch.applyAdvanceSearch()
+        move.validateTicketNumber()
     } else if (option === 'BOOKING') {
         advanceSearch.openCustomizeView()
         advanceSearch.enterReferenceNumberInCustomizeView()
@@ -99,7 +101,7 @@ Then(
 )
 When('The user searches {string}', (option) => {
     // advanceSearch.submitQuickSearch()
-  //  cy.wait(5000)
+    //  cy.wait(5000)
     if (option === 'CONTAINER') {
         advanceSearch.submitQuickSearch(Cypress.env('container'))
         move.validateContainerNumber()
@@ -122,7 +124,7 @@ Then('The user resets the filters', () => {
 })
 
 Then('The Appointment is displayed with {string} status', (status) => {
-  //  cy.wait(2000)
+    //  cy.wait(2000)
     move.validateStatus(status)
 })
 
@@ -134,15 +136,22 @@ Then(
 )
 
 Then('the user reload the page to wait TOS Confirmation', () => {
-  //  cy.wait(12000)
+    //  cy.wait(12000)
     move.waitVBSStatus()
     cy.wait(5000)
 })
-
+Then(
+    'The DualAppointments are displayed with {string} and {string} status',
+    (statusVBS1, statusVBS2) => {
+        cy.wait(8000)
+        move.validateDualStatus(statusVBS1, statusVBS2)
+        move.storeTicketNumber()
+    }
+)
 Then(
     'The Appointments are displayed with {string} and {string} status',
     (statusVBS, statusTOS) => {
-     //   cy.wait(2000)
+        //   cy.wait(2000)
         move.validateTwoStatus(statusVBS, statusTOS)
         move.storeTicketNumber()
     }
@@ -150,7 +159,7 @@ Then(
 Then(
     'The Appointments are displayed with {string} and {string} and {string} status',
     (statusVBS1, statusVBS2, statusTOS) => {
-      //  cy.wait(2000)
+        //  cy.wait(2000)
         move.validateTwoStatus_RB(statusVBS1, statusVBS2, statusTOS)
         move.storeTicketNumber()
     }
@@ -179,7 +188,7 @@ Then(
                 addVisit.selectNewSlotAppointment(1)
             } else if (editType === 'REBOOKGW') {
                 addVisit.selectNewSlotAppointmentGW(1)
-              //  cy.wait(5000)
+                //  cy.wait(5000)
             } else {
                 addVisit.changeSlotAppointmentSameDay()
             }
@@ -197,7 +206,7 @@ Then(
         //  advanceSearch.openAdvanceSearch()
         //   advanceSearch.clearAdvanceSearch()
         advanceSearch.openCustomizeView()
-      //  cy.wait(5000)
+        //  cy.wait(5000)
         if (option === 'TICKET') {
             advanceSearch.enterContainerNumber()
             advanceSearch.applyAdvanceSearch()
@@ -235,11 +244,11 @@ Then('The user logged out the application', () => {
 
 Then('The Ticket number is stored from the Pop-up', () => {
     addVisit.storeTicketFromPopUpGW()
-   // cy.wait(5000)
+    // cy.wait(5000)
 })
 
 Then('The user reload the page to wait for ASB Confirmation', () => {
-  //  cy.wait(3000)
+    //  cy.wait(3000)
     move.waitASBStatus()
 })
 
@@ -271,14 +280,14 @@ Then('The GroupCode number is displaying in the GroupCode watchlist', () => {
 })
 
 Then('the user log out from the Container watchlist', () => {
-  //  cy.wait(5000)
+    //  cy.wait(5000)
     logout.logoutFromContainersWatchlist()
 })
 
 Then('The user goes to the Pregate Moves screen', () => {
     menu.displayMenuPregateMoves()
     menu.selectMenuSubItemEmodal('PREGATE MOVES')
-  //  cy.wait(5000)
+    //  cy.wait(5000)
 })
 
 When(
@@ -286,7 +295,7 @@ When(
     (option) => {
         advanceSearch.displayToolBoxSearch()
         advanceSearch.openAdvanceSearch()
-    //    cy.wait(5000)
+        //    cy.wait(5000)
         if (option === 'CONTAINERS') {
             advanceSearch.enterContainerNumber()
             advanceSearch.selectContainerDropdown('In')
@@ -295,7 +304,7 @@ When(
             advanceSearch.enterBookingNumber()
         }
         advanceSearch.submitAdvanceSearch()
-      //  cy.wait(5000)
+        //  cy.wait(5000)
     }
 )
 When('The user sorts the appointment', () => {
@@ -318,19 +327,22 @@ Then('User Delete the created customview', () => {
     advanceSearch.deleteCustomizeView()
 })
 When('User selects DefaultView', () => {
-    advanceSearch.selectView('Default View')
+    advanceSearch.selectView('Default View', { force: true })
     advanceSearch.openCustomizeView()
 })
 Then('User verify From and To dates', () => {
     advanceSearch.verifyDates()
 })
+Then('User verify From and To dates_GW', () => {
+    advanceSearch.verifyDates_ddmmyyyy()
+})
 Then('User Searches data by selecting a Terminal', () => {
-    advanceSearch.selectTerminal('ETSOAK')
+    advanceSearch.selectTerminal('GBCDF')
     advanceSearch.applyAdvanceSearch()
-    advanceSearch.verifyTerminalResult('ETSOAK')
- //   cy.wait(8000)
+    advanceSearch.verifyTerminalResult('GBCDF')
+    cy.wait(8000)
     cy.reload()
-  //  cy.wait(10000)
+    cy.wait(10000)
 })
 Then('User Searches data by selecting a TruckingCompany', () => {
     advanceSearch.openCustomizeView()
@@ -346,55 +358,65 @@ Then('User Searches data by selecting a MoveType', () => {
     advanceSearch.selectMoveType('DROP EMPTY')
     advanceSearch.applyAdvanceSearch()
     advanceSearch.verifyMoveTypeResult('DROP EMPTY')
- //   cy.wait(8000)
+    cy.wait(8000)
     cy.reload()
-  //  cy.wait(10000)
+    cy.wait(10000)
 })
 Then('User Searches data by selecting a ISO', () => {
     advanceSearch.openCustomizeView()
     advanceSearch.selectISO(Cypress.env('iso'))
     advanceSearch.applyAdvanceSearch()
     advanceSearch.verifyISOResult(Cypress.env('iso'))
-  //  cy.wait(8000)
+    cy.wait(8000)
     cy.reload()
-   // cy.wait(10000)
+    cy.wait(10000)
 })
 Then('User Searches data by selecting a CheckedIn', () => {
     advanceSearch.openCustomizeView()
-    advanceSearch.selectCheckIn('NO')
+    advanceSearch.selectCheckIn('YES')
     advanceSearch.applyAdvanceSearch()
-    advanceSearch.verifyCheckInResult('NO')
- //   cy.wait(8000)
+    advanceSearch.verifyCheckInResult('YES')
+    cy.wait(8000)
     cy.reload()
-   // cy.wait(10000)
+    cy.wait(10000)
 })
 Then('User Searches data by selecting a SingleOrDual', () => {
     advanceSearch.openCustomizeView()
-    advanceSearch.selectVisitType('DUAL')
+    advanceSearch.selectVisitType('SINGLE')
     advanceSearch.applyAdvanceSearch()
     advanceSearch.verifyVisitResult()
- //   cy.wait(8000)
+    cy.wait(8000)
     cy.reload()
- //   cy.wait(10000)
+    cy.wait(10000)
 })
 Then('User Searches data by entering a TruckPlate', () => {
     advanceSearch.openCustomizeView()
     advanceSearch.enterTruckPlateDetails(Cypress.env('plate'))
     advanceSearch.applyAdvanceSearch()
     advanceSearch.verifyTruckplateResult(Cypress.env('plate'))
- //   cy.wait(8000)
+    cy.wait(8000)
     cy.reload()
- //   cy.wait(10000)
+    cy.wait(10000)
 })
 Then('User Searches data by entering a Line', () => {
     advanceSearch.openCustomizeView()
     advanceSearch.enterLineDetails(Cypress.env('line'))
     advanceSearch.applyAdvanceSearch()
     advanceSearch.verifyLineResult(Cypress.env('line'))
- //   cy.wait(8000)
+    cy.wait(8000)
     cy.reload()
- //   cy.wait(10000)
+    cy.wait(10000)
 })
+Then('User Searches data by selecting a SIZETYPE', () => {
+    advanceSearch.openCustomizeView()
+    advanceSearch.selectSIZETYPE(Cypress.env('sizeType'))
+    advanceSearch.applyAdvanceSearch()
+    advanceSearch.verifySIZETYPEResult(Cypress.env('sizeType'))
+    cy.wait(8000)
+    cy.reload()
+    cy.wait(10000)
+})
+
 // /*temporary solution*/
 // Then('The user searches the cancelled visit {string}', (option) => {
 //     advanceSearch.openCustomizeView()
@@ -432,11 +454,11 @@ When(
     'The user searches the visit created by {string} in customize view for trpoak',
     (option) => {
         advanceSearch.openCustomizeView()
- //       cy.wait(5000)
+        //       cy.wait(5000)
 
         if (option === 'CONTAINER') {
             // advanceSearch.selectContainerDropdown('Equal')
-  //          cy.wait(5000)
+            //          cy.wait(5000)
             advanceSearch.selectApptStatusCustomizeView('CONFIRMED')
             advanceSearch.enterContainerNumberInCustomizeView()
             advanceSearch.applyAdvanceSearch()
@@ -450,11 +472,10 @@ When(
     }
 )
 
-Then ('The user filters by Move Status {string} in advance search',(option)=>{
- //   cy.wait(3000)
-   advanceSearch.openCustomizeView()
+Then('The user filters by Move Status {string} in advance search', (option) => {
+    //   cy.wait(3000)
+    advanceSearch.openCustomizeView()
     advanceSearch.selectApptStatusCustomizeView(option)
-  //  advanceSearch.enterContainerNumberInCustomizeView()
+    //  advanceSearch.enterContainerNumberInCustomizeView()
     advanceSearch.applyAdvanceSearch()
-
 })

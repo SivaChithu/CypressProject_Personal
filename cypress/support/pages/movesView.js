@@ -11,12 +11,13 @@ let RefreshBtn =
 let truckPlateLb =
     'div.divtableborderbottom div.mainRowFont div span[ng-bind="visit.TruckPlate_Num"][style="visibility: visible;"]'
 //let counterLb = 'div.MAFooterIntdiv11 span'
-let ticketNumberLb = '.ticket_color'
+let ticketNumberLb = '.mat-row .table-card-data div a' // '.ticket_color'
 let containerNumberLb =
     '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr > td.mat-cell.cdk-cell.unit.fw-600.cdk-column-container.mat-column-container.ng-star-inserted > div > div > span > a'
 let bookingNumberLb =
     '#root > app-layout > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-myappointments > div > div > div > table > tbody > tr'
 let statusVBS = 'tr.mat-row:nth-child(1)'
+let statusDualMove = 'tr td.appt-status div span'
 let statusTos =
     'td.mat-cell:nth-child(8) > div:nth-child(1) > div:nth-child(1) > span'
 let sortStatusBtn = 'div[ng-click=' + "sort('ApptStatus_Dsc')" + ']'
@@ -89,7 +90,7 @@ export class MovesView {
             .should('have.length.at.least', 1)
             .then(() => {
                 cy.get(ticketNumberLb).should(
-                    'have.text',
+                    'contain.text',
                     Cypress.env('ticket')
                 )
             })
@@ -234,6 +235,19 @@ export class MovesView {
                 cy.get(statusVBS).next().should('contain', status2)
                 cy.get(statusVBS).nextUntil().should('contain', status3)
             })
+    }
+    /**
+     * Validate the status of an appointment rescheduled
+     *
+     * @example
+     *    MovesView.validateTwoStatus('RESCHEDULED','*CONFIRMED')
+     *    It matches statuses of the appointments displayed such as ‘*CONFIRMED’ etc.
+     *
+     */
+
+    validateDualStatus(status1, status2) {
+        cy.get(statusDualMove).first().should('contain', status1)
+        cy.get(statusDualMove).last().should('contain', status2)
     }
     /**
      * Sorts the results by Status

@@ -6,6 +6,7 @@ let menuSubMyAppointmentsDd = 'mat-tree-node.nav-list-item'
 let menuVisitsBtn = '#btnMenuToggle'
 let menuVisitsDd = 'h3.menu-header-item'
 let menuSubVisitsDd = 'div.menu-div-item[aria-hidden="false"] ul li a'
+let menuBtn = '.menu-icon' //from user profile
 
 export class Menu {
     /**
@@ -31,7 +32,17 @@ export class Menu {
     displayMenuPregateMoves() {
         cy.get(menuVisitsBtn).click()
     }
+    /**
+     * Open the hamburguer menu
+     *
+     * @example
+     *    Menu.displayMenufrmUsrPrfl()
+     *
+     */
 
+    displayMenufrmUsrPrfl() {
+        cy.get(menuBtn).click()
+    }
     /**
      * Select one item in the hamburguer menu
      *
@@ -63,7 +74,7 @@ export class Menu {
             .eq(value)
             .then((obj) => {
                 if (obj.has('[aria-expanded="false"]')) {
-                    cy.get('@menu').eq(value).click()
+                    cy.get('@menu').eq(value).click({ force: true })
                 }
             })
     }
@@ -99,6 +110,9 @@ export class Menu {
             },
             'PREGATE VISITS': function () {
                 return (value = 12)
+            },
+            'USER PROFILE': function () {
+                return (value = 5)
             },
         }
         value = values[subItemName]()
@@ -139,6 +153,9 @@ export class Menu {
             },
             'PREGATE VISITS': function () {
                 return (value = 12)
+            },
+            'USER PROFILE': function () {
+                return (value = 5)
             },
         }
         value = values[subItemName]()

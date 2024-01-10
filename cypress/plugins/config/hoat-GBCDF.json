@@ -8,20 +8,20 @@
     "ticket": "",
     "bookingNumber": "",
     "dropEmpty": {
-        "reference": "GDBF741",
-        "container": "TESG8585965"
+        "reference": "NKK65456",
+        "container": "YDVC5859685"
     },
     "dropLoad": {
-        "reference": "GHKJH741",
-        "container": "GGDD8484575"
+        "reference": "",
+        "container": ""
     },
     "pickLoad": {
-        "reference": "GBDFE785",
-        "container": "NNKI5859685"
+        "reference": "",
+        "container": ""
     },
     "pickEmpty": {
-        "reference": "GFSD741",
-        "container": "HBCB8498586"
+        "reference": "",
+        "container": ""
     },
     "pickEmptyTwin": {
         "reference1": "",
@@ -42,10 +42,10 @@
         "container2": ""
     },
     "dropLoadTwin": {
-        "reference1": "",
-        "container1": "",
-        "reference2": "",
-        "container2": ""
+        "reference1": "ACCP1204522",
+        "container1": "ACCP1204522",
+        "reference2": "NBCH465",
+        "container2": "TEST8585985"
     },
     "dropLoadPickEmptyDual": {
         "referenceDrop1": "",
@@ -54,10 +54,10 @@
         "containerPick2": ""
     },
     "dropEmptyPickLoadDual": {
-        "referenceDrop1": "",
-        "containerDrop1": "",
-        "referencePick2": "",
-        "containerPick2": ""
+        "referenceDrop1": "DPMT0103",
+        "containerDrop1": "DPMT0103000",
+        "referencePick2": "PKLD0301",
+        "containerPick2": "PKLD0301000"
     },
     "dropLoadPickLoadDual": {
         "referenceDrop1": "",

@@ -90,16 +90,20 @@ Given('The user creates a new Drop Load Twin Visit for GBCDF', () => {
     addVisit.enterContainerGW(container2)
     cy.wait(5000)
     addVisit.enterSealNumber(Cypress.env('sealNumber'))
+    cy.wait(5000)
     addVisit.enterWeightGW(Cypress.env('weight'))
     cy.wait(5000)
+    addVisit.enterTruckPlate()
+    addVisit.selectSlotAppointment(1)
+    cy.wait(8000)
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
 
 Given('The user creates a new Drop Export Visit for PCT', () => {
-    let dropExport = Cypress.env('dropExport')
-    let booking = dropExport.reference
-    let container = dropExport.container
+    let dropExport = Cypress.env('bookingNumber') //dropExport
+    let booking = dropExport //dropExport.reference
+    let container = container
     Cypress.env('bookingNumber', booking)
     Cypress.env('container', container)
     addVisit.clickAddVisit()
@@ -136,11 +140,11 @@ Given('The user creates a new Drop Export Visit for TRPOAK', () => {
     cy.wait(5000)
     addVisit.enterReference()
     cy.wait(5000)
-  //  addVisit.enterContainer()
+    //  addVisit.enterContainer()
     //addVisit.enterReferenceWithDelay(Cypress.env('bookingNumber'))
     //addVisit.enterContainerWithDelay(Cypress.env('container'))
     //addVisit.selectOwnChassis()
-  //  addVisit.enterTruckPlateWithDelay(Cypress.env('plate'))
+    //  addVisit.enterTruckPlateWithDelay(Cypress.env('plate'))
     addVisit.selectSlotAppointment(1)
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()

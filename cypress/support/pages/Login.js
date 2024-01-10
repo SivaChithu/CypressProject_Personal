@@ -42,15 +42,15 @@ export class Login {
      * @example
      *    Login.navigate()
      */
-navigate() {
-cy.clearCookies()
-cy.clearAllCookies()
-cy.clearAllLocalStorage()
-//cy.clearAllSessionStorage
-cy.getCookies().should('be.empty')
-cy.clearCookie('token').should('be.null')
-cy.getCookie('token').should('be.null')
-cy.visit(Cypress.env('baseUrl'))       
+    navigate() {
+        cy.clearCookies()
+        cy.clearAllCookies()
+        cy.clearAllLocalStorage()
+        //cy.clearAllSessionStorage
+        cy.getCookies().should('be.empty')
+        cy.clearCookie('token').should('be.null')
+        cy.getCookie('token').should('be.null')
+        cy.visit(Cypress.env('baseUrl'))
     }
 
     /**
@@ -109,7 +109,10 @@ cy.visit(Cypress.env('baseUrl'))
         cy.get(loginButtonSelector)
             .click({})
             .then(() => {
-                cy.get(titleDefaultPageTxbeModalTerm).should('have.text', headerText)
+                cy.get(titleDefaultPageTxbeModalTerm).should(
+                    'have.text',
+                    headerText
+                )
             })
         return this
     }
