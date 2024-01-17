@@ -42,6 +42,8 @@
     "bookingsztyp-cd": "40GS",
     "snapshotOnly": true,
     "nameOfView": "",
-    "enterYardTemplateNameeModal": "new temp",
-    "enterYardTemplateDescriptioneModal": "I said I am a Yard Template1"
+    "enterYardTemplateNameeModal": "new temp26",
+    "enterYardTemplateDescriptioneModal": "I said I am a Yard Template1",
+    "yardAreasEtsoak": ["A1","AA1","B2","B3"]
+
 }

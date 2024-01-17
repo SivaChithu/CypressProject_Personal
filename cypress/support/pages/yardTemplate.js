@@ -3,7 +3,15 @@
 
 export class yardTemplate {
 
-eModalYardTemplateAssertions(){
+       /**
+     * Assertion to validate when the user freshly enters in to the yard template screen
+     *
+     * @example
+     *    yardTemplate.eModalYardTemplateAssertions1()
+     *
+     */ 
+
+eModalYardTemplateAssertions1(){
 cy.get('span[class="app-title ng-tns-c51-0 ng-star-inserted"]').should('have.text','eModal Community Portal').then(()=>{
 cy.get('span[class="page-title"]').should('have.text','Yard Template Manager').then(()=>{
 cy.get('span[class="mat-mdc-button-touch-target"]').should('be.visible').then(()=>{
@@ -21,7 +29,13 @@ cy.get('div[class="mat-menu-content ng-tns-c65-7"] button').should('have.length'
     })
 }
 
-
+       /**
+     * to create the yard template barely without any data
+     *
+     * @example
+     *    yardTemplate.createNewDdeModal()
+     *
+     */ 
 createNewDdeModal(option) {
 cy.get('button[class="mat-focus-indicator mat-menu-trigger mat-stroked-button mat-button-base"]').click({force:true})
 cy.get('div[class="mat-menu-content ng-tns-c65-7"]').should('be.visible')
@@ -43,11 +57,26 @@ cy.get('#mat-form-field-label-5 > mat-label').should('have.text',"Description")
 
     }
 
+           /**
+     * to enter the yard template name with new template Option of Create New
+     *
+     * @example
+     *    yardTemplate.enterYardTemplateNameeModal()
+     *
+     */ 
+
 enterYardTemplateNameeModal(){
 cy.get('mat-form-field.text-input:nth-child(1) > div').type(Cypress.env('enterYardTemplateNameeModal'))//.should('include.text', Cypress.env('enterYardTemplateNameeModal'))
 //cy.get('#mat-input-0').should('include.text', Cypress.env('enterYardTemplateNameeModal'))
 }
 
+           /**
+     * to enter the yard template Description with new template Option of Create New
+     *
+     * @example
+     *    yardTemplate.enterYardTemplateDescriptioneModal()
+     *
+     */ 
 
 enterYardTemplateDescriptioneModal(){
 cy.get('div[class="mat-form-field-wrapper ng-tns-c59-12"]').type(Cypress.env('enterYardTemplateDescriptioneModal')).then(()=>{
@@ -56,13 +85,20 @@ cy.get(".mat-raised-button > span").should('have.text','Submit')
 cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn ng-star-inserted"]').click({force:true})
 cy.wait(3000)
 cy.get('tbody[role="rowgroup"]').should('be.visible')
+cy.get('div[class="yard-template-table-column-name"]>span').should('have.text', Cypress.env('enterYardTemplateNameeModal'))
 //cy.get("button[class='mat-focus-indicator icon-button mat-icon-button mat-button-base ng-star-inserted cdk-focused cdk-mouse-focused'] mat-icon[role='img']").should('be.visible')
 //cy.get('button[class="mat-focus-indicator icon-button mat-icon-button mat-button-base ng-star-inserted"]').should('be.visible')
 //cy.get("#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.sticky-container > div.deleteExcelButtonsDiv > app-downloadexcel").click({force:true})
 })
     }
 
-
+           /**
+     * to select the yard template from the Drop down
+     *
+     * @example
+     *    yardTemplate.selectYardTemplateName()
+     *
+     */ 
 selectYardTemplateName(option){
     cy.wait(3000)
     cy.get('#mat-select-0 > div > div.mat-select-arrow-wrapper.ng-tns-c60-9').click()
@@ -70,9 +106,101 @@ selectYardTemplateName(option){
     cy.wait(7000)
 })
 }
-
+           /**
+     * to click the delete button in the yard template screen
+     *
+     * @example
+     *    yardTemplate.selectYardTemplateName()
+     *
+     */ 
 clickDeleteButton(){
-    cy.get('button[class="mat-focus-indicator icon-button mat-icon-button mat-button-base ng-star-inserted"]').click({force:true})
+    cy.get('button[class="mat-focus-indicator icon-button mat-icon-button mat-button-base ng-star-inserted"]').click({force:true}).then(()=>{
+    cy.get('div[class="mat-mdc-dialog-surface mdc-dialog__surface"]').should('be.visible').then(()=>{
+    cy.get('span[class="contentmsg"]').should('contain.text','Are you sure want to delete?').then(()=>{
+    cy.get('button[class="mat-focus-indicator cnlbtn mat-button mat-button-base"]').should('contain.text','Cancel').and('be.enabled')
+    cy.get('button[class="mat-focus-indicator sbtbtn mat-button mat-button-base"]').should('have.text','Ok').and('be.enabled').then(()=>{
+    cy.get('button[class="mat-focus-indicator sbtbtn mat-button mat-button-base"]').click({force: true})
+                })
+            })
+        })
+    })
 
 }
+
+           /**
+     * to click the Export to excel button in the yard template screen
+     *
+     * @example
+     *    yardTemplate.clickExportExcelButton()
+     *
+     */ 
+    clickExportExcelButton(){
+    cy.get('#Path_346').click({force:true})
+        
+        }
+
+                   /**
+     * to create yard group in the yard template screen 
+     *
+     * @example
+     *    yardTemplate.manageGroups()
+     *
+     */ 
+    clickManageGroups(length){
+    cy.get('th.mat-header-cell:nth-child(1) > div:nth-child(1) > button:nth-child(2) > span:nth-child(1) > mat-icon').click({force:true}).then(()=>{
+    cy.get('#mat-menu-panel-6').should('be.visible')
+    cy.get('#mat-menu-panel-6 > div >button').eq(1).should('have.text', 'Adjust Capacity')
+    cy.get('#mat-menu-panel-6 > div >button').eq(0).should('have.text', 'Manage Groups')
+    cy.get('#mat-menu-panel-6 > div >button').eq(0).click({force: true}).then(()=>{
+    cy.get('mat-dialog-container[class="mat-mdc-dialog-container mdc-dialog cdk-dialog-container mdc-dialog--open"]').should('be.visible')  
+    cy.get('span[class="confirmtext"]').should('have.text','Edit Yard Template')
+    cy.get('span[class="section-label ml-2 mb-4"]').eq(0).should('have.text', 'Select Yard Areas')
+    cy.get('span[class="section-label ml-2 mb-4"]').eq(1).should('have.text', 'Yard Area Groups')
+    cy.get('div[class="yardtemplates_list"]>ul >li').should('have.length', length).then(()=>{
+    cy.get('button[class="mat-focus-indicator self-center mergeButton mat-stroked-button mat-button-base mat-button-disabled"]').should('have.attr', 'disabled', 'disabled')
+    })
+
+
+    })           
+                
+})}
+/**
+     * to group the yard areas
+     *
+     * @example
+     *    yardTemplate.editYardTemplate()
+     *
+     */ 
+editYardTemplate(value, text){
+      let yardAreas = Cypress.env('yardAreasEtsoak')
+      let span = yardAreas.length
+        if(value==='SELECT ALL'){
+            cy.get('mat-chip[class="mat-chip mat-focus-indicator mat-primary mat-standard-chip"]').click({force:true})
+        }
+        else{
+           for (let a=0; a<span; a++){
+            cy.get('div[class="yardtemplates_list"]>ul >li').contains(value[a]).click({force: true})
+            
+        }}
+        cy.get('button[class="mat-focus-indicator mat-stroked-button mat-button-base"]> span[class="mat-button-wrapper"]').should('have.text', 'Cancel')
+        cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]>span[class="mat-button-wrapper"]').should('have.text', 'Update').then(()=>{
+        cy.get('mat-icon[class="mat-icon notranslate rotate-90 text-[var(--navigation-color)] material-icons mat-ligature-font mat-icon-no-color"]').click({force:true})
+        cy.get('mat-label[class="ng-tns-c59-14 ng-star-inserted"]').should('contain.text','Yard Area Group Name')
+        cy.get('mat-label[class="ng-tns-c59-14 ng-star-inserted"]').click({force:true})
+        cy.get('#mat-input-2').type(text).then(()=>{
+        
+            for (let a=0; a<span; a++){
+                cy.get('mat-chip[class="mat-chip mat-focus-indicator mat-primary mat-standard-chip mat-chip-with-trailing-icon ng-star-inserted"]').eq(a).should('contain.text',value[a])
+                cy.get('mat-chip[class="mat-chip mat-focus-indicator mat-primary mat-standard-chip mat-chip-with-trailing-icon ng-star-inserted"]').eq(a).should('contain.text','cancel')
+                
+            }
+        })
+        cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]').click({force:true})       
+            })
+
+     
+        
+ }
+
 }
+
