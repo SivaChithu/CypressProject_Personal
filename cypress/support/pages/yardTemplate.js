@@ -1,6 +1,8 @@
 /// <reference types= "cypress" />
 /* eslint-disable cypress/no-unnecessary-waiting */
 
+let pageHeader = 'span[class="app-title ng-tns-c51-0 ng-star-inserted"]'
+
 export class yardTemplate {
 
        /**
@@ -12,7 +14,7 @@ export class yardTemplate {
      */ 
 
 eModalYardTemplateAssertions1(){
-cy.get('span[class="app-title ng-tns-c51-0 ng-star-inserted"]').should('have.text','eModal Community Portal').then(()=>{
+cy.get(pageHeader).should('have.text','eModal Community Portal').then(()=>{
 cy.get('span[class="page-title"]').should('have.text','Yard Template Manager').then(()=>{
 cy.get('span[class="mat-mdc-button-touch-target"]').should('be.visible').then(()=>{
 cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.sticky-container > div.header3 > div.terminalInfoDiv > label').should('have.text','Terminal').then(()=>{
@@ -65,8 +67,8 @@ cy.get('#mat-form-field-label-5 > mat-label').should('have.text',"Description")
      *
      */ 
 
-enterYardTemplateNameeModal(){
-cy.get('mat-form-field.text-input:nth-child(1) > div').type(Cypress.env('enterYardTemplateNameeModal'))//.should('include.text', Cypress.env('enterYardTemplateNameeModal'))
+enterYardTemplateNameeModal(name){
+cy.get('mat-form-field.text-input:nth-child(1) > div').type(name)//.should('include.text', Cypress.env('enterYardTemplateNameeModal'))
 //cy.get('#mat-input-0').should('include.text', Cypress.env('enterYardTemplateNameeModal'))
 }
 
@@ -78,14 +80,14 @@ cy.get('mat-form-field.text-input:nth-child(1) > div').type(Cypress.env('enterYa
      *
      */ 
 
-enterYardTemplateDescriptioneModal(){
+enterYardTemplateDescriptioneModal(name){
 cy.get('div[class="mat-form-field-wrapper ng-tns-c59-12"]').type(Cypress.env('enterYardTemplateDescriptioneModal')).then(()=>{
 cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn ng-star-inserted"]').should('be.enabled')
 cy.get(".mat-raised-button > span").should('have.text','Submit')
 cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn ng-star-inserted"]').click({force:true})
 cy.wait(3000)
 cy.get('tbody[role="rowgroup"]').should('be.visible')
-cy.get('div[class="yard-template-table-column-name"]>span').should('have.text', Cypress.env('enterYardTemplateNameeModal'))
+cy.get('div[class="yard-template-table-column-name"]>span').should('have.text',name)
 //cy.get("button[class='mat-focus-indicator icon-button mat-icon-button mat-button-base ng-star-inserted cdk-focused cdk-mouse-focused'] mat-icon[role='img']").should('be.visible')
 //cy.get('button[class="mat-focus-indicator icon-button mat-icon-button mat-button-base ng-star-inserted"]').should('be.visible')
 //cy.get("#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.sticky-container > div.deleteExcelButtonsDiv > app-downloadexcel").click({force:true})
@@ -171,7 +173,7 @@ clickDeleteButton(){
      *    yardTemplate.editYardTemplate()
      *
      */ 
-editYardTemplate(value, text){
+manageGroupGeneric(value, text){
       let yardAreas = Cypress.env('yardAreasEtsoak')
       let span = yardAreas.length
         if(value==='SELECT ALL'){
@@ -195,12 +197,103 @@ editYardTemplate(value, text){
                 
             }
         })
-        cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]').click({force:true})       
+        cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]').click({force:true})  
+        cy.wait(5000)     
             })
 
      
         
  }
+/**
+     * to adjust the capacity of the user given yard areas generically
+     *
+     * @example
+     *    yardTemplate.adjustCapacityGeneric()
+     *
+     */ 
+ adjustCapacityGeneric(value, length, fromTime, toTime, capacity){
+    let yardAreas = Cypress.env('adjustYardCapacityGenericETSOAK')
+      let span = yardAreas.length
+        //cy.wait(5000)
+        cy.get('th.mat-header-cell:nth-child(1) > div:nth-child(1) > button:nth-child(2) > span:nth-child(1) > mat-icon').click({force:true}).then(()=>{
+        cy.get('#mat-menu-panel-6').should('be.visible')
+        cy.get('#mat-menu-panel-6 > div >button').eq(1).should('have.text', 'Adjust Capacity')
+        cy.get('#mat-menu-panel-6 > div >button').eq(0).should('have.text', 'Manage Groups')
+        cy.get('#mat-menu-panel-6 > div >button').eq(1).click({force: true})
+        cy.get('div[class="mat-mdc-dialog-container-bulk"]').should('be.visible')
+        cy.get('span[class="section-label ml-2 mb-4"]').should('have.text','Select Yard Areas')
+        cy.get('span.confirmtext').should('have.text','Bulk Edit Yard Template')
+        cy.get('div[class="mat-step-text-label ng-star-inserted"]').eq(0).should('have.text','Select Yards')
+        cy.get('div[class="mat-step-text-label ng-star-inserted"]').eq(1).should('have.text','Adjust Capacity')
+        cy.get('div[class="mat-step-text-label ng-star-inserted"]').eq(2).should('have.text','Summary')
+        cy.get('button[class="mat-focus-indicator mat-stroked-button mat-button-base"]').eq(0).should('be.enabled')
+        cy.get('button[class="mat-focus-indicator mat-stepper-next mat-stroked-button mat-button-base mat-button-disabled"]').eq(0).should('be.disabled')
+        cy.get('div[class="yardtemplates_list"]>ul >li').should('have.length', length).then(()=>{
+            if(value==='SELECT ALL'){
+                cy.get('mat-chip[class="mat-chip mat-focus-indicator mat-primary mat-standard-chip"]').click({force:true})
+            }
+            else{
+               for (let a=0; a<span; a++){
+                cy.get('div[class="yardtemplates_list"]>ul >li').contains(value[a]).click({force: true})
+                
+            }}
+            //cy.wait(5000)
+            cy.get('#cdk-step-content-0-0 > div > div > mat-dialog-actions > button.mat-focus-indicator.mat-stepper-next.mat-stroked-button.mat-button-base').click({force: true})
+            for (let a=0; a<span; a++){
+                cy.get('mat-chip[class="mat-chip mat-focus-indicator mat-primary mat-standard-chip ng-star-inserted"]').eq(a).should('contain.text',value[a])
+                
+            }
+            cy.get('div[class="selected-yard-areas ng-star-inserted"]>p').should('have.text','Selected Yard Areas:')
+            //cy.wait(1500)
+            cy.get('span[class="additionalscopetitle"]').should('have.text', 'Apply Additional Time Window')
+            cy.get('mat-icon[class="mat-icon notranslate additionalscopeaddicon material-icons mat-ligature-font mat-icon-no-color"]').should('contain.text', 'add')
+            //cy.wait(3000)
+            //cy.get('button[class="mat-focus-indicator mat-button mat-button-base"]').click({force: true})
+            //cy.wait(1000)
+            cy.get('input[class="mat-input-element mat-form-field-autofill-control ng-tns-c59-19 ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"]').should('have.attr', 'min', '0')
+            //cy.wait(1000)
+            cy.get('button[class="mat-focus-indicator mat-stepper-previous mat-stroked-button mat-button-base"]').should('be.enabled')
+            cy.get('button[class="mat-focus-indicator mat-stepper-previous mat-stroked-button mat-button-base"]').and('contain.text', 'Back').then(()=>{
+            cy.get('button[class="mat-focus-indicator mat-stepper-next mat-stroked-button mat-button-base mat-button-disabled"]').should('be.disabled')
+            cy.get('button[class="mat-focus-indicator mat-stepper-next mat-stroked-button mat-button-base mat-button-disabled"]>span[class="mat-button-wrapper"]').should('have.text','Next')
+            cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn mat-button-disabled"]').should('be.disabled')
+            cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn mat-button-disabled"]>span[class="mat-button-wrapper"]').should('have.text','Submit').then(()=>{
+            cy.get('div[class="mat-form-field-flex ng-tns-c59-15"]').click({force:true})
+            cy.get('div[class="ng-tns-c60-16 ng-trigger ng-trigger-transformPanel mat-select-panel mat-primary"]>mat-option').contains(fromTime).click({force:true})
+            cy.get('div[class="mat-form-field-flex ng-tns-c59-17"]').click({force:true})
+            cy.get('div[class="ng-tns-c60-18 ng-trigger ng-trigger-transformPanel mat-select-panel mat-primary"]>mat-option').contains(toTime).click({force:true})
+            cy.get('input[id="mat-input-2"]').type(capacity)
+            cy.get('body').click()
+            cy.get('button[class="switch-open"]>span').should('have.text','Open')
+            cy.get('button[class="mat-focus-indicator mat-stepper-next mat-stroked-button mat-button-base"]').eq(1).click({force: true}).then(()=>{
+                for (let a=0; a<span; a++){
+                    let from = fromTime.replace(/^0+/, '');
+                    let to = toTime.replace(/^0+/, '');
+
+                    cy.get('#cdk-step-content-0-2 > div > div.summary-table-container.summaryDiv > table > tbody >tr').eq(a).should('contain.text',value[a])
+                    cy.get('#cdk-step-content-0-2 > div > div.summary-table-container.summaryDiv > table > tbody >tr').eq(a).should('contain.text',capacity)
+                    cy.get('#cdk-step-content-0-2 > div > div.summary-table-container.summaryDiv > table > tbody >tr').eq(a).should('contain.text',from)
+                    cy.get('#cdk-step-content-0-2 > div > div.summary-table-container.summaryDiv > table > tbody >tr').eq(a).should('contain.text',to)
+                    
+                } 
+                cy.get('table[class="summary-table"]>thead>tr>th').eq(0).should('have.text', 'Block')
+                cy.get('table[class="summary-table"]>thead>tr>th').eq(1).should('have.text', 'Capacity')
+                cy.get('table[class="summary-table"]>thead>tr>th').eq(2).should('have.text', 'Slot Time')
+                cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]').click({force: true})
+               // cy.get('app-bulk-edit-yard-template[class="ng-star-inserted"]').should('not.be.visible')
+               cy.wait(5000) 
+            })
+
+            })
+            })
+
+             
+        })   
+ 
+})
+ }
+
+
 
 }
 

@@ -11,23 +11,29 @@ Given ('The user Navigates to ETSOAK terminal site', ()=>{
     //yardTemp.createNewDd('New Template')
 })
 
-Then ('The user Creates a new yard template', ()=>{
+Then ('The user Creates a new yard template: {string}', (tempName)=>{
     yardTemp.createNewDdeModal('New Template')
-    yardTemp.enterYardTemplateNameeModal()
-    yardTemp.enterYardTemplateDescriptioneModal()
+    yardTemp.enterYardTemplateNameeModal(tempName)
+    yardTemp.enterYardTemplateDescriptioneModal(tempName)
 
    // yardTemp.clickDeleteButton()
 })
 
 Then ('The user group some yard areas', ()=>{
     yardTemp.clickManageGroups('74')  
-    yardTemp.editYardTemplate(Cypress.env('yardAreasEtsoak'),'GROUP1')
+    yardTemp.manageGroupGeneric(Cypress.env('yardAreasEtsoak'),'GROUP1')
 
 })
 
 Then ('The user delete the created yard template', ()=>{
     yardTemp.selectYardTemplateName(Cypress.env('enterYardTemplateNameeModal'))
     yardTemp.clickDeleteButton()
+})
+
+Then ('The user adjust the capacity for some yard areas', ()=>{
+    //adjustCapacityGeneric(value, length, fromTime, toTime, capacity)
+    yardTemp.adjustCapacityGeneric(Cypress.env('adjustYardCapacityGenericETSOAK'),'74', '07', '08', '50')
+
 })
 
 
