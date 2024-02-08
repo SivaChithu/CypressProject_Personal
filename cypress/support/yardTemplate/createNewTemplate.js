@@ -36,5 +36,11 @@ Then ('The user adjust the capacity for some yard areas', ()=>{
 
 })
 
+Then ('The user adjust the capacity for single yard area multiple time windows', ()=>{
+    //adjustCapacityGeneric(value, length, fromTime, toTime, capacity)
+    yardTemp.singleYardAreaMultiWindow('Y1', '07', '08', '50' )
+
+})
+
 
 

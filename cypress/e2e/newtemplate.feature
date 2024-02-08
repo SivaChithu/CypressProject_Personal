@@ -4,6 +4,14 @@ Feature: Create a New Template through yard template screen for ETSOAK Terminal
 	So that, as a user, will be able to perform the required actions on the yard template
 
 @YardTemplateeModal
+Scenario Outline: Create a New Template and adjust the capacity for some yard areas
+Given The user Navigates to ETSOAK terminal site
+Then The user Creates a new yard template: '<template Name>'
+Then The user adjust the capacity for single yard area multiple time windows
+    Examples:
+    |template Name|
+	|ABC WORLD 7777|
+@YardTemplateeModal
 Scenario Outline: Create a New Template and group some yard areas
 Given The user Navigates to ETSOAK terminal site
 Then The user Creates a new yard template: '<template Name>'
