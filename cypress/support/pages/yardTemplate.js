@@ -319,5 +319,31 @@ if(yard === 'A1'){
     })
 }
 
-}}
+else if(yard === 'Y1'){
+    cy.wait(3000)
+    cy.get('tr.mat-row:nth-child(74) > td:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-three-dots-icon-button:nth-child(1) > button:nth-child(1) > span:nth-child(1) > mat-icon').click()
+    cy.get('.mat-dialog-content').should('be.visible').then(()=>{
+    cy.get('mat-icon[role="img"]').contains('schedule').click({force:true})
+    cy.get('div[class="ng-tns-c60-16 ng-trigger ng-trigger-transformPanel mat-select-panel mat-primary"]>mat-option').contains(fromTime).click({force:true})
+    cy.get('mat-icon[class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color ng-tns-c59-17"]').click({force:true})
+    cy.get('div[class="ng-tns-c60-18 ng-trigger ng-trigger-transformPanel mat-select-panel mat-primary"]>mat-option').contains(toTime).click({force:true})
+    cy.get('input[id="mat-input-2"]').type(capacity)
+    cy.get('body').click({force:true})
+    cy.wait(3000)
+    cy.get('button[class="mat-focus-indicator mat-stepper-next custom-button mat-stroked-button mat-button-base"]').click({force:true})
+    cy.get('p[class="greytext"]').should('contain.text', ' For time slot ')
+    cy.get('.greytext > span').eq(1).should('contain.text', capacity)
+    //cy.get('.greytext > br').should('contain.text', ' hourly capacity has been set to ')
+    cy.get('.greytext > span').eq(2).should('contain.text',yard )
+    //cy.get('p[class="greytext"]').should('include.text', 'hourly capacity has been set to 50 for A1')
+    cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]').click({force: true})
+    cy.wait(7000)
+    cy.get('tbody[role="rowgroup"]>tr').should('contain.text', capacity)
+
+    })
+}
+
+}
+
+}
 
