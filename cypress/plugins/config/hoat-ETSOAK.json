@@ -45,6 +45,7 @@
     "enterYardTemplateNameeModal": "new temp55",
     "enterYardTemplateDescriptioneModal": "I said I am a Yard Template1",
     "yardAreasEtsoak": ["A1","AA1","B2","B3"],
-    "adjustYardCapacityGenericETSOAK": ["A1","AA1","B2","B3"]
+    "adjustYardCapacityGenericETSOAK": ["A1","AA1","B2","B3"],
+    "allYardAreasEtsoak":["A1","A2","A3","AA1","AA2","AA3","AA4","AA5","B1","B2"]
 
 }

@@ -309,9 +309,7 @@ if(yard === 'A1'){
     cy.get('button[class="mat-focus-indicator mat-stepper-next custom-button mat-stroked-button mat-button-base"]').click({force:true})
     cy.get('p[class="greytext"]').should('contain.text', ' For time slot ')
     cy.get('.greytext > span').eq(1).should('contain.text', capacity)
-    //cy.get('.greytext > br').should('contain.text', ' hourly capacity has been set to ')
     cy.get('.greytext > span').eq(2).should('contain.text',yard )
-    //cy.get('p[class="greytext"]').should('include.text', 'hourly capacity has been set to 50 for A1')
     cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]').click({force: true})
     cy.wait(7000)
     cy.get('tbody[role="rowgroup"]>tr').should('contain.text', capacity)
@@ -333,9 +331,7 @@ else if(yard === 'Y1'){
     cy.get('button[class="mat-focus-indicator mat-stepper-next custom-button mat-stroked-button mat-button-base"]').click({force:true})
     cy.get('p[class="greytext"]').should('contain.text', ' For time slot ')
     cy.get('.greytext > span').eq(1).should('contain.text', capacity)
-    //cy.get('.greytext > br').should('contain.text', ' hourly capacity has been set to ')
     cy.get('.greytext > span').eq(2).should('contain.text',yard )
-    //cy.get('p[class="greytext"]').should('include.text', 'hourly capacity has been set to 50 for A1')
     cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]').click({force: true})
     cy.wait(7000)
     cy.get('tbody[role="rowgroup"]>tr').should('contain.text', capacity)
@@ -345,5 +341,64 @@ else if(yard === 'Y1'){
 
 }
 
+singleWindowMultiYardArea(capacity, timeSlot){
+
+    if(timeSlot.includes('07:00-08:00')) {
+    let allyardAreas = Cypress.env('allYardAreasEtsoak')
+      let span = allyardAreas.length
+    cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > thead > tr > th.mat-header-cell.cdk-header-cell.cdk-column-07-00---08-00.mat-column-07-00---08-00.ng-star-inserted.mat-table-sticky.mat-table-sticky-border-elem-top > div > button > span.mat-button-wrapper > mat-icon').click({force:true}).then(()=>{
+        cy.get('span.titleText').should('contain.text', ' Adjust Capacity for Time Window 07:00 - 08:00 ')
+        cy.get('div[class="mat-step-text-label ng-star-inserted"]').eq(0).should('contain.text', 'Adjust Capacity')
+        cy.get('div[class="mat-step-text-label ng-star-inserted"]').eq(1).should('contain.text', 'Summary').then(()=>{
+        cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn mat-button-disabled"]').should('be.disabled')
+        cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn mat-button-disabled"]>span').eq(0).should('have.text', 'Submit')
+        cy.get('button[class="mat-focus-indicator mat-stepper-next mat-stroked-button mat-button-base mat-button-disabled"]').should('be.disabled')
+cy.wait(3000)
+            for (let a=0; a<span; a++){ 
+
+                cy.get('tbody[role="rowgroup"]>tr').eq(a).should('contain.text',allyardAreas[a])
+                
+                cy.get('tbody[role="rowgroup"]>tr').eq(a).should('include.text','CLOSED')
+            }
+cy.wait(3000)
+            for (let a=0; a<span; a++){ 
+                cy.get('input[type="number"]').eq(a).type(capacity)
+                cy.get('body').click({force:true})
+
+            }
+cy.wait(3000)
+
+            cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn mat-button-disabled"]').should('be.disabled')
+            cy.get('button.mat-stroked-button:nth-child(1) > span').eq(0).should('have.text', 'Cancel').then(()=>{
+            cy.get('.mat-stepper-next').contains('Next').click({force: true})
+            cy.get('div.table-container:nth-child(3) > table:nth-child(1) > thead:nth-child(1) > tr:nth-child(1) > th').eq(0).should('contain.text',' Time Window ')
+            cy.get('div.table-container:nth-child(3) > table:nth-child(1) > thead:nth-child(1) > tr:nth-child(1) > th').eq(1).should('contain.text',' Capacity ')
+            cy.get('div.table-container:nth-child(3) > table:nth-child(1) > thead:nth-child(1) > tr:nth-child(1) > th').eq(2).should('contain.text',' Status ')
+ cy.wait(3000)
+            for (let a=0; a<span; a++){ 
+                cy.get('tbody[role="rowgroup"]>tr').eq(a).should('contain.text',allyardAreas[a])
+
+                }
+cy.wait(3000)
+            for (let a=0; a<span; a++){ 
+                    cy.get('div.table-container:nth-child(3) > table:nth-child(1) > tbody>tr').eq(a).should('contain.text',' Open')
+                    cy.get('div.table-container:nth-child(3) > table:nth-child(1) > tbody>tr').eq(a).should('contain.text', capacity)
+
+                }
+
+            cy.get('div.actionButtons:nth-child(4) > mat-dialog-actions:nth-child(1) > button').contains('Submit').click({force: true}).then(()=>{
+cy.wait(8000)
+                   cy.get('table tbody tr').find('td').eq(4).should('contain.text', '50')
+                
+
+           
+    
+
+})
+})
+})
+})
+}
+}
 }
 
