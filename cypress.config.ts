@@ -14,7 +14,7 @@ module.exports = defineConfig({
     },
     chromeWebSecurity: false,
     pageLoadTimeout: 150000,
-    defaultCommandTimeout: 90000,
+    defaultCommandTimeout: 30000,
     viewportHeight: 1000,
      viewportWidth: 1400, 
     e2e: {

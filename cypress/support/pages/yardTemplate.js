@@ -389,16 +389,36 @@ cy.wait(3000)
             cy.get('div.actionButtons:nth-child(4) > mat-dialog-actions:nth-child(1) > button').contains('Submit').click({force: true}).then(()=>{
 cy.wait(8000)
                    cy.get('table tbody tr').find('td').eq(4).should('contain.text', '50')
-                
-
-           
-    
 
 })
 })
 })
 })
 }
+}
+
+
+CopyFromTemplate(existingTemplate, newTemplate){
+cy.get('button[class="mat-focus-indicator mat-menu-trigger mat-stroked-button mat-button-base"]').click({force:true})
+cy.get('div[class="mat-menu-content ng-tns-c65-7"]').should('be.visible')
+cy.get('div[class="mat-menu-content ng-tns-c65-7"] button').should('have.length', 3)
+cy.get('div[class="mat-menu-content ng-tns-c65-7"] button').contains('Copy From Template').click({force:true}).then(()=>{
+cy.wait(5000)
+    cy.get('span[class="mat-button-wrapper"]').eq(2).should('have.text', 'Copy') 
+    cy.get('span[class="mat-button-wrapper"]').eq(1).should('have.text', 'Cancel') 
+    cy.get('mat-icon[class="mat-icon notranslate close material-icons mat-ligature-font mat-icon-no-color"]').should('be.visible')
+    cy.get('button[disabled="true"]').should('be.disabled')
+    cy.get('button[class="mat-focus-indicator mat-stroked-button mat-button-base"]').should('be.enabled')
+    cy.get('#mat-input-0').type(newTemplate)
+    cy.get('mat-select[role="combobox"]').eq(1).click({force: true})
+    cy.get('div[class="ng-tns-c60-13 ng-trigger ng-trigger-transformPanel mat-select-panel mat-primary"]>mat-option').contains(existingTemplate).click({force: true})
+cy.wait(5000)
+    cy.get('button[class="mat-focus-indicator mat-raised-button mat-button-base mat-warn"]').click({force: true}).then(()=>{
+    cy.get('tbody[role="rowgroup"]').should('be.visible')
+cy.wait(8000)
+    cy.get('div[class="yard-template-table-column-name"]>span').should('have.text', newTemplate)
+    })
+})
 }
 }
 

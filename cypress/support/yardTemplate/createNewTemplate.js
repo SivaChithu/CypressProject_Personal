@@ -25,8 +25,8 @@ Then ('The user group some yard areas', ()=>{
 
 })
 
-Then ('The user delete the created yard template', ()=>{
-    yardTemp.selectYardTemplateName(Cypress.env('enterYardTemplateNameeModal'))
+Then ('The user delete the created yard template {string}', (yardTemplate)=>{
+    yardTemp.selectYardTemplateName(yardTemplate)
     yardTemp.clickDeleteButton()
 })
 
@@ -44,6 +44,14 @@ Then ('The user adjust the capacity for single yard area {string} multiple time 
 Then ('The user adjust the capacity {string} for single time windows {string} multiple yard areas', (capacity, timeSlot)=>{
     //adjustCapacityGeneric(value, length, fromTime, toTime, capacity)
     yardTemp.singleWindowMultiYardArea(capacity, timeSlot)
+
+
+})
+
+
+Then ('The user Copy the exisiting Yard Template {string} to create a new tmplate {string}', (existingTemplate, newTemplate )=>{
+    //adjustCapacityGeneric(value, length, fromTime, toTime, capacity)
+    yardTemp.CopyFromTemplate(existingTemplate, newTemplate)
 
 
 })

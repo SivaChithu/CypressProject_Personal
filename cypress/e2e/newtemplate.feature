@@ -4,6 +4,21 @@ Feature: Perform Various Actions on the Yard Template Screen for ETSOAK Terminal
 	So that, as a user, will be able to perform the required actions on the yard template
 
 @YardTemplateeModal
+Scenario Outline: Copy the exisiting Yard Template to create a new template
+Given The user Navigates to ETSOAK terminal site
+Then The user Copy the exisiting Yard Template '<existingTemplate>' to create a new tmplate '<newTemplate>'  
+    Examples:
+    |existingTemplate|newTemplate|
+	|ABC WORLD 1|New work day 28|
+
+@YardTemplateeModal
+Scenario Outline: Delete a Yard Template
+Then The user delete the created yard template '<yardTemplate>'
+    Examples:
+    |yardTemplate|
+	|New work day 28|
+
+@YardTemplateeModal
 Scenario Outline: Create a New Template then adjust the capacity for multiple yard area with single time window
 Given The user Navigates to ETSOAK terminal site
 Then The user Creates a new yard template: '<template Name>'
@@ -21,7 +36,6 @@ Then The user adjust the capacity for single yard area '<yardArea>' multiple tim
     |template Name|yardArea|
 	|WORKDAY13|A1|
 	|WORKDAY14|Y1|
-
 
 @YardTemplateeModal
 Scenario Outline: Create a New Template and group some yard areas
@@ -45,9 +59,7 @@ Then The user adjust the capacity for some yard areas
 
 
 
-#@YardTemplateeModal
-#Scenario: Delete a Yard Template
-#Then The user delete the created yard template
+
 
 
 
