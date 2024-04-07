@@ -31,18 +31,18 @@ Then ('The user delete the created yard template {string}', (yardTemplate)=>{
 })
 
 Then ('The user adjust the capacity for some yard areas', ()=>{
-    //adjustCapacityGeneric(value, length, fromTime, toTime, capacity)
+   
     yardTemp.adjustCapacityGeneric(Cypress.env('adjustYardCapacityGenericETSOAK'),'74', '07', '08', '50')
 
 })
 
 Then ('The user adjust the capacity for single yard area {string} multiple time windows', (yardArea)=>{
-    //adjustCapacityGeneric(value, length, fromTime, toTime, capacity)
+    
     yardTemp.singleYardAreaMultiWindow(yardArea, '07', '12', '50' )
 })
 
 Then ('The user adjust the capacity {string} for single time windows {string} multiple yard areas', (capacity, timeSlot)=>{
-    //adjustCapacityGeneric(value, length, fromTime, toTime, capacity)
+  
     yardTemp.singleWindowMultiYardArea(capacity, timeSlot)
 
 
@@ -50,8 +50,15 @@ Then ('The user adjust the capacity {string} for single time windows {string} mu
 
 
 Then ('The user Copy the exisiting Yard Template {string} to create a new tmplate {string}', (existingTemplate, newTemplate )=>{
-    //adjustCapacityGeneric(value, length, fromTime, toTime, capacity)
+    
     yardTemp.CopyFromTemplate(existingTemplate, newTemplate)
+
+
+})
+
+Then ('The user adjust the capacity randomly with some yard area and time slots', ()=>{
+    //Example : yardTemp.adjustCapacitySingleCell('capacity')
+    yardTemp.adjustCapacitySingleCell('333')
 
 
 })

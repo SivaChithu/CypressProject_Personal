@@ -420,5 +420,47 @@ cy.wait(8000)
     })
 })
 }
+
+adjustCapacitySingleCell(capacity){
+
+        // yard area = A1 and the time slot 07:00-08:00
+        cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > tbody > tr:nth-child(1) > td.mat-cell.cdk-cell.cdk-column-07-00---08-00.mat-column-07-00---08-00.ng-star-inserted > div:nth-child(1) > div > div > mat-icon').click({force: true})
+cy.wait(2000)
+        cy.get('div[class="adjustCapacityC ng-star-inserted"]').should('be.visible')
+        cy.get('span[class="titleText text-[var(--text-primary)]"]').should('have.text', 'Adjust Capacity')
+        cy.get('button[type="button"]').eq(0).should('be.enabled')
+        cy.get('button[type="button"]').eq(1).should('be.enabled')
+        cy.get('input[type="number"]').type(capacity)
+        cy.get('button[type="button"]').eq(1).click({force:true})
+cy.wait(3000)
+        cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > tbody > tr:nth-child(1) > td.mat-cell.cdk-cell.cdk-column-07-00---08-00.mat-column-07-00---08-00.ng-star-inserted > div:nth-child(1) > div').should('contain.text', capacity)
+        // yard area = E4 and the time slot 14:00-15:00
+        cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > tbody > tr:nth-child(38) > td.mat-cell.cdk-cell.cdk-column-14-00---15-00.mat-column-14-00---15-00.ng-star-inserted > div:nth-child(12) > div').scrollIntoView()
+        cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > tbody > tr:nth-child(38) > td.mat-cell.cdk-cell.cdk-column-14-00---15-00.mat-column-14-00---15-00.ng-star-inserted > div:nth-child(12) > div > div > mat-icon').click({force: true})
+        cy.wait(2000)
+                cy.get('div[class="adjustCapacityC ng-star-inserted"]').should('be.visible')
+                cy.get('span[class="titleText text-[var(--text-primary)]"]').should('have.text', 'Adjust Capacity')
+                cy.get('button[type="button"]').eq(0).should('be.enabled')
+                cy.get('button[type="button"]').eq(1).should('be.enabled')
+                cy.get('input[type="number"]').type(capacity)
+                cy.get('button[type="button"]').eq(1).click({force:true})
+        cy.wait(3000)
+                cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > tbody > tr:nth-child(38) > td.mat-cell.cdk-cell.cdk-column-14-00---15-00.mat-column-14-00---15-00.ng-star-inserted > div:nth-child(12) > div').should('contain.text', capacity)
+                        // yard area = Y1 and the time slot 23:00-00:00
+        cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > tbody > tr:nth-child(74) > td.mat-cell.cdk-cell.cdk-column-23-00---00-00.mat-column-23-00---00-00.ng-star-inserted > div:nth-child(18) > div').scrollIntoView()
+        cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > tbody > tr:nth-child(74) > td.mat-cell.cdk-cell.cdk-column-23-00---00-00.mat-column-23-00---00-00.ng-star-inserted > div:nth-child(18) > div > div > mat-icon').click({force: true})
+        cy.wait(2000)
+                cy.get('div[class="adjustCapacityC ng-star-inserted"]').should('be.visible')
+                cy.get('span[class="titleText text-[var(--text-primary)]"]').should('have.text', 'Adjust Capacity')
+                cy.get('button[type="button"]').eq(0).should('be.enabled')
+                cy.get('button[type="button"]').eq(1).should('be.enabled')
+                cy.get('input[type="number"]').type(capacity)
+                cy.get('button[type="button"]').eq(1).click({force:true})
+        cy.wait(3000)
+                cy.get('#root > app-yardschedule-header > emodal-header > mat-sidenav-container > mat-sidenav-content > main > app-yard-template-manager > div > div.table-container > app-yard-template-table > div > table > tbody > tr:nth-child(74) > td.mat-cell.cdk-cell.cdk-column-23-00---00-00.mat-column-23-00---00-00.ng-star-inserted > div:nth-child(18) > div').should('contain.text', capacity)
+
+
+}
+
 }
 
