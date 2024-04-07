@@ -11,6 +11,9 @@
         "cy:openHOAT-GBCDF": "cypress open --env version=\"hoat-GBCDF\"  --browser electron --e2e",
         "cy:openHOAT-YARDTEMPLATE": "cypress open --env version=\"hoat-ETSOAK\" --browser firefox --e2e",
         "cy:runHOAT-YARDTEMPLATE": "cypress run --env version=\"hoat-ETSOAK\" --browser chrome --e2e --spec 'cypress/e2e/newtemplate.feature'",
+        "cy:run": "cypress run",
+        "cy:parallel": "cypress-parallel -s cy:run -t 3 --env version=\"hoat-ETSOAK\" --browser chrome -d 'cypress/e2e/ETSOAK/SINGLE'",
+
         "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox --e2e",
         "cy:openOPDEMO-PCT": "cypress open --env version=\"opdemo-PA\"  --browser firefox --e2e",
         "cy:runHOAT-ETSOAK": "cypress run --env version=\"hoat-ETSOAK\" --browser chrome --e2e",
@@ -46,6 +49,7 @@
     "dependencies": {
         "@badeball/cypress-cucumber-preprocessor": "^13.0.2",
         "@cypress/browserify-preprocessor": "^3.0.2",
+        "cypress-parallel": "^0.14.0",
         "cypress-plugin-api": "^2.10.3",
         "mssql": "^7.3.0",
         "pg": "^8.7.1",
