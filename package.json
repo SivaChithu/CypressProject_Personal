@@ -38,7 +38,7 @@
         "**/*": "prettier --write ./cypress/**/*.{js,json} --ignore-unknown"
     },
     "engines": {
-        "node": ">=16.16.0"
+        "node": ">=20.15.1"
     },
     "repository": {
         "type": "git",
