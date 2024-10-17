@@ -44,9 +44,19 @@ export class menueModalTerminalSite {
 
     selectMenuSubItemAppointmentseModalTerminal(subItemName) {
         cy.wait(2000)
-        cy.get('ul[class="menu-toggle-list"] >li').contains(subItemName).click({force:true})
+        cy.get('ul[class="menu-toggle-list"] > li > a').contains(subItemName).click({force:true})
         /* cy.get('ul[class="menu-toggle-list"]').should('be.visible').then(()=>{
 cy.get('ul[class="menu-toggle-list"] >li').contains(subItemName).click({force:true})})
     } */
+        
+}
+
+selectNewSlotSchedule() {
+    cy.wait(2000)
+    cy.get('ul[class="menu-toggle-list"]> li:nth-child(6) > a').click({force:true})
+    /* cy.get('ul[class="menu-toggle-list"]').should('be.visible').then(()=>{
+cy.get('ul[class="menu-toggle-list"] >li').contains(subItemName).click({force:true})})
+} */
+    
 }
 }

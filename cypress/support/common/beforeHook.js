@@ -53,3 +53,12 @@ Before({ tags: '@YardTemplateeModal' }, () => {
   menueModalTerminal.selectMenuItemeModalTerminal('Terminal Services 2.0')
   menueModalTerminal.selectMenuSubItemAppointmentseModalTerminal('Yard Template')
 })
+
+
+Before({ tags: '@SlotSchedule' }, () => {
+  login.logineModalTerminal('Administration')
+  menueModalTerminal.displayMenueModalTerminal()
+  menueModalTerminal.selectMenuItemeModalTerminal('Terminal Services 2.0')
+  menueModalTerminal.selectNewSlotSchedule(' SLOT SCHEDULE ') 
+
+})

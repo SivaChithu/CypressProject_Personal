@@ -43,9 +43,8 @@ export class Login {
      *    Login.navigate()
      */
     navigate() {
-        cy.clearCookies()
-        cy.clearAllCookies()
-        cy.clearAllLocalStorage()
+        cy.clearCookies();
+        cy.clearLocalStorage();
         //cy.clearAllSessionStorage
         cy.getCookies().should('be.empty')
         cy.clearCookie('token').should('be.null')
