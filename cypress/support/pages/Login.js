@@ -2,7 +2,7 @@ let usernameSelector = '#Username'
 let passwordSelector = '#Password'
 let loginButtonSelector = '#btnLogin'
 let titleDefaultPageTxb = '.headertitle.ng-star-inserted'
-let titleDefaultPageTxbeModalTerm = '.app-title.ng-tns-c51-0.ng-star-inserted'
+let titleDefaultPageTxbeModalTerm = '#moduleHeader'
 let logingwBtn = 'a + a.a_login'
 let modulegwLb = '#moduleTitle'
 

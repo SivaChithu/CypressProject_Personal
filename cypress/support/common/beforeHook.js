@@ -48,8 +48,8 @@ Before({ tags: '@addappt' }, () => {
 })
 
 Before({ tags: '@YardTemplateeModal' }, () => {
-  login.logineModalTerminal('eModal Community Portal')
+  login.logineModalTerminal('Administration')
   menueModalTerminal.displayMenueModalTerminal()
-  menueModalTerminal.selectMenuItemeModalTerminal('TERMINAL SERVICES 2.0')
-  menueModalTerminal.selectMenuSubItemAppointmentseModalTerminal('YARD TEMPLATE')
+  menueModalTerminal.selectMenuItemeModalTerminal('Terminal Services 2.0')
+  menueModalTerminal.selectMenuSubItemAppointmentseModalTerminal('Yard Template')
 })

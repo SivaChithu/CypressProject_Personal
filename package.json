@@ -9,7 +9,7 @@
         "cy:openHOAT-PCT": "cypress open --env version=\"hoat-PCT\"  --browser firefox --e2e",
         "cy:openHOAT-TRPOAK": "cypress open --env version=\"hoat-TRPOAK\"  --browser firefox --e2e ",
         "cy:openHOAT-GBCDF": "cypress open --env version=\"hoat-GBCDF\"  --browser electron --e2e",
-        "cy:openHOAT-YARDTEMPLATE": "cypress open --env version=\"hoat-ETSOAK\" --browser firefox --e2e",
+        "cy:openHOAT-YARDTEMPLATE": "cypress open --env version=\"hoat-ETSOAK\" --browser chrome --e2e",
         "cy:runHOAT-YARDTEMPLATE": "cypress run --env version=\"hoat-ETSOAK\" --browser chrome --e2e --spec 'cypress/e2e/newtemplate.feature'",
         "cy:run": "cypress run",
         "cy:parallel": "cypress-parallel -s cy:run -t 3 --env version=\"hoat-ETSOAK\" --browser chrome -d 'cypress/e2e/ETSOAK/SINGLE'",
