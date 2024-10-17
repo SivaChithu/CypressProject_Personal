@@ -37,8 +37,8 @@ steps:
     - script: npm run report:execute-cucumber-formattter
       displayName: 'Execute cucumber formatter'
 
-    - script: npm run cy:run$(instance)-$(terminal) -- --browser electron --spec "cypress/e2e/$(terminal)/$(apptType)/$(moveType).feature"
-      displayName: 'Test Execution_single moves'
+    - script: npm run cy:run$HOAT-$PCT -- --browser chrome --spec "cypress/e2e/newtemplate.feature"
+      displayName: 'Slot Schedule PCT'
       continueOnError: true
 
     - script: npm run combine:reportsJunit
