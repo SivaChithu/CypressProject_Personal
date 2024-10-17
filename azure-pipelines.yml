@@ -37,7 +37,7 @@ steps:
     - script: npm run report:execute-cucumber-formattter
       displayName: 'Execute cucumber formatter'
 
-    - script: npm run cy:$(instance)-$(terminal) -- --browser chrome --spec "cypress/e2e/TERMOPS/slotSchedule.feature"
+    - script: npm run cy:runHOAT-PCTSLOTSCHEDULE -- --browser chrome --spec "cypress/e2e/TERMOPS/slotSchedule.feature"
       displayName: 'Slot Schedule PCT'
       continueOnError: true
 
