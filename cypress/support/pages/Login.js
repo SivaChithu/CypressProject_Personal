@@ -1,3 +1,4 @@
+/* eslint-disable cypress/no-unnecessary-waiting */
 let usernameSelector = '#Username'
 let passwordSelector = '#Password'
 let loginButtonSelector = '#btnLogin'
@@ -105,9 +106,11 @@ export class Login {
     }
 
     loginButtoneModalTerminal(headerText) {
+        
         cy.get(loginButtonSelector)
             .click({})
             .then(() => {
+                cy.wait(2000)
                 cy.get(titleDefaultPageTxbeModalTerm).should(
                     'have.text',
                     headerText
