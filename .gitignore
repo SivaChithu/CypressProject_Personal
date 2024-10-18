@@ -1,5 +1,6 @@
 node_modules
 cypress/results/
+cypress/videos/
 cypress/reports/
 cypress/downloads/
 cypress/screenshots/
@@ -8,3 +9,4 @@ cypress/cucumber-json/*
 cypress/fixtures/dataCreated.json
 *.ndjson
 *.html
+*.videos
