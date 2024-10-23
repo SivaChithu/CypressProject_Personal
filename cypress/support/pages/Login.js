@@ -140,4 +140,10 @@ export class Login {
         this.password(Cypress.env('terminalUserPassword'))
         this.loginButtoneModalTerminal(headerText)
     }
+
+    loginButton1() {
+        cy.get(loginButtonSelector)
+            .click({force: true})
+        return this
+    }
 }

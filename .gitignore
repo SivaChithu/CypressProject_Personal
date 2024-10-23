@@ -9,4 +9,6 @@ cypress/cucumber-json/*
 cypress/fixtures/dataCreated.json
 *.ndjson
 *.html
-*.videos
+videos
+cypress/videos/*.mp4
+

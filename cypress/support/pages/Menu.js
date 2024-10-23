@@ -1,12 +1,13 @@
 /// <reference types= "cypress" />
 
-let menuMyAppointmentsBtn = 'button.btn-menu'
-let menuMyAppointmentsDd = 'mat-tree mat-tree-node'
+let menuMyAppointmentsBtn = '.md-toolbar-tools > :nth-child(1) > .md-icon-button'
+let menuMyAppointmentsDd = 'ul[class="side-menu"]>li'
 let menuSubMyAppointmentsDd = 'mat-tree-node.nav-list-item'
 let menuVisitsBtn = '#btnMenuToggle'
 let menuVisitsDd = 'h3.menu-header-item'
 let menuSubVisitsDd = 'div.menu-div-item[aria-hidden="false"] ul li a'
 let menuBtn = '.menu-icon' //from user profile
+let subMenuECP ='ul[class="menu-toggle-list"]>li'
 
 export class Menu {
     /**
@@ -70,7 +71,6 @@ export class Menu {
         value = values[itemName]()
         // If the menu item is not expanded, it'll click it
         cy.get(menuMyAppointmentsDd || menuVisitsDd)
-            .as('menu')
             .eq(value)
             .then((obj) => {
                 if (obj.has('[aria-expanded="false"]')) {
@@ -161,5 +161,15 @@ export class Menu {
         value = values[subItemName]()
 
         cy.get(menuSubVisitsDd).eq(value).click()
+    }
+
+
+    selectMainMenuItem(mainmenu) {
+        cy.get(menuMyAppointmentsDd).contains(mainmenu).click({force: true})
+
+    }
+
+    selectSubMenuECP(submenu){
+        cy.get(subMenuECP).contains(submenu).click({force: true})
     }
 }

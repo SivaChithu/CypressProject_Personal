@@ -21,6 +21,6 @@ Then The user selects the '<Copy From>' Slot
 Then The user verifies the summary and click Submit for '<moveType>' move
     Examples:
     |moveType|From|To|Copy From|
-	| PICK FULL |02:00|02:30|08:00 - 09:00|
+	| PICK FULL |02:30|03:00|08:00 - 09:00|
 
 

@@ -1,0 +1,10 @@
+{
+  "suites": 1,
+  "tests": 1,
+  "passes": 1,
+  "pending": 0,
+  "failures": 0,
+  "start": "2024-10-23T14:00:15.113Z",
+  "duration": 89198,
+  "file": "cypress\\e2e\\PERF_PARALLEL\\pickFullPCT.feature"
+}

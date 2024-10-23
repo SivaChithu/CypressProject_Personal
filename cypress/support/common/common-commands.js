@@ -479,3 +479,30 @@ Then('The user filters by Move Status {string} in advance search', (option) => {
     //  advanceSearch.enterContainerNumberInCustomizeView()
     advanceSearch.applyAdvanceSearch()
 })
+
+
+Given ('The user login to the emodal hoat application using the {string} and {string}',(username, password)=>{
+    login.navigate()
+    login.username(username)
+    login.password(password)
+    login.loginButton1()
+})
+
+
+Then ('The user legacydivya Navigates to the add appointments screen',()=>{
+    cy.wait(3000)
+    menu.displayMenufrmUsrPrfl()
+    menu.selectMainMenuItem('eModal Community Portal')
+    menu.selectSubMenuECP('Add Appointment')
+    cy.wait(3000)
+})
+
+
+Then ('The user legacychandan Navigates to the add appointments screen',()=>{
+    cy.wait(5000)
+    menu.displayMenufrmUsrPrfl()
+    menu.selectMainMenuItem('eModal Community Portal')
+    menu.selectSubMenuECP('Add Appointment')
+    cy.wait(5000)
+})
+

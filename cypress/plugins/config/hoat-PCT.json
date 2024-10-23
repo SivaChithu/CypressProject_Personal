@@ -1,6 +1,7 @@
 {
     "baseUrl": "http://testportcheck.uatemodal.com/",
     "loginUrl": "http://pe1id.uatemodal.com/connect/token",
+    "terminalName": "Pacific Container Terminal",
     "username": "legacyram",
     "password": "pregateQA12#$",
     "terminalUsername": "tevers",

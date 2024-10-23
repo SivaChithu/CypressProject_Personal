@@ -1,6 +1,6 @@
 /* eslint-disable cypress/no-unnecessary-waiting */
 import { AddVisit } from '../pages/addVisit'
-import { Given } from '@badeball/cypress-cucumber-preprocessor'
+import { Given, Then } from '@badeball/cypress-cucumber-preprocessor'
 import { CommonFunctions } from '../common/common-functions'
 
 const addVisit = new AddVisit()
@@ -188,3 +188,22 @@ Given('The user creates a new Pick Import Twin Visit for PCT', () => {
     addVisit.validateSaveButtons()
     addVisit.saveAndCloseVisit()
 })
+
+
+
+Then('The User Creates a Pick full Visit for PCT terminal using the container {string}',(container) =>{
+     let PCT = 'Pacific Container Terminal'
+        // addVisit.clickAddVisit()
+        cy.wait(5000)
+        addVisit.selectTerminal(PCT)
+        addVisit.enterpickfullcontainer(container)
+        addVisit.clickfirstnext()
+        addVisit.clicksecondnext()
+        addVisit.clicksubmit()
+
+        cy.wait(10000)
+
+
+})
+
+

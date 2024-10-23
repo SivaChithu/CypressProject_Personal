@@ -80,6 +80,9 @@ export class slotSchedule {
             cy.get('#cdk-step-content-0-0 > .matStepContent > app-adjust-capacity-header > .headerDiv > :nth-child(1) > h3').should('contain','Pacific Container Terminal')
             cy.get('#cdk-step-content-0-0 > .matStepContent > app-adjust-capacity-header > .headerDiv > :nth-child(3) > h3').should('contain',move)
             cy.get('#cdk-step-content-0-0 > .matStepContent > app-adjust-capacity-header > .headerDiv > :nth-child(5) > h3').should('have.text', correctedDate);
+            cy.get('.submitOpen').click({force: true})
+            cy.wait(4000)
+ 
         }
 
     }

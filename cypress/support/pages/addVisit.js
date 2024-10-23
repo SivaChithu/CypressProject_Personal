@@ -3,7 +3,7 @@
 
 import { CommonFunctions } from '../common/common-functions'
 
-let terminalBoxSelector = "select[ng-model='mdlAddEdit.ActiveTerminal']"
+//let terminalBoxSelector = "select[ng-model='mdlAddEdit.ActiveTerminal']"
 let testFieldSelector = "input[ng-change='PreValidate($index)']"
 let slotDd = "select[id='apptSlot']"
 let newSlotAppointmentSelector = "select[title='Slot']"
@@ -84,8 +84,12 @@ export class AddVisit extends CommonFunctions {
      *    The selected terminal will be ETSLAX
      */
 
-    selectTerminal(terminalName) {
-        cy.get(terminalBoxSelector).select('string:' + terminalName)
+    selectTerminal(terminal){
+        cy.wait(5000)
+        cy.get('#mat-select-value-3 > .mat-select-placeholder').click({force: true})
+        cy.wait(5000)
+        cy.get('#mat-select-2-panel > mat-option').contains(terminal).click({force: true})
+
     }
 
     /**
@@ -858,5 +862,27 @@ export class AddVisit extends CommonFunctions {
      */
     enterChasssisNumber() {
         cy.get(containerTxb).type(Cypress.env('chassisNumber'))
+    }
+
+    enterpickfullcontainer(container){
+      cy.get('#mat-chip-list-input-0').type(container)
+        //cy.click('body')
+    }
+
+    clickfirstnext(){
+        //cy.wait(3000)
+        cy.get('#cdk-step-content-0-0 > app-step1 > div.footerDiv > button.mat-focus-indicator.text-next.mat-button.mat-stroked-button.mat-button-base').click({force:true})
+    }
+    clicksecondnext(){
+        cy.get('app-step2.ng-star-inserted > .footerDivA > :nth-child(2)').click()
+    }
+
+    enterpin(pin){
+        cy.get('#mat-input-7').type(pin)
+    }
+
+    clicksubmit(){
+        cy.get('app-step3.ng-star-inserted > .footerDivA > .submit-full').click()
+
     }
 }
