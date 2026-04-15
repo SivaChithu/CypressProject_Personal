@@ -1,0 +1,13 @@
+{
+    "baseUrl": "https://testportcheck.uatemodal.com",
+    "loginUrl": "http://pe1id.uatemodal.com/connect/token",
+    "username": "legacychandan",
+    "password": "advent12",
+    "importcontainerId":"TERM276889",
+    "userprofileurl":"https://pe1account.uatemodal.com/profile/profile/UserProfile",
+    "myappointmentURL":"https://truckerportal.uatemodal.com/myappointments",
+    "addapointmenturl":"https://termops.uatemodal.com/trucker/web/addvisit",
+    "Truckerplatnumber":"PB7391"
+    
+   
+}

@@ -5,6 +5,15 @@
     "main": "index.js",
     "scripts": {
         "cy:openHOAT-ETSOAK": "cypress open --env version=\"hoat-ETSOAK\" --browser firefox --e2e",
+        "cy:openHOATQA-eModal": "cypress open --env version=\"emodal-hoat\" --browser chrome --e2e",
+        "cy:openHOAT-eModalMultiEnviAPPTCreat": "cypress open --env version=\"emodal_multi_envi\" --browser chrome --e2e",
+        "cy:openHOAT-eModalPF": "cypress run --env version=\"emodal-hoat\" --browser chrome --e2e --spec 'cypress/e2e/Pre_Gate_Trucker_login/PickFull.feature'",
+        "cy:openHOAT-eModalTRPAC":"cypress run --env version=\"emodal-hoat\" --browser chrome --e2e --spec 'cypress/e2e/Pre_Gate_Trucker_Emodal_New_Screens_Featurefiles/TRAPAC_Terminal_Moves_Scripts.feature'",
+
+
+        
+        
+
         "cy:openopdemo-ETSOAK": "cypress open --env version=\"opdemo-ETSOAK\" --browser firefox --e2e",
         "cy:openHOAT-PCT": "cypress open --env version=\"hoat-PCT\"  --browser firefox --e2e",
         "cy:openHOAT-TRPOAK": "cypress open --env version=\"hoat-TRPOAK\"  --browser firefox --e2e ",
@@ -15,7 +24,6 @@
         "cy:runHOAT-YARDTEMPLATE": "cypress run --env version=\"hoat-ETSOAK\" --browser chrome --e2e --spec 'cypress/e2e/newtemplate.feature'",
         "cy:run": "cypress run",
         "cy:parallel": "cypress-parallel -s cy:run -t 2 --env version=\"hoat-PCT\" -d 'cypress/e2e/PERF_PARALLEL'",
-
         "cy:openOPDEMO": "cypress open --env version=\"opdemo\" --browser firefox --e2e",
         "cy:openOPDEMO-PCT": "cypress open --env version=\"opdemo-PA\"  --browser firefox --e2e",
         "cy:runHOAT-ETSOAK": "cypress run --env version=\"hoat-ETSOAK\" --browser chrome --e2e",
@@ -25,6 +33,7 @@
         "cy:runOPDEMO": "cypress run --env version=\"opdemo\" --browser firefox --e2e",
         "report": "bash full-report-generation.sh",
         "report:merge": "mochawesome-merge cypress/results/json/*.json > cypress/results/mochawesome-bundle.json",
+
         "report:generate": "marge cypress/results/mochawesome-bundle.json -f report -o cypress/reports",
         "report:cucumber": "cd cypress && node cucumber-html-report.js",
         "report:copyScreenshots": "cp -r cypress/screenshots cypress/reports",

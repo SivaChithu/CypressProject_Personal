@@ -1,0 +1,67 @@
+{
+    "environments": {
+      "Emodalhoat": {
+        "baseUrl": "https://testportcheck.uatemodal.com",
+        "loginUrl": "http://pe1id.uatemodal.com/connect/token",
+        "username": "legacychandan",
+        "password": "advent12",
+        "appointmentUrl": "https://termops.uatemodal.com/trucker/web/addvisit",
+        "Myappointment": "https://truckerportal.uatemodal.com/myappointments",
+        "truckerCompany": "legacyemodal",
+        "terminalName": "TraPac LLC-Los Angeles"
+     
+      },
+      "STS": {
+        "baseUrl": "ptpportmanager.uatemodal.com",
+        "loginUrl": "https://povlogin.example.com",
+        "username": "dmaptp1",
+        "password": "advent12",
+        "appointmentUrl": "https://termops.uatemodal.com/trucker/web/addvisit",
+        "Myappointment": "https://ptptruckerportal.uatemodal.com/myappointments",
+        "truckerCompany": "Dupe Check 03",
+        "terminalName": "Port Liberty Bayonne"
+    
+       
+      },
+      "BNSF": {
+        "baseUrl": "https://bnsf.uatemodal.com/?appuid=FD20EA19-0BEA-4E3F-951A-32079FA8C90A&isvalid=true",
+        "loginUrl": "https://bnsflogin.example.com",
+        "username": "hoatbnsf1",
+        "password": "advent12",
+        "appointmentUrl": "https://termops.uatemodal.com/trucker/web/addvisit",
+        "truckerCompany": "Hoat bnsf trucker1",
+        "terminalName": "TraPac - Oakland"
+      
+      },
+      "GNW": {
+        "baseUrl": "https://freightliner.uatemodal.com/?appuid=8022DDB9-20C1-45C4-A0C4-BF3AC9CFA1C4&isvalid=true",
+        "loginUrl": "https://GNWlogin.example.com",
+        "username": "gwradmin2020",
+        "password": "XA2mnaWRevQ0UQWcyvUz$%-+",
+        "appointmentUrl": "https://termops.uatemodal.com/trucker/web/addvisit",
+        "Myappointment": "https://freightlinertruckerportal.uatemodal.com/myappointments",
+        "truckerCompany": "KK & Trucking Company",
+        "terminalName": "Freightliner Cardiff"
+ 
+      },
+      "POV": {
+        "baseUrl": "https://demopov.emodal.com",
+        "loginUrl": "https://GNWlogin.example.com",
+        "username": "Povtrucker99",
+        "password": "T6jWN7ylM98vkcIw1JIK$%-+",
+        "appointmentUrl": "https://demopropassvaappointments.emodal.com/v2Appt/MassEdit.aspx",
+        "Myappointment": "https://freightlinertruckerportal.uatemodal.com/myappointments",
+        "truckerCompany": "ADVENT TRUCKING COMPANY",
+        "terminalName": "Norfolk International Terminal",
+        "truckergroup": "TGMSFC2"
+ 
+      }
+
+      
+      
+    },
+    "appointmentTypes": ["PICK Full", "DROP Full", "PICK Empty", "DROP Empty"],
+    "importcontainerId": "TERM276889"
+    
+  }
+  
